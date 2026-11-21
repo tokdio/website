@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#06080f"/>
-  <path d="M16 19h32v9H37v22H27V28H16z" fill="#55d6ff"/>
-  <path d="M16 19h32v4H16z" fill="#ff3f8e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="currentColor">
+  <style>
+    :root { color: #000; }
+    @media (prefers-color-scheme: dark) { :root { color: #fff; } }
+  </style>
+  <path fill-rule="evenodd" d="M45 5a7 7 0 1 0-2 13.7l3.6 8.8c-8.1 1.1-15.6 2.3-20.5 4.5-6.3 2.7-9.8 7.5-10.9 14.7C7.8 47.7 4 53.2 4 63c0 11 5.5 17 14 17 2 0 3.8-.3 5.4-1 4.2 8.3 10.7 10.9 21.4 10.6l28.8-1c13-.5 18.8-7.5 18.1-20.4L90 45c-.8-12.7-7.9-19.4-20.7-19.1l-15.1.3-4.3-10.5A7 7 0 0 0 45 5ZM30.2 47.8c-.4-5.6 2.9-9 8.6-9.6l33.6-3.1c5.7-.6 9 2.2 9.4 8l2.1 24.5c.5 6.2-2.4 9.8-8.6 10.3l-32 2.5c-6.6.5-10.9-2.4-11.6-8.9l-1.5-23.7ZM11.1 63c0-5.9 2.3-9.7 5.7-9.7 3.6 0 6.4 3.8 6.4 9.7 0 6-2.2 9.8-5.7 9.8-3.7 0-6.4-3.8-6.4-9.8Z"/>
+  <ellipse cx="46" cy="55" rx="5.3" ry="8.2" transform="rotate(-7 46 55)"/>
+  <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6" d="m73 47-9 6 10 2M53 68q6 5 12-1"/>
 </svg>

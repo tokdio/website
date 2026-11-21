@@ -1,0 +1,143 @@
+:root {
+  --brand-paper: #f6f0e5;
+  --brand-ink: #251b14;
+  --brand-muted: #625247;
+  --brand-accent: #934019;
+}
+
+.brand-hero {
+  background: var(--brand-paper);
+  color: var(--brand-ink);
+  padding-block: clamp(3.5rem, 8vw, 8rem);
+}
+
+.hero-layout {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.brand-hero h1 {
+  max-width: 12ch;
+  color: var(--brand-ink);
+  font: 400 clamp(3.35rem, 8vw, 7.5rem) / 0.93 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: initial;
+}
+
+.brand-hero h1 em {
+  font-style: italic;
+  color: var(--brand-accent);
+}
+
+.hero-intro > p {
+  max-width: 35ch;
+  margin-top: 1.5rem;
+  color: var(--brand-muted);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.brand-hero .button-primary {
+  background: var(--brand-ink);
+  color: var(--brand-paper);
+}
+
+.brand-hero .button-primary:hover {
+  background: var(--brand-accent);
+}
+
+.brand-hero :focus-visible {
+  outline-color: var(--brand-accent);
+}
+
+.hero-link {
+  padding-block: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.olympus-preview {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #493629;
+  border-radius: 1.125rem;
+  background: #211a15;
+  color: var(--brand-paper);
+  box-shadow: 0 1.25rem 2.2rem -1.1rem #3c241d55;
+}
+
+.olympus-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem clamp(1rem, 3vw, 1.65rem);
+  border-bottom: 1px solid #48392e;
+  background: #2c2119;
+}
+
+.preview-brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.preview-label {
+  color: #d5c0ad;
+  font: 500 0.8125rem / 1.5 "IBM Plex Mono", monospace;
+}
+
+.preview-content {
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+
+.preview-content h2 {
+  margin: 0.4rem 0 1.35rem;
+  color: var(--brand-paper);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.15;
+}
+
+.preview-steps > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #48392e;
+}
+
+.preview-steps dd {
+  color: #ffbb68;
+  font-size: 0.875rem;
+}
+
+.walkthrough-detail {
+  margin-top: 1.5rem;
+}
+
+.walkthrough-detail summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.7rem;
+  cursor: pointer;
+  color: #ffbb68;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 64rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
+}

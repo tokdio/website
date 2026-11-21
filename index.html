@@ -7,38 +7,36 @@
     <meta name="robots" content="noindex" />
     <meta
       name="description"
-      content="Turn a customer signal, engineering risk, launch, or growth bottleneck into a reviewable mission brief while authority, evidence, budgets, and human gates stay visible."
+      content="Give an AI crew a task, follow its work in Olympus, and decide what moves forward."
     />
-    <title>Tokdio — Give us a mission. Keep command.</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c101c'/%3E%3Cpath d='M17 21h30M32 21v26' fill='none' stroke='%2355d6ff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E"
-    />
+    <title>Tokdio | AI crews for real work</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
       rel="stylesheet"
     />
     <style>
       /* Critical pre-paint: keeps the flash dark while the Tailwind runtime compiles */
       html {
-        background: #06080f;
+        background: #171411;
         color: #cbd5e1;
       }
     </style>
+    <link rel="stylesheet" href="brand.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @theme {
-        --color-ink: #06080f;
-        --color-panel: #0c101c;
-        --color-panel-soft: #111827;
-        --color-blue: #1684ff;
-        --color-cyan: #55d6ff;
-        --color-pink: #ff3f8e;
-        --color-violet: #8f6bff;
-        --color-lime: #b8f45d;
-        --font-sans: "Plus Jakarta Sans", sans-serif;
+        --color-ink: #171411;
+        --color-panel: #201c18;
+        --color-panel-soft: #2b241e;
+        --color-blue: #d69b63;
+        --color-cyan: #ffbb68;
+        --color-pink: #e88d79;
+        --color-violet: #c3a6d4;
+        --color-lime: #a8c89a;
+        --font-sans: "Instrument Sans", sans-serif;
         --font-mono: "IBM Plex Mono", monospace;
       }
 
@@ -49,7 +47,7 @@
         }
 
         body {
-          @apply overflow-x-hidden bg-ink font-sans text-slate-300 antialiased;
+          @apply overflow-x-hidden bg-ink font-sans text-stone-300 antialiased;
         }
 
         h1,
@@ -83,7 +81,7 @@
         }
 
         .section-pad {
-          @apply py-20 md:py-28 lg:py-36;
+          @apply py-16 md:py-24;
         }
 
         .eyebrow {
@@ -96,7 +94,7 @@
         }
 
         .button-primary {
-          @apply bg-white text-ink shadow-[0_0_0_1px_rgba(255,255,255,.2),0_12px_45px_rgba(22,132,255,.22)] hover:-translate-y-0.5;
+          @apply bg-cyan text-ink hover:bg-[#ffd297] hover:-translate-y-0.5;
         }
 
         .button-secondary {
@@ -104,8 +102,8 @@
         }
 
         .button-secondary.is-confirmed {
-          border-color: rgb(184 244 93 / 0.55);
-          color: #b8f45d;
+          border-color: rgb(168 200 154 / 0.55);
+          color: #a8c89a;
           transform: none;
         }
 
@@ -115,19 +113,19 @@
         }
 
         .field-label {
-          @apply block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-slate-400;
+          @apply block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-stone-400;
         }
 
         .field-input {
-          @apply mt-2 w-full rounded-xl border border-white/12 bg-ink/75 px-4 py-3 font-sans text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan/60 focus:ring-2 focus:ring-cyan/15;
+          @apply mt-2 w-full rounded-xl border border-white/12 bg-ink/75 px-4 py-3 font-sans text-sm text-white outline-none transition placeholder:text-stone-400 focus:border-cyan/60 focus:ring-2 focus:ring-cyan/15;
         }
 
         .glass-panel {
-          @apply border border-white/10 bg-white/[0.035] shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl;
+          @apply border border-white/10 bg-panel;
         }
 
         .mono-chip {
-          @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-slate-400;
+          @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-stone-400;
         }
 
         .reveal {
@@ -163,7 +161,7 @@
         right: 0;
         bottom: -0.45rem;
         height: 1px;
-        background: #55d6ff;
+        background: #ffbb68;
         transform: scaleX(0);
         transform-origin: left;
         transition: transform 0.22s ease;
@@ -198,38 +196,6 @@
         transform: translateY(0);
         padding-bottom: 1rem;
         transition-delay: 0s;
-      }
-
-      .page-grid {
-        background-image:
-          linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-        background-size: 52px 52px;
-        mask-image: linear-gradient(to bottom, black, transparent 88%);
-      }
-
-      .aurora {
-        filter: blur(90px);
-        opacity: 0.3;
-      }
-
-      .hero-orb {
-        background:
-          radial-gradient(
-            circle at 58% 42%,
-            rgb(85 214 255 / 0.25),
-            transparent 18%
-          ),
-          radial-gradient(
-            circle at 34% 65%,
-            rgb(255 63 142 / 0.25),
-            transparent 25%
-          ),
-          radial-gradient(
-            circle at 50% 50%,
-            rgb(22 132 255 / 0.26),
-            transparent 62%
-          );
       }
 
       .mission-console {
@@ -282,15 +248,15 @@
 
       .hero-stage[data-active="true"] {
         color: white;
-        border-color: rgb(85 214 255 / 0.7);
-        background: rgb(22 132 255 / 0.16);
+        border-color: rgb(255 187 104 / 0.7);
+        background: rgb(214 155 99 / 0.16);
         transform: translateY(-4px);
-        box-shadow: 0 0 25px rgb(22 132 255 / 0.2);
+        box-shadow: 0 0 25px rgb(214 155 99 / 0.2);
       }
 
       .hero-stage[data-complete="true"]::before {
-        background: #b8f45d;
-        box-shadow: 0 0 9px rgb(184 244 93 / 0.8);
+        background: #a8c89a;
+        box-shadow: 0 0 9px rgb(168 200 154 / 0.8);
       }
 
       .flow-tab {
@@ -298,8 +264,11 @@
         transition:
           color 0.3s ease,
           border-color 0.3s ease,
-          background-color 0.3s ease,
-          transform 0.3s ease;
+          background-color 0.3s ease;
+      }
+
+      .flow-tab:focus-visible {
+        outline-offset: -4px;
       }
 
       .flow-rail {
@@ -309,17 +278,16 @@
 
       .flow-tab[aria-selected="true"] {
         color: white;
-        border-color: rgb(85 214 255 / 0.75);
+        border-color: rgb(255 187 104 / 0.75);
         background: linear-gradient(
           135deg,
-          rgb(22 132 255 / 0.18),
-          rgb(143 107 255 / 0.12)
+          rgb(214 155 99 / 0.18),
+          rgb(195 166 212 / 0.12)
         );
-        transform: translateY(-3px);
       }
 
       .flow-tab[aria-selected="true"] .flow-number {
-        color: #55d6ff;
+        color: #ffbb68;
       }
 
       .flow-progress::after {
@@ -328,7 +296,7 @@
         inset: 0;
         width: var(--flow-progress, 12.5%);
         border-radius: inherit;
-        background: linear-gradient(90deg, #1684ff, #55d6ff, #ff3f8e);
+        background: linear-gradient(90deg, #d69b63, #ffbb68, #e88d79);
         transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
 
@@ -356,13 +324,13 @@
         color: white;
         border-color: rgb(255 255 255 / 0.26);
         background: rgb(255 255 255 / 0.08);
-        box-shadow: inset 3px 0 #55d6ff;
+        box-shadow: inset 3px 0 #ffbb68;
       }
 
       .mission-option[aria-checked="true"] .option-icon {
         transform: scale(1.04);
-        border-color: rgb(85 214 255 / 0.55);
-        background: rgb(22 132 255 / 0.16);
+        border-color: rgb(255 187 104 / 0.55);
+        background: rgb(214 155 99 / 0.16);
       }
 
       .brief-card.is-changing .brief-value {
@@ -389,7 +357,7 @@
 
       .budget-ring {
         background: conic-gradient(
-          #55d6ff 0 72%,
+          #ffbb68 0 72%,
           rgb(255 255 255 / 0.08) 72% 100%
         );
       }
@@ -403,7 +371,7 @@
         height: 2px;
         transform: scaleX(1);
         transform-origin: left;
-        background: linear-gradient(90deg, #1684ff, #55d6ff, #ff3f8e);
+        background: linear-gradient(90deg, #d69b63, #ffbb68, #e88d79);
         transition: transform 0.48s ease;
       }
 
@@ -506,15 +474,6 @@
       }
 
       @media (max-width: 767px) {
-        .flow-rail {
-          mask-image: linear-gradient(
-            to right,
-            transparent,
-            black 5%,
-            black 92%,
-            transparent
-          );
-        }
         .packet-one,
         .packet-two {
           offset-path: path("M 6 92 C 120 12 220 172 344 92");
@@ -563,19 +522,6 @@
       Skip to content
     </a>
 
-    <div
-      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      aria-hidden="true"
-    >
-      <div class="page-grid absolute inset-0"></div>
-      <div
-        class="aurora absolute -left-32 top-24 size-[34rem] rounded-full bg-blue/40"
-      ></div>
-      <div
-        class="aurora absolute -right-48 top-[38rem] size-[38rem] rounded-full bg-pink/30"
-      ></div>
-    </div>
-
     <header
       class="sticky top-0 z-50 border-b border-white/8 bg-ink/80 backdrop-blur-2xl"
     >
@@ -588,42 +534,28 @@
           class="group flex items-center gap-3"
           aria-label="Tokdio home"
         >
-          <span
-            class="relative grid size-9 place-items-center overflow-hidden rounded-lg border border-white/15 bg-white/[0.06] text-sm font-extrabold text-white"
-            aria-hidden="true"
-          >
-            <span
-              class="absolute inset-0 bg-gradient-to-br from-blue/50 via-transparent to-pink/40 opacity-80"
-            ></span>
-            <span class="relative">T</span>
-          </span>
-          <span class="text-lg font-bold tracking-tight text-white md:text-xl"
-            >tokdio</span
-          >
-          <span
-            class="hidden rounded-full border border-cyan/20 bg-cyan/8 px-2 py-1 font-mono text-xs uppercase tracking-[0.12em] text-cyan sm:inline-flex"
-            >Mission systems</span
-          >
+          <img src="assets/tokdio-mascot-white.svg" alt="" width="32" height="32" />
+          <span class="text-xl font-bold tracking-tight text-white">tokdio</span>
         </a>
 
         <div class="hidden items-center gap-7 lg:flex">
           <a
-            class="nav-link text-sm text-slate-400 transition hover:text-white"
+            class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#mission"
             >Mission flow</a
           >
           <a
-            class="nav-link text-sm text-slate-400 transition hover:text-white"
+            class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#control"
             >Human control</a
           >
           <a
-            class="nav-link text-sm text-slate-400 transition hover:text-white"
+            class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#institutions"
             >Institutions</a
           >
           <a
-            class="nav-link text-sm text-slate-400 transition hover:text-white"
+            class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#answers"
             >Answers</a
           >
@@ -645,7 +577,6 @@
             href="#mission-brief"
           >
             <span class="relative">Build a brief</span>
-            <span class="relative" aria-hidden="true">→</span>
           </a>
         </div>
       </nav>
@@ -658,22 +589,22 @@
       >
         <div class="grid grid-cols-2 gap-2 border-t border-white/8 pt-4">
           <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-slate-300 hover:bg-white/[0.05] hover:text-white"
+            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#mission"
             >Mission flow</a
           >
           <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-slate-300 hover:bg-white/[0.05] hover:text-white"
+            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#control"
             >Human control</a
           >
           <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-slate-300 hover:bg-white/[0.05] hover:text-white"
+            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#institutions"
             >Institutions</a
           >
           <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-slate-300 hover:bg-white/[0.05] hover:text-white"
+            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#answers"
             >Answers</a
           >
@@ -682,70 +613,91 @@
     </header>
 
     <main id="main">
-      <section
-        id="top"
-        class="relative overflow-hidden pb-12 pt-10 md:pb-16 md:pt-14"
-      >
-        <div class="container-page relative">
-          <div
-            class="hero-orb pointer-events-none absolute left-[58%] top-[30%] -z-10 size-[32rem] -translate-x-1/2 rounded-full blur-3xl"
-            aria-hidden="true"
-          ></div>
-
-          <div
-            class="grid items-start gap-14 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12 xl:gap-20"
-          >
-            <div class="hero-intro max-w-3xl lg:sticky lg:top-28">
-              <p class="eyebrow">
-                Human-governed mission system
-              </p>
-              <h1
-                class="mt-5 text-[clamp(3.25rem,7vw,6.7rem)] leading-[0.94]"
-              >
-                Give Tokdio<br />a mission.<br />
-                <span
-                  class="bg-gradient-to-r from-cyan via-blue to-pink bg-clip-text text-transparent"
-                  >Keep command.</span
-                >
-              </h1>
-              <p
-                class="mt-6 max-w-2xl text-base text-slate-400 md:text-xl md:leading-relaxed"
-              >
-                Turn a customer signal, engineering risk, launch, or growth
-                bottleneck into a reviewed plan. Tokdio proposes the crew,
-                evidence, permissions, and approvals. Your people decide what
-                moves.
-              </p>
-              <div
-                class="mt-8 flex flex-col gap-3 sm:flex-row"
-              >
-                <a class="button-primary" href="#mission-brief">
-                  <span class="relative">Build a mission brief</span
-                  ><span class="relative" aria-hidden="true">→</span>
-                </a>
-                <a class="button-secondary" href="#mission"
-                  >Explore the eight-stage flow</a
-                >
-              </div>
-              <div
-                class="mt-7 flex flex-wrap gap-2"
-                aria-label="Operating principles"
-              >
-                <span class="mono-chip"
-                  ><span class="size-1.5 rounded-full bg-lime"></span>Review
-                  before execution</span
-                >
-                <span class="mono-chip"
-                  ><span class="size-1.5 rounded-full bg-cyan"></span>Durable
-                  receipts</span
-                >
-                <span class="mono-chip"
-                  ><span class="size-1.5 rounded-full bg-pink"></span>Truthful
-                  blocked states</span
-                >
-              </div>
+      <section id="top" class="brand-hero">
+        <div class="container-page hero-layout">
+          <div class="hero-intro">
+            <h1>Give Tokdio a mission.<br /><em>Keep command.</em></h1>
+            <p>
+              Give an AI crew a task, follow its work in Olympus, and decide
+              what moves forward.
+            </p>
+            <div class="hero-actions">
+              <a class="button-primary" href="#mission-brief">Build a mission brief</a>
+              <a class="hero-link" href="#mission">Explore the workflow</a>
             </div>
+          </div>
 
+          <figure class="olympus-preview">
+            <figcaption>
+              <span class="preview-brand">Olympus</span>
+              <span class="preview-label">Illustrative preview</span>
+            </figcaption>
+            <div class="preview-content">
+              <p class="preview-label">Work / Engineering</p>
+              <h2>Fix a recurring checkout error</h2>
+              <dl class="preview-steps">
+                <div><dt>Reproduce the issue</dt><dd>Complete</dd></div>
+                <div><dt>Prepare a patch and run checks</dt><dd>Ready for review</dd></div>
+                <div><dt>Decide whether to ship</dt><dd>Human approval</dd></div>
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="border-b border-white/8 py-8" aria-labelledby="olympus-heading">
+        <div class="container-page flex items-center justify-between gap-6">
+          <div>
+            <h2 id="olympus-heading" class="text-xl md:text-2xl">Olympus is the operator dashboard.</h2>
+            <p class="mt-2 max-w-2xl text-stone-400">
+              Follow crew activity, review work waiting for a decision, and trace what happened in the audit view.
+            </p>
+          </div>
+          <img
+            class="size-16 shrink-0 rounded-2xl sm:size-20"
+            src="assets/tokdio-bite.webp"
+            width="320"
+            height="320"
+            alt=""
+          />
+        </div>
+      </section>
+
+      <section id="mission" class="section-pad border-t border-white/8">
+        <div class="container-page">
+          <div
+            class="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end"
+          >
+            <div class="max-w-4xl">
+              <p class="eyebrow">One mission · complete loop</p>
+              <h2 class="mt-5 text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
+                Explore every stage, owner, output, and human gate.
+              </h2>
+              <p class="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-stone-400">
+                Illustrative workflow · not live work
+              </p>
+            </div>
+            <div class="flex flex-col items-start gap-2 md:items-end">
+              <button
+                id="flow-toggle"
+                class="button-secondary min-h-10 px-4 text-xs"
+                type="button"
+                aria-pressed="false"
+                aria-describedby="flow-motion-note"
+              >
+                <span id="flow-toggle-icon" aria-hidden="true">▶</span
+                ><span id="flow-toggle-label">Start auto-advance</span>
+              </button>
+              <span
+                id="flow-motion-note"
+                class="max-w-xs text-left font-mono text-xs uppercase tracking-[0.06em] text-amber-200 md:text-right"
+                aria-live="polite"
+              ></span>
+            </div>
+          </div>
+
+          <details class="walkthrough-detail">
+            <summary>Open the illustrative mission console</summary>
             <div class="relative min-w-0 lg:pt-2">
               <div
                 id="hero-console"
@@ -760,12 +712,12 @@
                     <span class="size-2.5 rounded-full bg-lime/80"></span>
                   </div>
                   <p
-                    class="font-mono text-xs uppercase tracking-[0.12em] text-slate-400"
+                    class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
                   >
                     Illustrative mission walkthrough · not live
                   </p>
                   <span
-                    class="hidden rounded-full border border-white/10 px-2 py-1 font-mono text-[0.65rem] uppercase text-slate-500 sm:inline-flex"
+                    class="hidden rounded-full border border-white/10 px-2 py-1 font-mono text-[0.65rem] uppercase text-stone-400 sm:inline-flex"
                     >Example</span
                   >
                 </div>
@@ -799,11 +751,11 @@
                         x2="640"
                         y2="0"
                       >
-                        <stop stop-color="#55d6ff" stop-opacity="0" />
-                        <stop offset=".45" stop-color="#1684ff" />
+                        <stop stop-color="#ffbb68" stop-opacity="0" />
+                        <stop offset=".45" stop-color="#d69b63" />
                         <stop
                           offset="1"
-                          stop-color="#ff3f8e"
+                          stop-color="#e88d79"
                           stop-opacity="0"
                         />
                       </linearGradient>
@@ -814,11 +766,11 @@
                         x2="0"
                         y2="0"
                       >
-                        <stop stop-color="#8f6bff" stop-opacity="0" />
-                        <stop offset=".5" stop-color="#ff3f8e" />
+                        <stop stop-color="#c3a6d4" stop-opacity="0" />
+                        <stop offset=".5" stop-color="#e88d79" />
                         <stop
                           offset="1"
-                          stop-color="#55d6ff"
+                          stop-color="#ffbb68"
                           stop-opacity="0"
                         />
                       </linearGradient>
@@ -963,7 +915,7 @@
                       >
                         <div
                           id="hero-meter"
-                          class="h-full w-[18%] rounded-full bg-gradient-to-r from-blue via-cyan to-pink transition-all duration-700"
+                          class="h-full w-[18%] rounded-full bg-gradient-to-r from-blue to-cyan transition-all duration-700"
                         ></div>
                       </div>
                     </article>
@@ -972,7 +924,7 @@
                       class="rounded-xl border border-white/10 bg-white/[0.055] p-4 shadow-2xl"
                     >
                       <p
-                        class="font-mono text-xs uppercase tracking-[0.1em] text-slate-400"
+                        class="font-mono text-xs uppercase tracking-[0.1em] text-stone-400"
                       >
                         Stage output
                       </p>
@@ -982,7 +934,7 @@
                       >
                         Problem brief + bounded work request
                       </p>
-                      <p id="hero-evidence" class="mt-2 text-xs text-slate-500">
+                      <p id="hero-evidence" class="mt-2 text-xs text-stone-400">
                         Sources: analytics, support, customer context
                       </p>
                     </article>
@@ -993,7 +945,7 @@
                       class="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-ink/80 px-4 py-3 backdrop-blur"
                     >
                       <p
-                        class="font-mono text-xs uppercase tracking-[0.06em] text-slate-400"
+                        class="font-mono text-xs uppercase tracking-[0.06em] text-stone-400"
                       >
                         Next gate
                         <span id="hero-gate" class="text-white"
@@ -1008,106 +960,7 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="container-page mt-14">
-          <div
-            class="reveal rounded-2xl border border-white/10 bg-white/[0.025] p-5 md:p-7"
-          >
-            <div
-              class="flex flex-col justify-between gap-4 md:flex-row md:items-end"
-            >
-              <div>
-                <p class="eyebrow">The operator flow</p>
-                <h2 class="mt-3 text-2xl md:text-3xl">
-                  From a defined outcome to an approved work request.
-                </h2>
-              </div>
-              <p class="max-w-xl text-sm text-slate-400">
-                Work is created only after explicit review. Availability stays
-                truthful when the connected workspace is read-only or missing.
-              </p>
-            </div>
-            <ol
-              class="mt-7 grid gap-3 md:grid-cols-4"
-              aria-label="Confirmation-gated mission flow"
-            >
-              <li class="rounded-xl border border-white/8 bg-ink/65 p-4">
-                <span class="font-mono text-xs text-cyan">01 · DESCRIBE</span>
-                <p class="mt-3 text-sm font-semibold text-white">
-                  Name one bounded outcome.
-                </p>
-                <p class="mt-2 text-xs text-slate-400">
-                  Start with a signal, risk, launch, backlog, or bottleneck.
-                </p>
-              </li>
-              <li class="rounded-xl border border-white/8 bg-ink/65 p-4">
-                <span class="font-mono text-xs text-blue">02 · REVIEW</span>
-                <p class="mt-3 text-sm font-semibold text-white">
-                  Inspect crew and authority.
-                </p>
-                <p class="mt-2 text-xs text-slate-400">
-                  Evidence, constraints, budget, and human gates stay visible.
-                </p>
-              </li>
-              <li class="rounded-xl border border-white/8 bg-ink/65 p-4">
-                <span class="font-mono text-xs text-pink">03 · CONFIRM</span>
-                <p class="mt-3 text-sm font-semibold text-white">
-                  Create durable work deliberately.
-                </p>
-                <p class="mt-2 text-xs text-slate-400">
-                  No request is silently created and no consequential step
-                  auto-approves.
-                </p>
-              </li>
-              <li class="rounded-xl border border-white/8 bg-ink/65 p-4">
-                <span class="font-mono text-xs text-lime">04 · TRACE</span>
-                <p class="mt-3 text-sm font-semibold text-white">
-                  Follow receipts and blocked states.
-                </p>
-                <p class="mt-2 text-xs text-slate-400">
-                  Completed, waiting, unavailable, and outcome-unknown remain
-                  distinct.
-                </p>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="mission" class="section-pad border-t border-white/8">
-        <div class="container-page">
-          <div
-            class="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end"
-          >
-            <div class="max-w-4xl">
-              <p class="eyebrow">One mission · complete loop</p>
-              <h2 class="mt-5 text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
-                Explore every stage, owner, output, and human gate.
-              </h2>
-              <p class="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-slate-500">
-                Illustrative workflow · not live work
-              </p>
-            </div>
-            <div class="flex flex-col items-start gap-2 md:items-end">
-              <button
-                id="flow-toggle"
-                class="button-secondary min-h-10 px-4 text-xs"
-                type="button"
-                aria-pressed="true"
-                aria-describedby="flow-motion-note"
-              >
-                <span id="flow-toggle-icon" aria-hidden="true">▶</span
-                ><span id="flow-toggle-label">Start auto-advance</span>
-              </button>
-              <span
-                id="flow-motion-note"
-                class="max-w-xs text-left font-mono text-xs uppercase tracking-[0.06em] text-amber-200 md:text-right"
-                aria-live="polite"
-              ></span>
-            </div>
-          </div>
+          </details>
 
           <div id="flow-experience" class="mt-12" data-autoplay="false">
             <div
@@ -1128,10 +981,10 @@
                   tabindex="0"
                   data-flow-tab="0"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >01</span
                   ><span class="mt-2 block text-sm font-semibold">Discover</span
-                  ><span class="mt-1 block text-xs text-slate-500">Beacon</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Beacon</span>
                 </button>
                 <button
                   type="button"
@@ -1142,10 +995,10 @@
                   tabindex="-1"
                   data-flow-tab="1"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >02</span
                   ><span class="mt-2 block text-sm font-semibold">Design</span
-                  ><span class="mt-1 block text-xs text-slate-500">Craft</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Craft</span>
                 </button>
                 <button
                   type="button"
@@ -1156,10 +1009,10 @@
                   tabindex="-1"
                   data-flow-tab="2"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >03</span
                   ><span class="mt-2 block text-sm font-semibold">Build</span
-                  ><span class="mt-1 block text-xs text-slate-500">Aegis</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
                 </button>
                 <button
                   type="button"
@@ -1170,10 +1023,10 @@
                   tabindex="-1"
                   data-flow-tab="3"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >04</span
                   ><span class="mt-2 block text-sm font-semibold">Verify</span
-                  ><span class="mt-1 block text-xs text-slate-500">Aegis</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
                 </button>
                 <button
                   type="button"
@@ -1184,10 +1037,10 @@
                   tabindex="-1"
                   data-flow-tab="4"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >05</span
                   ><span class="mt-2 block text-sm font-semibold">Release</span
-                  ><span class="mt-1 block text-xs text-slate-500">Aegis</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
                 </button>
                 <button
                   type="button"
@@ -1198,10 +1051,10 @@
                   tabindex="-1"
                   data-flow-tab="5"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >06</span
                   ><span class="mt-2 block text-sm font-semibold">Launch</span
-                  ><span class="mt-1 block text-xs text-slate-500">Rally</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Rally</span>
                 </button>
                 <button
                   type="button"
@@ -1212,10 +1065,10 @@
                   tabindex="-1"
                   data-flow-tab="6"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >07</span
                   ><span class="mt-2 block text-sm font-semibold">Sell</span
-                  ><span class="mt-1 block text-xs text-slate-500">Bridge</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Bridge</span>
                 </button>
                 <button
                   type="button"
@@ -1226,10 +1079,10 @@
                   tabindex="-1"
                   data-flow-tab="7"
                 >
-                  <span class="flow-number font-mono text-xs text-slate-500"
+                  <span class="flow-number font-mono text-xs text-stone-400"
                     >08</span
                   ><span class="mt-2 block text-sm font-semibold">Support</span
-                  ><span class="mt-1 block text-xs text-slate-500"
+                  ><span class="mt-1 block text-xs text-stone-400"
                     >Resolve</span
                   >
                 </button>
@@ -1237,7 +1090,7 @@
             </div>
 
             <div
-              class="mt-2 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.08em] text-slate-500"
+              class="mt-2 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.08em] text-stone-400"
             >
               <span id="flow-step">Stage 1 of 8 · Discover</span>
               <span class="md:hidden">Select a stage to explore</span>
@@ -1266,14 +1119,14 @@
                 <h3 id="stage-title" class="mt-5 text-3xl md:text-5xl">
                   Turn signals into a decision worth funding.
                 </h3>
-                <p id="stage-story" class="mt-5 max-w-2xl text-slate-400">
+                <p id="stage-story" class="mt-5 max-w-2xl text-stone-400">
                   Research customer conversations, product analytics,
                   operational evidence, market context, and business
                   constraints.
                 </p>
                 <div class="mt-9 grid gap-3 sm:grid-cols-2">
                   <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
-                    <p class="font-mono text-xs uppercase text-slate-400">
+                    <p class="font-mono text-xs uppercase text-stone-400">
                       Output
                     </p>
                     <p
@@ -1284,7 +1137,7 @@
                     </p>
                   </div>
                   <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
-                    <p class="font-mono text-xs uppercase text-slate-400">
+                    <p class="font-mono text-xs uppercase text-stone-400">
                       Human gate
                     </p>
                     <p
@@ -1301,11 +1154,11 @@
                 <div class="flex items-center justify-between gap-4">
                   <div>
                     <p
-                      class="font-mono text-xs uppercase tracking-[0.12em] text-slate-400"
+                      class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
                     >
                       Stage evidence
                     </p>
-                    <p class="mt-2 text-sm text-slate-400">
+                    <p class="mt-2 text-sm text-stone-400">
                       Nothing moves forward as invisible work.
                     </p>
                   </div>
@@ -1331,7 +1184,7 @@
                         >
                           Checkout analytics segmented
                         </p>
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-stone-400">
                           Source linked · confidence visible
                         </p>
                       </div>
@@ -1352,7 +1205,7 @@
                         >
                           Support themes reconciled
                         </p>
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-stone-400">
                           Conflicts retained · no invented certainty
                         </p>
                       </div>
@@ -1373,7 +1226,7 @@
                         >
                           Acceptance criteria drafted
                         </p>
-                        <p class="mt-1 text-xs text-slate-500">
+                        <p class="mt-1 text-xs text-stone-400">
                           Owner decision requested
                         </p>
                       </div>
@@ -1398,7 +1251,7 @@
             <h2 class="mt-5 text-4xl md:text-6xl">
               Make the work reviewable before it moves.
             </h2>
-            <p class="mt-6 max-w-xl text-slate-400">
+            <p class="mt-6 max-w-xl text-stone-400">
               Start with one outcome, the evidence you already have, and the
               decision that must stay human. Your inputs stay on this page until
               you open an email draft.
@@ -1425,7 +1278,7 @@
                 ><span
                   ><span class="block text-sm font-semibold text-white"
                     >Customer signal</span
-                  ><span class="mt-1 block text-xs text-slate-500"
+                  ><span class="mt-1 block text-xs text-stone-400"
                     >Something customers keep telling you</span
                   ></span
                 >
@@ -1444,7 +1297,7 @@
                 ><span
                   ><span class="block text-sm font-semibold text-white"
                     >Product launch</span
-                  ><span class="mt-1 block text-xs text-slate-500"
+                  ><span class="mt-1 block text-xs text-stone-400"
                     >An idea that needs a complete route</span
                   ></span
                 >
@@ -1463,7 +1316,7 @@
                 ><span
                   ><span class="block text-sm font-semibold text-white"
                     >Operational risk</span
-                  ><span class="mt-1 block text-xs text-slate-500"
+                  ><span class="mt-1 block text-xs text-stone-400"
                     >A failure that must become controlled</span
                   ></span
                 >
@@ -1482,7 +1335,7 @@
                 ><span
                   ><span class="block text-sm font-semibold text-white"
                     >Growth bottleneck</span
-                  ><span class="mt-1 block text-xs text-slate-500"
+                  ><span class="mt-1 block text-xs text-stone-400"
                     >Demand, conversion, or retention is stuck</span
                   ></span
                 >
@@ -1505,7 +1358,7 @@
                     Reviewable mission brief
                   </p>
                   <span
-                    class="rounded-full border border-white/8 px-3 py-1 font-mono text-xs uppercase text-slate-400"
+                    class="rounded-full border border-white/8 px-3 py-1 font-mono text-xs uppercase text-stone-400"
                   >
                     Local draft
                   </span>
@@ -1558,7 +1411,7 @@ Find and fix the recurring checkout friction.</textarea
 
                 <dl class="relative mt-7 grid gap-3 sm:grid-cols-2">
                   <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-slate-400">
+                    <dt class="font-mono text-xs uppercase text-stone-400">
                       Proposed crew
                     </dt>
                     <dd
@@ -1569,10 +1422,10 @@ Find and fix the recurring checkout friction.</textarea
                     </dd>
                   </div>
                   <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-slate-400">
+                    <dt class="font-mono text-xs uppercase text-stone-400">
                       First action after approval
                     </dt>
-                    <dd class="mt-2 text-sm text-slate-300">
+                    <dd class="mt-2 text-sm text-stone-300">
                       Create only after explicit confirmation
                     </dd>
                   </div>
@@ -1582,9 +1435,9 @@ Find and fix the recurring checkout friction.</textarea
                   class="button-primary relative mt-7 w-full"
                   type="submit"
                 >
-                  Generate local brief <span aria-hidden="true">→</span>
+                  Generate local brief
                 </button>
-                <p class="mt-3 text-center text-xs text-slate-500">
+                <p class="mt-3 text-center text-xs text-stone-400">
                   Your inputs stay on this page. Nothing is sent until you open
                   an email draft.
                 </p>
@@ -1603,7 +1456,7 @@ Find and fix the recurring checkout friction.</textarea
                   </p>
                   <p
                     id="brief-result-summary"
-                    class="mt-3 text-sm text-slate-300"
+                    class="mt-3 text-sm text-stone-300"
                   ></p>
                   <textarea
                     id="brief-copy-source"
@@ -1641,7 +1494,7 @@ Find and fix the recurring checkout friction.</textarea
             <h2 class="mt-5 text-4xl md:text-6xl lg:text-7xl">
               Move faster without losing accountability.
             </h2>
-            <p class="mx-auto mt-6 max-w-3xl text-slate-400">
+            <p class="mx-auto mt-6 max-w-3xl text-stone-400">
               Your people set intent, authority, budgets, approvals, and proof.
               Crews keep the bounded work moving.
             </p>
@@ -1662,7 +1515,7 @@ Find and fix the recurring checkout friction.</textarea
               <h3 class="mt-4 text-2xl md:text-3xl">
                 Confirmation arrives before durable work.
               </h3>
-              <p class="mt-3 max-w-xl text-sm text-slate-400">
+              <p class="mt-3 max-w-xl text-sm text-stone-400">
                 The operator reviews the brief before a connected writable
                 workspace receives a work request.
               </p>
@@ -1688,7 +1541,7 @@ Find and fix the recurring checkout friction.</textarea
                     class="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-ink"
                     >Review brief</span
                   ><span
-                    class="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-500"
+                    class="rounded-lg border border-white/10 px-3 py-2 text-xs text-stone-400"
                     >Work request not created</span
                   >
                 </div>
@@ -1702,7 +1555,7 @@ Find and fix the recurring checkout friction.</textarea
               <h3 class="mt-4 text-2xl md:text-3xl">
                 Every attempt leaves a receipt.
               </h3>
-              <p class="mt-3 text-sm text-slate-400">
+              <p class="mt-3 text-sm text-stone-400">
                 Sources, decisions, tests, costs, verification, timeouts, and
                 outcome-unknown states travel with the work.
               </p>
@@ -1712,7 +1565,7 @@ Find and fix the recurring checkout friction.</textarea
                   ><span
                     class="receipt-line h-px flex-1 bg-gradient-to-r from-cyan to-transparent [--receipt:1]"
                   ></span
-                  ><span class="font-mono text-xs uppercase text-slate-400"
+                  ><span class="font-mono text-xs uppercase text-stone-400"
                     >Source linked</span
                   >
                 </div>
@@ -1721,7 +1574,7 @@ Find and fix the recurring checkout friction.</textarea
                   ><span
                     class="receipt-line h-px flex-1 bg-gradient-to-r from-blue to-transparent [--receipt:2]"
                   ></span
-                  ><span class="font-mono text-xs uppercase text-slate-400"
+                  ><span class="font-mono text-xs uppercase text-stone-400"
                     >Change reviewed</span
                   >
                 </div>
@@ -1730,7 +1583,7 @@ Find and fix the recurring checkout friction.</textarea
                   ><span
                     class="receipt-line h-px flex-1 bg-gradient-to-r from-lime to-transparent [--receipt:3]"
                   ></span
-                  ><span class="font-mono text-xs uppercase text-slate-400"
+                  ><span class="font-mono text-xs uppercase text-stone-400"
                     >Proof returned</span
                   >
                 </div>
@@ -1746,7 +1599,7 @@ Find and fix the recurring checkout friction.</textarea
                   <h3 class="mt-4 text-2xl md:text-3xl">
                     Cost and usage stay visible.
                   </h3>
-                  <p class="mt-3 max-w-md text-sm text-slate-400">
+                  <p class="mt-3 max-w-md text-sm text-stone-400">
                     Spend is evidence too. Unknown cost stays unknown instead of
                     becoming a clean zero.
                   </p>
@@ -1760,7 +1613,7 @@ Find and fix the recurring checkout friction.</textarea
                   >
                     <span>
                       <span class="block font-mono text-sm text-white">72%</span>
-                      <span class="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.08em] text-slate-500"
+                      <span class="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.08em] text-stone-400"
                         >Example used</span
                       >
                     </span>
@@ -1769,7 +1622,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <div class="mt-7 grid grid-cols-3 gap-3">
                 <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-slate-400">
+                  <p class="font-mono text-xs uppercase text-stone-400">
                     Boundary
                   </p>
                   <p class="mt-2 text-sm font-semibold text-white">
@@ -1777,11 +1630,11 @@ Find and fix the recurring checkout friction.</textarea
                   </p>
                 </div>
                 <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-slate-400">Used</p>
+                  <p class="font-mono text-xs uppercase text-stone-400">Used</p>
                   <p class="mt-2 text-sm font-semibold text-white">Visible</p>
                 </div>
                 <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-slate-400">
+                  <p class="font-mono text-xs uppercase text-stone-400">
                     Unknown
                   </p>
                   <p class="mt-2 text-sm font-semibold text-amber-200">
@@ -1798,7 +1651,7 @@ Find and fix the recurring checkout friction.</textarea
               <h3 class="mt-4 text-2xl md:text-3xl">
                 Unavailable is not success.
               </h3>
-              <p class="mt-3 max-w-xl text-sm text-slate-400">
+              <p class="mt-3 max-w-xl text-sm text-stone-400">
                 Missing sources, blocked authority, failed verification, and
                 unavailable systems remain visible.
               </p>
@@ -1812,20 +1665,20 @@ Find and fix the recurring checkout friction.</textarea
                   <p class="mt-2 text-sm font-semibold text-white">
                     Customer lifecycle source unavailable
                   </p>
-                  <p class="mt-2 text-xs text-slate-500">
+                  <p class="mt-2 text-xs text-stone-400">
                     Missing data is not reported as zero
                   </p>
                 </div>
                 <div
                   class="rounded-xl border border-white/8 bg-white/[0.025] p-4"
                 >
-                  <p class="font-mono text-xs uppercase text-slate-400">
+                  <p class="font-mono text-xs uppercase text-stone-400">
                     Next safe action
                   </p>
                   <p class="mt-2 text-sm font-semibold text-white">
                     Keep the last verified state
                   </p>
-                  <p class="mt-2 text-xs text-slate-500">
+                  <p class="mt-2 text-xs text-stone-400">
                     Request tenant-scoped evidence before continuing
                   </p>
                 </div>
@@ -1845,7 +1698,7 @@ Find and fix the recurring checkout friction.</textarea
             <h2 class="mt-5 text-4xl md:text-6xl lg:text-7xl">
               One company. Six institutions that own outcomes.
             </h2>
-            <p class="mt-6 max-w-3xl text-slate-400">
+            <p class="mt-6 max-w-3xl text-stone-400">
               Each mission gets only the capabilities it needs, with one
               accountable owner at every handoff.
             </p>
@@ -1862,7 +1715,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8">Discover · Decide</p>
               <h3 class="mt-3 text-2xl">Beacon</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Turns customer, product, market, support, and sales signals into
                 requirements, priorities, and the next mission.
               </p>
@@ -1877,7 +1730,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8 !text-pink">Design · Create</p>
               <h3 class="mt-3 text-2xl">Craft</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Shapes journeys, interfaces, prototypes, copy, image, audio, and
                 video into experiences ready to build or distribute.
               </p>
@@ -1892,7 +1745,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8 !text-blue">Build · Verify · Operate</p>
               <h3 class="mt-3 text-2xl">Aegis</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Architects, builds, tests, secures, deploys, observes, repairs,
                 and maintains meaningful software with evidence.
               </p>
@@ -1907,7 +1760,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8 !text-violet">Launch · Grow</p>
               <h3 class="mt-3 text-2xl">Rally</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Activates positioning through launches, content, SEO, campaigns,
                 creative, experiments, and market learning.
               </p>
@@ -1922,7 +1775,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8 !text-lime">Sell · Retain</p>
               <h3 class="mt-3 text-2xl">Bridge</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Keeps prospecting, conversations, proposals, pipeline,
                 onboarding, renewals, and expansion connected.
               </p>
@@ -1937,7 +1790,7 @@ Find and fix the recurring checkout friction.</textarea
               </div>
               <p class="eyebrow mt-8 !text-amber-200">Support · Learn</p>
               <h3 class="mt-3 text-2xl">Resolve</h3>
-              <p class="relative z-10 mt-3 text-sm text-slate-400">
+              <p class="relative z-10 mt-3 text-sm text-stone-400">
                 Answers conversations from verified knowledge, escalates
                 uncertainty, and turns recurring pain into product evidence.
               </p>
@@ -1957,7 +1810,7 @@ Find and fix the recurring checkout friction.</textarea
                 A completed mission returns more than an answer.
               </h2>
             </div>
-            <p class="max-w-2xl text-slate-400 lg:justify-self-end">
+            <p class="max-w-2xl text-stone-400 lg:justify-self-end">
               It returns reviewable outputs, operating evidence, preserved
               context, explicit uncertainty, and the next product signal.
             </p>
@@ -1970,7 +1823,7 @@ Find and fix the recurring checkout friction.</textarea
                 >01 · Direction</span
               >
               <h3 class="mt-5 text-xl">A decision-ready brief</h3>
-              <p class="mt-3 text-sm text-slate-500">
+              <p class="mt-3 text-sm text-stone-400">
                 Problem, business case, requirement, acceptance criteria, and
                 named owner.
               </p>
@@ -1982,7 +1835,7 @@ Find and fix the recurring checkout friction.</textarea
                 >02 · Production</span
               >
               <h3 class="mt-5 text-xl">Reviewable work</h3>
-              <p class="mt-3 text-sm text-slate-500">
+              <p class="mt-3 text-sm text-stone-400">
                 Design, software, campaigns, relationship actions, or support
                 resolutions.
               </p>
@@ -1994,7 +1847,7 @@ Find and fix the recurring checkout friction.</textarea
                 >03 · Proof</span
               >
               <h3 class="mt-5 text-xl">Evidence and economics</h3>
-              <p class="mt-3 text-sm text-slate-500">
+              <p class="mt-3 text-sm text-stone-400">
                 Sources, reviews, verification state, cost context, approvals,
                 and failures.
               </p>
@@ -2006,7 +1859,7 @@ Find and fix the recurring checkout friction.</textarea
                 >04 · Learning</span
               >
               <h3 class="mt-5 text-xl">The next signal</h3>
-              <p class="mt-3 text-sm text-slate-500">
+              <p class="mt-3 text-sm text-stone-400">
                 Production, market, sales, and support evidence returns to
                 Beacon.
               </p>
@@ -2036,7 +1889,7 @@ Find and fix the recurring checkout friction.</textarea
                   >+</span
                 >
               </summary>
-              <p class="mt-4 max-w-3xl text-sm text-slate-400">
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
                 Tokdio is a human-governed mission system—not a self-serve SaaS
                 seat or an autonomous agency. You bring a bounded outcome;
                 Tokdio assembles the crew and operating tools while your people
@@ -2052,7 +1905,7 @@ Find and fix the recurring checkout friction.</textarea
                   >+</span
                 >
               </summary>
-              <p class="mt-4 max-w-3xl text-sm text-slate-400">
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
                 No. Tokdio assembles the smallest responsible institution set
                 for the mission. A narrow engineering repair may need only
                 Aegis; a launch may connect Beacon, Craft, Aegis, and Rally.
@@ -2067,7 +1920,7 @@ Find and fix the recurring checkout friction.</textarea
                   >+</span
                 >
               </summary>
-              <p class="mt-4 max-w-3xl text-sm text-slate-400">
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
                 Authority is mission-specific. Sensitive publication, material
                 spend, production mutation, contractual commitments, and final
                 accountability remain inside explicit owner-defined gates.
@@ -2082,7 +1935,7 @@ Find and fix the recurring checkout friction.</textarea
                   >+</span
                 >
               </summary>
-              <p class="mt-4 max-w-3xl text-sm text-slate-400">
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
                 The gap remains visible. Crews surface uncertainty, blocked
                 access, unavailable systems, and failed verification instead of
                 converting them into invented confidence.
@@ -2097,7 +1950,7 @@ Find and fix the recurring checkout friction.</textarea
                   >+</span
                 >
               </summary>
-              <p class="mt-4 max-w-3xl text-sm text-slate-400">
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
                 Build a local mission brief from a goal, backlog, risk, customer
                 signal, or operating mess. Review the outcome, evidence,
                 constraints, authority, budget, and first durable action before
@@ -2109,26 +1962,14 @@ Find and fix the recurring checkout friction.</textarea
       </section>
 
       <section class="relative overflow-hidden py-24 md:py-36">
-        <div
-          class="cta-orbit pointer-events-none absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan/15"
-          aria-hidden="true"
-        >
-          <span
-            class="absolute left-1/2 top-0 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan shadow-[0_0_20px_rgba(85,214,255,.8)]"
-          ></span
-          ><span
-            class="absolute bottom-[8%] right-[8%] size-2 rounded-full bg-pink shadow-[0_0_18px_rgba(255,63,142,.8)]"
-          ></span>
-        </div>
         <div class="container-page reveal relative text-center">
-          <p class="eyebrow">The mission is the starting line</p>
           <h2
             class="mx-auto mt-6 max-w-6xl text-5xl leading-[0.96] md:text-7xl lg:text-8xl"
           >
             Make the mission reviewable before it moves.
           </h2>
           <p
-            class="mx-auto mt-7 max-w-2xl text-slate-400"
+            class="mx-auto mt-7 max-w-2xl text-stone-400"
           >
             Turn the goal, backlog, signal, risk, or mess into a brief with a
             bounded outcome, available evidence, proposed crew, and explicit
@@ -2139,7 +1980,7 @@ Find and fix the recurring checkout friction.</textarea
           >
             <a class="button-primary" href="#mission-brief"
               ><span class="relative">Build a mission brief</span
-              ><span class="relative">→</span></a
+              ></a
             ><a class="button-secondary" href="#mission"
               >Explore the eight-stage flow</a
             >
@@ -2150,14 +1991,14 @@ Find and fix the recurring checkout friction.</textarea
 
     <footer class="border-t border-white/8 py-8">
       <div
-        class="container-page flex flex-col gap-5 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between"
+        class="container-page flex flex-col gap-5 text-sm text-stone-400 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
           <span class="font-semibold text-white">tokdio</span
           ><span class="ml-3">Humans set direction. Crews keep it moving.</span>
         </div>
-        <a class="transition hover:text-white" href="index.html"
-          >View all homepage concepts →</a
+        <a class="transition hover:text-white" href="#top"
+          >Back to top</a
         >
       </div>
     </footer>
