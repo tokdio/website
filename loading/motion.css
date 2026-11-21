@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  background: #171411;
+  color: #f6f0e5;
+  font: 1rem / 1.5 system-ui, sans-serif;
+  --amber: #ffbb68;
+  --sequence: 1.65s;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 32rem);
+  text-align: center;
+}
+
+.mark {
+  display: block;
+  width: min(100%, 28rem);
+  overflow: visible;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 1.375rem 0 0;
+  color: #c6b4a4;
+  font: 0.875rem / 1.5 ui-monospace, monospace;
+}
+
+.replay {
+  min-height: 44px;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #665344;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.replay:hover {
+  background: #2b241e;
+}
+
+.replay:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.replay[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.cursor,
+.waiting-smile,
+.whole-apple {
+  opacity: 0;
+}
+
+.cursor {
+  fill: var(--amber);
+}
+
+.bite-motion {
+  transform-box: view-box;
+  transform-origin: 90px 83px;
+}
+
+.crumb-motion {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-playing .mascot-placement {
+  animation: make-room var(--sequence) ease-in-out both;
+}
+
+.is-playing .waiting-smile {
+  animation: whole-apple var(--sequence) linear both;
+}
+
+.is-playing .bite-smile {
+  animation: bite-result var(--sequence) linear both;
+}
+
+.is-playing .cursor {
+  animation: cursor-blink var(--sequence) linear both;
+}
+
+.is-playing .wink {
+  animation: wink-in var(--sequence) linear both;
+}
+
+.is-playing .bite-motion {
+  animation: take-bite var(--sequence) cubic-bezier(0.22, 0.6, 0.25, 1) both;
+}
+
+.is-playing .whole-apple {
+  animation: whole-apple var(--sequence) linear both;
+}
+
+.is-playing .bitten-apple {
+  animation: bite-result var(--sequence) linear both;
+}
+
+.is-playing .crumb-motion {
+  animation: crumb-hop var(--sequence) ease-out both;
+}
+
+.is-playing .crunch-lines {
+  animation: crunch var(--sequence) ease-out both;
+}
+
+.is-playing .wordmark-motion {
+  animation: settle var(--sequence) ease-out both;
+}
+
+@keyframes make-room {
+  0%, 60% { transform: translateX(111px); }
+  88%, 100% { transform: none; }
+}
+
+@keyframes cursor-blink {
+  0%, 12%, 22%, 34% { opacity: 1; }
+  12.1%, 21.9%, 40%, 100% { opacity: 0; }
+}
+
+@keyframes wink-in {
+  0%, 34% { opacity: 0; }
+  42%, 100% { opacity: 1; }
+}
+
+@keyframes take-bite {
+  0%, 40% { transform: translate(4px, 5px) rotate(7deg); }
+  59% { transform: translate(-5px, -4px) rotate(-5deg); }
+  68% { transform: translate(1px, 1px) rotate(3deg); }
+  82%, 100% { transform: none; }
+}
+
+@keyframes whole-apple {
+  0%, 58% { opacity: 1; }
+  58.1%, 100% { opacity: 0; }
+}
+
+@keyframes bite-result {
+  0%, 58% { opacity: 0; }
+  58.1%, 100% { opacity: 1; }
+}
+
+@keyframes crumb-hop {
+  0%, 58% { opacity: 0; transform: translate(7px, 3px) scale(0.5); }
+  67% { opacity: 1; transform: translate(-2px, -5px) scale(1.15); }
+  83%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes crunch {
+  0%, 59% { opacity: 0; }
+  64% { opacity: 1; color: var(--amber); }
+  85%, 100% { opacity: 1; color: inherit; }
+}
+
+@keyframes settle {
+  0%, 60% { opacity: 0; transform: translateY(5px); }
+  91%, 100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-playing * {
+    animation: none !important;
+  }
+}

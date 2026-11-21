@@ -6,19 +6,39 @@
   </mask>
   <mask id="hand-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
     <rect width="120" height="120" fill="#fff"/>
-    <path fill="#000" stroke="#000" stroke-width="5.5" stroke-linejoin="round" d="M83 99c-2-3 0-7 4-8l3-.5c.5-4 4.5-6.5 9-5l2 .7c3-2.8 8.4-1.7 10.4 2.2l2.4 4.8c2.8 5.6.8 11.8-4.3 15.2l-7 4.7c-4.1 2.6-9.9 1.5-13-2.3l-5.4-6.8c-1.3-1.7-1.6-3.4-1.1-5Z"/>
+    <path fill="#000" stroke="#000" stroke-width="2.8" stroke-linejoin="round" d="M102 87q10-2 13 6 4 10-12 18l-10 5-5-5 16-12Z"/>
+    <g transform="rotate(38 97 99)" fill="#000" stroke="#000" stroke-width="2.8">
+      <rect x="87" y="83" width="21" height="9" rx="4"/>
+      <rect x="83" y="95" width="24" height="10" rx="4"/>
+      <rect x="86" y="108" width="18" height="8" rx="3.5"/>
+    </g>
   </mask>
-  <mask id="glove-seams" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+  <mask id="palm-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
     <rect width="120" height="120" fill="#fff"/>
-    <path fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" d="M88 91c4.5-.4 8.8 1.5 11.4 5.4m.5-11c4.5 1.4 7.7 4.4 9.5 8.2"/>
+    <g transform="rotate(38 97 99)" fill="#000" stroke="#000" stroke-width="2.8">
+      <rect x="87" y="83" width="21" height="9" rx="4"/>
+      <rect x="83" y="95" width="24" height="10" rx="4"/>
+      <rect x="86" y="108" width="18" height="8" rx="3.5"/>
+    </g>
   </mask>
   <g mask="url(#fruit-clearance)">
     <path fill-rule="evenodd" d="M45 5a7 7 0 1 0-2 13.7l3.6 8.8c-8.1 1.1-15.6 2.3-20.5 4.5-6.3 2.7-9.8 7.5-10.9 14.7C7.8 47.7 4 53.2 4 63c0 11 5.5 17 14 17 2 0 3.8-.3 5.4-1 4.2 8.3 10.7 10.9 21.4 10.6l28.8-1c13-.5 18.8-7.5 18.1-20.4L90 45c-.8-12.7-7.9-19.4-20.7-19.1l-15.1.3-4.3-10.5A7 7 0 0 0 45 5ZM30.2 47.8c-.4-5.6 2.9-9 8.6-9.6l33.6-3.1c5.7-.6 9 2.2 9.4 8l2.1 24.5c.5 6.2-2.4 9.8-8.6 10.3l-32 2.5c-6.6.5-10.9-2.4-11.6-8.9l-1.5-23.7ZM11.1 63c0-5.9 2.3-9.7 5.7-9.7 3.6 0 6.4 3.8 6.4 9.7 0 6-2.2 9.8-5.7 9.8-3.7 0-6.4-3.8-6.4-9.8Z"/>
     <ellipse cx="46" cy="55" rx="5.3" ry="8.2" transform="rotate(-7 46 55)"/>
-    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6" d="m73 47-9 6 10 2M53 68q6 5 12-1"/>
+    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6" d="m73 47-9 6 10 2"/>
+    <path fill-rule="evenodd" d="M50 67c4 3 9 5 13 2 2.6-1.7 2.4-5.8 4.8-7.8 2.5-2.1 5.8-.8 6 2.4.5 4.5-4.4 9.1-10.2 10.4-5.5 1.2-11.5-.8-15.1-4.7-1.1-1.2.2-3.4 1.5-2.3ZM66 70.4c2.5-1.7 4-4.2 4.2-6.2 1.1 2.6-.8 5.6-4.2 6.2Z"/>
   </g>
   <path mask="url(#hand-clearance)" d="M90 73c9-5 17-1 19 8 3 11-6 23-12 24-4 1-6-2-9-2-4 1-8 4-12-1-6-7-9-15-7-21 4 2 8-1 8-4 4 0 7-3 6-6 2 0 5 1 7 2ZM91 68q3-10 14-11-1 10-14 11Z"/>
+  <path d="M72 74.5q2-.8 2.3 1.1.2 1.4-2.2 2.6-1.8.6-2.1-.7-.4-1.5 2-3Z"/>
   <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M90 75q-3-10 3-15"/>
-  <path mask="url(#glove-seams)" d="M83 99c-2-3 0-7 4-8l3-.5c.5-4 4.5-6.5 9-5l2 .7c3-2.8 8.4-1.7 10.4 2.2l2.4 4.8c2.8 5.6.8 11.8-4.3 15.2l-7 4.7c-4.1 2.6-9.9 1.5-13-2.3l-5.4-6.8c-1.3-1.7-1.6-3.4-1.1-5Z"/>
+  <path mask="url(#palm-clearance)" d="M102 87q10-2 13 6 4 10-12 18l-10 5-5-5 16-12Z"/>
+  <mask id="finger-joints" maskUnits="userSpaceOnUse" x="80" y="80" width="31" height="38">
+    <rect x="80" y="80" width="31" height="38" fill="#fff"/>
+    <path fill="none" stroke="#000" stroke-width="1.6" d="M99 82q-2.6 6.3-.5 11m-.5 1q-3.4 6.1-.8 12m.1 1q-2.8 4.8-.6 10"/>
+  </mask>
+  <g transform="rotate(38 97 99)" mask="url(#finger-joints)">
+    <rect x="87" y="83" width="21" height="9" rx="4"/>
+    <rect x="83" y="95" width="24" height="10" rx="4"/>
+    <rect x="86" y="108" width="18" height="8" rx="3.5"/>
+  </g>
   <path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="m96 34 5-7m1 15 8-5m-5 13 9-1"/>
 </svg>
