@@ -1,0 +1,445 @@
+/* Blog pages. Plain CSS on the landing page's palette and fonts; no runtime. */
+:root {
+  color-scheme: dark;
+  --ink: #171411;
+  --panel: #201c18;
+  --line: rgb(255 255 255 / 0.1);
+  --text: #d6d3d1;
+  --muted: #a8a29e;
+  --strong: #ffffff;
+  --accent: #ffbb68;
+  --paper: #f6f0e5;
+  --paper-ink: #251b14;
+  --paper-muted: #625247;
+  --paper-accent: #934019;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --measure: 68ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 1.0625rem / 1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color: #ffd297;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Header and footer */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgb(23 20 17 / 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4.25rem;
+}
+
+.site-header img {
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--strong);
+}
+
+.nav-links a.button {
+  padding-inline: 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-links a.button:hover {
+  background: #ffd297;
+}
+
+.site-footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-footer strong {
+  margin-right: 0.75rem;
+  color: var(--strong);
+}
+
+.site-footer a {
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--strong);
+}
+
+/* Paper band: the same surface as the landing hero */
+.band {
+  background: var(--paper);
+  color: var(--paper-ink);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.band > .wrap > * {
+  max-width: 62rem;
+}
+
+.band h1 {
+  margin: 0;
+  color: var(--paper-ink);
+  font: 400 clamp(2.5rem, 6.4vw, 4.75rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.band .lede {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  color: var(--paper-muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.band :focus-visible {
+  outline-color: var(--paper-accent);
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  color: var(--paper-accent);
+  font: 600 0.75rem / 1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker a {
+  color: inherit;
+}
+
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--paper-muted);
+  font: 500 0.8125rem / 1.5 var(--mono);
+}
+
+/* Article body */
+.post {
+  max-width: calc(var(--measure) + 2 * clamp(1.25rem, 4vw, 3rem));
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem) 0;
+}
+
+.post > :first-child {
+  margin-top: 0;
+}
+
+.post p,
+.post li {
+  text-wrap: pretty;
+}
+
+.post p {
+  margin: 0 0 1.25rem;
+}
+
+.post h2,
+.post h3 {
+  color: var(--strong);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
+}
+
+.post h2 {
+  margin: 3.5rem 0 1rem;
+  font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+}
+
+.post h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.post strong {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+.post ul,
+.post ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.35rem;
+}
+
+.post li {
+  margin-bottom: 0.5rem;
+}
+
+.post li::marker {
+  color: var(--muted);
+}
+
+.post code {
+  font: 0.9em var(--mono);
+}
+
+/* Key takeaways */
+.post blockquote {
+  margin: 2rem 0 2.5rem;
+  padding: 1.5rem 1.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.post blockquote > p:first-child {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font: 600 0.75rem / 1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.post blockquote > p:first-child strong {
+  color: inherit;
+}
+
+/* Charts */
+.post figure {
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  color: #e7e5e4;
+}
+
+/* Chart labels are sized for about 34rem; narrower screens scroll the chart */
+.post .chart {
+  overflow-x: auto;
+}
+
+.post figure svg {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: auto;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.post figcaption {
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Tables scroll inside their own box on narrow screens */
+.post table {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.post th,
+.post td {
+  min-width: 9rem;
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.post th {
+  color: var(--muted);
+  font: 600 0.75rem / 1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post td:first-child {
+  color: var(--strong);
+  font-weight: 500;
+}
+
+/* The source list is reference material: smaller, and long URLs must wrap */
+#sources + p + ul {
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+#sources + p + ul a {
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 3rem 0 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.tags li {
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 500 0.75rem / 1.4 var(--mono);
+}
+
+/* Blog index */
+.post-list {
+  max-width: 62rem;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 0;
+  list-style: none;
+}
+
+.post-list li {
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-list time,
+.post-list .meta {
+  color: var(--muted);
+  font: 500 0.8125rem / 1.5 var(--mono);
+}
+
+.post-list h2 {
+  margin: 0.6rem 0 0.75rem;
+  font: 400 clamp(1.75rem, 4vw, 2.5rem) / 1.08 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.post-list h2 a {
+  color: var(--strong);
+  text-decoration: none;
+}
+
+.post-list h2 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.post-list p {
+  max-width: 44rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 30rem) {
+  .nav-links .home-link {
+    display: none;
+  }
+}
