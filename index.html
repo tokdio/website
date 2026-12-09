@@ -912,9 +912,9 @@
                       <p
                         class="font-mono text-xs uppercase tracking-[0.06em] text-stone-400"
                       >
-                        You decide
+                        Decision
                         <span id="hero-gate" class="text-white"
-                          >Confirm we have understood the work</span
+                          >You confirm we have understood the work.</span
                         >
                       </p>
                       <span class="hidden font-mono text-xs text-lime sm:inline"
@@ -1792,7 +1792,7 @@ Find and fix the error customers keep hitting at checkout.</textarea
             >
           </p>
         </address>
-        <nav class="flex gap-6 md:flex-col md:gap-3" aria-label="Footer">
+        <nav class="flex flex-wrap gap-x-6 gap-y-3 md:flex-col md:gap-3" aria-label="Footer">
           <a class="transition hover:text-white" href="#tell-us"
             >Tell us the work</a
           >
@@ -2434,7 +2434,7 @@ Find and fix the error customers keep hitting at checkout.</textarea
           document.querySelectorAll('.nav-link[href^="#"]'),
         );
         var trackedSections = Array.prototype.slice
-          .call(document.querySelectorAll("#how, #control, #answers"));
+          .call(document.querySelectorAll("#how, #control, #answers, #tell-us"));
         if ("IntersectionObserver" in window && sectionLinks.length) {
           var navigationObserver = new IntersectionObserver(
             function (entries) {
