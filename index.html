@@ -578,7 +578,7 @@
           </button>
           <a
             class="button-primary min-h-10 px-3 text-xs sm:px-4 md:min-h-11 md:text-sm"
-            href="#mission-brief"
+            href="#tell-us"
           >
             <span class="relative">Tell us the work</span>
           </a>
@@ -631,7 +631,7 @@
               and answer for the result.
             </p>
             <div class="hero-actions">
-              <a class="button-primary" href="#mission-brief">Tell us the work</a>
+              <a class="button-primary" href="#tell-us">Tell us the work</a>
             </div>
           </div>
 
@@ -1175,253 +1175,20 @@
         </div>
       </section>
 
-      <section
-        id="mission-brief"
-        class="section-pad border-y border-white/8 bg-white/[0.015]"
-      >
-        <div
-          class="container-page grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-start"
-        >
-          <div class="reveal lg:sticky lg:top-28">
-            <p class="eyebrow">Build a mission brief</p>
-            <h2 class="mt-5 text-4xl md:text-6xl">
-              Make the work reviewable before it moves.
-            </h2>
-            <p class="mt-6 max-w-xl text-stone-400">
-              Start with one outcome, the evidence you already have, and the
-              decision that must stay human. Your inputs stay on this page until
-              you open an email draft.
-            </p>
-          </div>
+      <!--
+        PLACEHOLDER, not for visitors (homepage-plan.md section 3.4):
+        "Proof." Figures from the factory's own record, with the date,
+        and what share needed a person; one short case. Waiting on the owner:
+        which figures may be public, and a case study a client has agreed to.
+        Do not invent figures, clients or results.
+      -->
 
-          <div class="grid gap-5 md:grid-cols-[0.78fr_1.22fr]">
-            <div
-              class="space-y-3"
-              role="radiogroup"
-              aria-label="Mission starting point"
-            >
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="true"
-                tabindex="0"
-                data-mission="signal"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-cyan transition"
-                  >◌</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Customer signal</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Something customers keep telling you</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="launch"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-pink transition"
-                  >↗</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Product launch</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >An idea that needs a complete route</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="risk"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-amber-300 transition"
-                  >△</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Operational risk</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >A failure that must become controlled</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="growth"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-lime transition"
-                  >⌁</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Growth bottleneck</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Demand, conversion, or retention is stuck</span
-                  ></span
-                >
-              </button>
-            </div>
-
-            <form id="mission-brief-form" novalidate>
-              <article
-                id="brief-card"
-                class="brief-card glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
-              >
-                <div
-                  class="absolute -right-24 -top-24 size-56 rounded-full bg-cyan/10 blur-3xl"
-                  aria-hidden="true"
-                ></div>
-                <div class="relative flex items-center justify-between gap-4">
-                  <p
-                    class="font-mono text-xs uppercase tracking-[0.12em] text-cyan"
-                  >
-                    Reviewable mission brief
-                  </p>
-                  <span
-                    class="rounded-full border border-white/8 px-3 py-1 font-mono text-xs uppercase text-stone-400"
-                  >
-                    Local draft
-                  </span>
-                </div>
-                <h3
-                  id="brief-title"
-                  class="brief-value relative mt-5 text-2xl md:text-3xl"
-                >
-                  Customer signal → bounded work request
-                </h3>
-
-                <div class="relative mt-7 space-y-5">
-                  <label class="field-label" for="mission-outcome">
-                    Outcome to move
-                    <textarea
-                      id="mission-outcome"
-                      class="field-input min-h-28 resize-y normal-case tracking-normal"
-                      name="outcome"
-                      rows="3"
-                      maxlength="240"
-                      required
-                    >
-Find and fix the recurring checkout friction.</textarea
-                    >
-                  </label>
-                  <label class="field-label" for="mission-evidence">
-                    Evidence already available
-                    <input
-                      id="mission-evidence"
-                      class="field-input normal-case tracking-normal"
-                      name="evidence"
-                      type="text"
-                      maxlength="180"
-                      value="Customer conversations + product analytics"
-                    />
-                  </label>
-                  <label class="field-label" for="mission-gate">
-                    Decision that must stay human
-                    <input
-                      id="mission-gate"
-                      class="field-input normal-case tracking-normal"
-                      name="gate"
-                      type="text"
-                      maxlength="180"
-                      required
-                      value="Approve the problem and success measure"
-                    />
-                  </label>
-                </div>
-
-                <dl class="relative mt-7 grid gap-3 sm:grid-cols-2">
-                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-stone-400">
-                      Proposed crew
-                    </dt>
-                    <dd
-                      id="brief-crew"
-                      class="brief-value mt-2 text-sm font-semibold text-white"
-                    >
-                      Beacon → Craft → Aegis
-                    </dd>
-                  </div>
-                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-stone-400">
-                      First action after approval
-                    </dt>
-                    <dd class="mt-2 text-sm text-stone-300">
-                      Create only after explicit confirmation
-                    </dd>
-                  </div>
-                </dl>
-
-                <button
-                  class="button-primary relative mt-7 w-full"
-                  type="submit"
-                >
-                  Generate local brief
-                </button>
-                <p class="mt-3 text-center text-xs text-stone-400">
-                  Your inputs stay on this page. Nothing is sent until you open
-                  an email draft.
-                </p>
-
-                <div
-                  id="brief-result"
-                  class="relative mt-6 hidden rounded-xl border border-lime/20 bg-lime/[0.055] p-5"
-                  role="status"
-                  aria-live="polite"
-                  tabindex="-1"
-                >
-                  <p
-                    class="font-mono text-xs uppercase tracking-[0.1em] text-lime"
-                  >
-                    Brief ready for review
-                  </p>
-                  <p
-                    id="brief-result-summary"
-                    class="mt-3 text-sm text-stone-300"
-                  ></p>
-                  <textarea
-                    id="brief-copy-source"
-                    class="sr-only"
-                    aria-hidden="true"
-                    tabindex="-1"
-                    readonly
-                  ></textarea>
-                  <div class="mt-5 flex flex-col gap-2 sm:flex-row">
-                    <button
-                      id="copy-brief"
-                      class="button-secondary flex-1"
-                      type="button"
-                    >
-                      Copy brief
-                    </button>
-                    <a
-                      id="brief-email"
-                      class="button-secondary flex-1"
-                      href="mailto:mission@tokdio.com"
-                      >Open email draft</a
-                    >
-                  </div>
-                </div>
-              </article>
-            </form>
-          </div>
-        </div>
-      </section>
+      <!--
+        PLACEHOLDER, not for visitors (homepage-plan.md section 3.5):
+        "What you can buy." Four cards: readiness audit, factory setup,
+        managed factory, delivery at a fixed price. Waiting on the owner to
+        confirm the offers and whether to show any price.
+      -->
 
       <section id="control" class="section-pad">
         <div class="container-page">
@@ -1735,74 +1502,20 @@ Find and fix the recurring checkout friction.</textarea
         </div>
       </section>
 
-      <section class="section-pad">
-        <div class="container-page">
-          <div
-            class="reveal grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"
-          >
-            <div>
-              <p class="eyebrow">The return package</p>
-              <h2 class="mt-5 text-4xl md:text-6xl">
-                A completed mission returns more than an answer.
-              </h2>
-            </div>
-            <p class="max-w-2xl text-stone-400 lg:justify-self-end">
-              It returns reviewable outputs, operating evidence, preserved
-              context, explicit uncertainty, and the next product signal.
-            </p>
-          </div>
-          <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6"
-            >
-              <span class="font-mono text-xs uppercase text-cyan"
-                >01 · Direction</span
-              >
-              <h3 class="mt-5 text-xl">A decision-ready brief</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Problem, business case, requirement, acceptance criteria, and
-                named owner.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:70ms]"
-            >
-              <span class="font-mono text-xs uppercase text-blue"
-                >02 · Production</span
-              >
-              <h3 class="mt-5 text-xl">Reviewable work</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Design, software, campaigns, relationship actions, or support
-                resolutions.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:140ms]"
-            >
-              <span class="font-mono text-xs uppercase text-pink"
-                >03 · Proof</span
-              >
-              <h3 class="mt-5 text-xl">Evidence and economics</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Sources, reviews, verification state, cost context, approvals,
-                and failures.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:210ms]"
-            >
-              <span class="font-mono text-xs uppercase text-lime"
-                >04 · Learning</span
-              >
-              <h3 class="mt-5 text-xl">The next signal</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Production, market, sales, and support evidence returns to
-                Beacon.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
+      <!--
+        PLACEHOLDER, not for visitors (homepage-plan.md section 3.7):
+        "Who is behind it." The founder by name, the team's years of client
+        work, Kathmandu, and "a service of Truemark Private Limited". Waiting on
+        the owner for a short biography and photograph, or a decision to do
+        without.
+      -->
+
+      <!--
+        PLACEHOLDER, not for visitors (homepage-plan.md section 3.8):
+        "Beyond software." One honest paragraph: software is where the
+        proof is; other fields follow when the same checks exist. Waiting on the
+        owner to decide whether to include it (build order step 2).
+      -->
 
       <section
         id="answers"
@@ -1810,9 +1523,9 @@ Find and fix the recurring checkout friction.</textarea
       >
         <div class="container-page reveal grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <p class="eyebrow">Questions worth answering</p>
+            <p class="eyebrow">Questions</p>
             <h2 class="mt-5 text-4xl md:text-5xl">
-              Before consequential work moves.
+              What owners ask before they start.
             </h2>
           </div>
           <div class="divide-y divide-white/10 border-y border-white/10">
@@ -1820,16 +1533,18 @@ Find and fix the recurring checkout friction.</textarea
               <summary
                 class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
               >
-                What is Tokdio in practice?<span
+                What is tokdio?<span
                   class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
                   >+</span
                 >
               </summary>
               <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Tokdio is a human-governed mission system—not a self-serve SaaS
-                seat or an autonomous agency. You bring a bounded outcome;
-                Tokdio assembles the crew and operating tools while your people
-                retain authority over consequential decisions.
+                We set up AI-run work for your business, staff it with engineers,
+                and answer for the result. Software is the first field, because
+                that is where we can show the record. It is not a tool you sign
+                up for and run alone, and the agents are never left
+                unattended.
               </p>
             </details>
             <details class="group py-6">
@@ -1851,75 +1566,328 @@ Find and fix the recurring checkout friction.</textarea
               <summary
                 class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
               >
-                What decisions stay human?<span
+                Who owns the code?<span
                   class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
                   >+</span
                 >
               </summary>
               <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Authority is mission-specific. Sensitive publication, material
-                spend, production mutation, contractual commitments, and final
-                accountability remain inside explicit owner-defined gates.
+                The work is done in your own code repository, so it is in your
+                hands from the first change. Ownership is written into the
+                agreement before any paid work starts.
               </p>
             </details>
             <details class="group py-6">
               <summary
                 class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
               >
-                What happens when evidence is missing?<span
+                What does it cost to start?<span
                   class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
                   >+</span
                 >
               </summary>
               <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                The gap remains visible. Crews surface uncertainty, blocked
-                access, unavailable systems, and failed verification instead of
-                converting them into invented confidence.
+                Telling us the work costs nothing. We reply with what we
+                understood and a proposed first step. You get an estimate of
+                time and cost before any paid work starts, and you decide
+                whether to go ahead.
               </p>
             </details>
             <details class="group py-6">
               <summary
                 class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
               >
-                How do we start?<span
+                What happens when an agent fails?<span
                   class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
                   >+</span
                 >
               </summary>
               <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Build a local mission brief from a goal, backlog, risk, customer
-                signal, or operating mess. Review the outcome, evidence,
-                constraints, authority, budget, and first durable action before
-                choosing to send it.
+                It goes on the record, not under the rug. The agent tries again
+                or an engineer takes over. A failed attempt is never reported to
+                you as done.
+              </p>
+            </details>
+            <details class="group py-6">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
+              >
+                Where does our data go?<span
+                  class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
+                Only where the work needs it. Agents work inside the access you
+                give them. Before work starts, we agree in writing which systems
+                and which AI providers may see your code or data.
+              </p>
+            </details>
+            <details class="group py-6">
+              <summary
+                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
+              >
+                Which decisions stay with us?<span
+                  class="font-mono text-cyan transition group-open:rotate-45"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+              <p class="mt-4 max-w-3xl text-sm text-stone-400">
+                The ones that matter: what gets built, what it may cost, what
+                goes live, and whether the work is finished. You also decide
+                anything that touches money, customers or contracts.
               </p>
             </details>
           </div>
         </div>
       </section>
 
-      <section class="relative overflow-hidden py-24 md:py-36">
-        <div class="container-page reveal relative text-center">
-          <h2
-            class="mx-auto mt-6 max-w-6xl text-5xl leading-[0.96] md:text-7xl lg:text-8xl"
-          >
-            Make the mission reviewable before it moves.
-          </h2>
-          <p
-            class="mx-auto mt-7 max-w-2xl text-stone-400"
-          >
-            Turn the goal, backlog, signal, risk, or mess into a brief with a
-            bounded outcome, available evidence, proposed crew, and explicit
-            human gate.
-          </p>
-          <div
-            class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"
-          >
-            <a class="button-primary" href="#mission-brief"
-              ><span class="relative">Build a mission brief</span
-              ></a
-            ><a class="button-secondary" href="#how"
-              >See how it works</a
+      <section id="tell-us" class="section-pad border-t border-white/8">
+        <div
+          class="container-page grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-start"
+        >
+          <div class="reveal lg:sticky lg:top-28">
+            <p class="eyebrow">Tell us the work</p>
+            <h2 class="mt-5 text-4xl md:text-6xl">
+              Start with one piece of work.
+            </h2>
+            <p class="mt-6 max-w-xl text-stone-400">
+              Say what needs doing, what you already have, and what you want to
+              decide yourself. This prepares an email for you to send; nothing
+              leaves this page until you send it. We reply by email.
+            </p>
+          </div>
+
+          <div class="grid gap-5 md:grid-cols-[0.78fr_1.22fr]">
+            <div
+              class="space-y-3"
+              role="radiogroup"
+              aria-label="What kind of work"
             >
+              <button
+                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
+                type="button"
+                role="radio"
+                aria-checked="true"
+                tabindex="0"
+                data-mission="broken"
+              >
+                <span
+                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-cyan transition"
+                  >◌</span
+                ><span
+                  ><span class="block text-sm font-semibold text-white"
+                    >Something keeps breaking</span
+                  ><span class="mt-1 block text-xs text-stone-400"
+                    >An error or failure that keeps coming back</span
+                  ></span
+                >
+              </button>
+              <button
+                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-mission="build"
+              >
+                <span
+                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-pink transition"
+                  >↗</span
+                ><span
+                  ><span class="block text-sm font-semibold text-white"
+                    >Something new to build</span
+                  ><span class="mt-1 block text-xs text-stone-400"
+                    >A feature or tool your business needs</span
+                  ></span
+                >
+              </button>
+              <button
+                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-mission="update"
+              >
+                <span
+                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-amber-300 transition"
+                  >△</span
+                ><span
+                  ><span class="block text-sm font-semibold text-white"
+                    >Old software to update</span
+                  ><span class="mt-1 block text-xs text-stone-400"
+                    >Code that is out of date or hard to change</span
+                  ></span
+                >
+              </button>
+              <button
+                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+                data-mission="backlog"
+              >
+                <span
+                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-lime transition"
+                  >⌁</span
+                ><span
+                  ><span class="block text-sm font-semibold text-white"
+                    >A backlog to clear</span
+                  ><span class="mt-1 block text-xs text-stone-400"
+                    >A list of jobs your team cannot get to</span
+                  ></span
+                >
+              </button>
+            </div>
+
+            <form id="mission-brief-form" novalidate>
+              <article
+                id="brief-card"
+                class="brief-card glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
+              >
+                <div
+                  class="absolute -right-24 -top-24 size-56 rounded-full bg-cyan/10 blur-3xl"
+                  aria-hidden="true"
+                ></div>
+                <div class="relative flex items-center justify-between gap-4">
+                  <p
+                    class="font-mono text-xs uppercase tracking-[0.12em] text-cyan"
+                  >
+                    Your message
+                  </p>
+                  <span
+                    class="rounded-full border border-white/8 px-3 py-1 font-mono text-xs uppercase text-stone-400"
+                  >
+                    Draft on this page
+                  </span>
+                </div>
+                <h3
+                  id="brief-title"
+                  class="brief-value relative mt-5 text-2xl md:text-3xl"
+                >
+                  A recurring fault → a checked fix
+                </h3>
+
+                <div class="relative mt-7 space-y-5">
+                  <label class="field-label" for="mission-outcome">
+                    The work
+                    <textarea
+                      id="mission-outcome"
+                      class="field-input min-h-28 resize-y normal-case tracking-normal"
+                      name="outcome"
+                      rows="3"
+                      maxlength="240"
+                      required
+                    >
+Find and fix the error customers keep hitting at checkout.</textarea
+                    >
+                  </label>
+                  <label class="field-label" for="mission-evidence">
+                    What you already have
+                    <input
+                      id="mission-evidence"
+                      class="field-input normal-case tracking-normal"
+                      name="evidence"
+                      type="text"
+                      maxlength="180"
+                      value="Error reports and customer complaints"
+                    />
+                  </label>
+                  <label class="field-label" for="mission-gate">
+                    What you want to decide yourself
+                    <input
+                      id="mission-gate"
+                      class="field-input normal-case tracking-normal"
+                      name="gate"
+                      type="text"
+                      maxlength="180"
+                      required
+                      value="Approve the fix before it goes live"
+                    />
+                  </label>
+                </div>
+
+                <dl class="relative mt-7 grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
+                    <dt class="font-mono text-xs uppercase text-stone-400">
+                      How it would run
+                    </dt>
+                    <dd
+                      id="brief-crew"
+                      class="brief-value mt-2 text-sm font-semibold text-white"
+                    >
+                      Understand → Scope → Build → Verify → Hand over
+                    </dd>
+                  </div>
+                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
+                    <dt class="font-mono text-xs uppercase text-stone-400">
+                      Before any work starts
+                    </dt>
+                    <dd class="mt-2 text-sm text-stone-300">
+                      You approve the scope and the estimate
+                    </dd>
+                  </div>
+                </dl>
+
+                <button
+                  class="button-primary relative mt-7 w-full"
+                  type="submit"
+                >
+                  Tell us the work
+                </button>
+                <p class="mt-3 text-center text-xs text-stone-400">
+                  This prepares an email. Nothing leaves this page until you
+                  send it.
+                </p>
+
+                <div
+                  id="brief-result"
+                  class="relative mt-6 hidden rounded-xl border border-lime/20 bg-lime/[0.055] p-5"
+                  role="status"
+                  aria-live="polite"
+                  tabindex="-1"
+                >
+                  <p
+                    class="font-mono text-xs uppercase tracking-[0.1em] text-lime"
+                  >
+                    Ready to send
+                  </p>
+                  <p
+                    id="brief-result-summary"
+                    class="mt-3 text-sm text-stone-300"
+                  ></p>
+                  <textarea
+                    id="brief-copy-source"
+                    class="sr-only"
+                    aria-hidden="true"
+                    tabindex="-1"
+                    readonly
+                  ></textarea>
+                  <div class="mt-5 flex flex-col gap-2 sm:flex-row">
+                    <button
+                      id="copy-brief"
+                      class="button-secondary flex-1"
+                      type="button"
+                    >
+                      Copy message
+                    </button>
+                    <a
+                      id="brief-email"
+                      class="button-secondary flex-1"
+                      href="mailto:prakash@truemark.com.np"
+                      >Open email draft</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </form>
           </div>
         </div>
       </section>
@@ -2050,34 +2018,35 @@ Find and fix the recurring checkout friction.</textarea
           },
         ];
 
+        var ROUTE = "Understand → Scope → Build → Verify → Hand over";
         var missions = {
-          signal: {
-            title: "Customer signal → bounded work request",
-            outcome: "Find and fix the recurring checkout friction.",
-            crew: "Beacon → Craft → Aegis",
-            evidence: "Customer conversations + product analytics",
-            gate: "Approve the problem and success measure",
+          broken: {
+            title: "A recurring fault → a checked fix",
+            outcome: "Find and fix the error customers keep hitting at checkout.",
+            crew: ROUTE,
+            evidence: "Error reports and customer complaints",
+            gate: "Approve the fix before it goes live",
           },
-          launch: {
-            title: "Product launch → complete route to learning",
-            outcome: "Take the new product from concept to market learning.",
-            crew: "Beacon → Craft → Aegis → Rally",
-            evidence: "Market case + approved experience",
-            gate: "Approve scope, release, and public claims",
+          build: {
+            title: "A new feature → a scoped first version",
+            outcome: "Add online booking to our website.",
+            crew: ROUTE,
+            evidence: "A short description and who will use it",
+            gate: "Approve the scope and the estimate",
           },
-          risk: {
-            title: "Operational risk → verified safe path",
-            outcome: "Contain the failure and build a verified safe path.",
-            crew: "Aegis → Resolve → Beacon",
-            evidence: "Logs + incidents + affected customer context",
-            gate: "Approve production mutation and residual risk",
+          update: {
+            title: "Old code → a supported, tested version",
+            outcome: "Move our app to a supported version without breaking it.",
+            crew: ROUTE,
+            evidence: "The code repository and what must keep working",
+            gate: "Approve each step before it goes live",
           },
-          growth: {
-            title: "Growth bottleneck → measurable experiment",
-            outcome: "Find where demand stops and restore the loop.",
-            crew: "Beacon → Rally → Bridge → Resolve",
-            evidence: "Attribution + pipeline + customer conversations",
-            gate: "Approve the experiment and spend boundary",
+          backlog: {
+            title: "A backlog → finished items, one at a time",
+            outcome: "Clear the oldest items on our list of fixes.",
+            crew: "Scope once, then Build → Verify → Hand over for each item",
+            evidence: "The list of items and how to test them",
+            gate: "Accept each item as it is finished",
           },
         };
 
@@ -2427,11 +2396,11 @@ Find and fix the recurring checkout friction.</textarea
             var gate = gateField ? gateField.value.trim() : "";
             if (outcomeField)
               outcomeField.setCustomValidity(
-                outcome ? "" : "Name the outcome you want to move.",
+                outcome ? "" : "Say what needs doing.",
               );
             if (gateField)
               gateField.setCustomValidity(
-                gate ? "" : "Name the decision that must stay human.",
+                gate ? "" : "Say what you want to decide yourself.",
               );
             if (!briefForm.reportValidity()) return;
 
@@ -2440,24 +2409,24 @@ Find and fix the recurring checkout friction.</textarea
             );
             var mission = missions[selected.getAttribute("data-mission")];
             briefText =
-              "TOKDIO MISSION BRIEF\n\n" +
-              "Outcome\n" +
+              "The work, for tokdio\n\n" +
+              "The work\n" +
               outcome +
-              "\n\nEvidence already available\n" +
+              "\n\nWhat we already have\n" +
               (evidence || "Not yet identified") +
-              "\n\nProposed crew\n" +
+              "\n\nHow it would run\n" +
               mission.crew +
-              "\n\nDecision that stays human\n" +
+              "\n\nWhat I want to decide myself\n" +
               gate +
-              "\n\nFirst action after approval\nCreate work only after explicit confirmation.";
+              "\n\nBefore any work starts\nI approve the scope and the estimate.";
 
             text(
               "brief-result-summary",
-              "Outcome: " +
+              "The work: " +
                 outcome +
-                " Proposed crew: " +
+                " How it would run: " +
                 mission.crew +
-                ". Human gate: " +
+                ". You decide: " +
                 gate +
                 ".",
             );
@@ -2466,8 +2435,8 @@ Find and fix the recurring checkout friction.</textarea
             var email = document.getElementById("brief-email");
             if (email)
               email.href =
-                "mailto:mission@tokdio.com?subject=" +
-                encodeURIComponent("Tokdio mission: " + outcome.slice(0, 72)) +
+                "mailto:prakash@truemark.com.np?subject=" +
+                encodeURIComponent("The work: " + outcome.slice(0, 72)) +
                 "&body=" +
                 encodeURIComponent(briefText);
             if (briefResult) {
@@ -2483,10 +2452,10 @@ Find and fix the recurring checkout friction.</textarea
         if (copyBrief)
           copyBrief.addEventListener("click", function () {
             function copied() {
-              text("copy-brief", "Brief copied");
+              text("copy-brief", "Message copied");
               copyBrief.classList.add("is-confirmed");
               window.setTimeout(function () {
-                text("copy-brief", "Copy brief");
+                text("copy-brief", "Copy message");
                 copyBrief.classList.remove("is-confirmed");
               }, 1800);
             }
