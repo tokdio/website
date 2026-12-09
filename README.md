@@ -6,8 +6,7 @@ People accountable. Agents working. Work done.
 
 tokdio sets up AI-run work for a business, staffs it with engineers, and
 answers for the result. Software is the first field, because that is where the
-record of the work can be shown. tokdio is a service of Truemark Private
-Limited, Kathmandu.
+record of the work can be shown. A Truemark company.
 
 ## Local preview
 
