@@ -1,8 +1,13 @@
-# Tokdio website
+# tokdio website
 
-The public landing page for [Tokdio](https://tokdio.github.io/website/).
+The public homepage for [tokdio](https://tokdio.github.io/website/).
 
-Tokdio turns business outcomes into shipped, sold, and supported software while people retain authority over direction, budgets, approvals, and evidence.
+People accountable. Agents working. Work done.
+
+tokdio sets up AI-run work for a business, staffs it with engineers, and
+answers for the result. Software is the first field, because that is where the
+record of the work can be shown. tokdio is a service of Truemark Private
+Limited, Kathmandu.
 
 ## Local preview
 
