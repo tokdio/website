@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="What our AI gateway does when a model fails: retries, timeouts, the fallbacks we have not configured, three quiet failures, and how we watch the gateway." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>When a Provider Is Down: Fallbacks and Honest Errors | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/litellm-when-a-provider-is-down/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="When a Provider Is Down: Fallbacks and Honest Errors" />
+    <meta property="og:description" content="What our AI gateway does when a model fails: retries, timeouts, the fallbacks we have not configured, three quiet failures, and how we watch the gateway." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/litellm-when-a-provider-is-down/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "When a Provider Is Down: Fallbacks and Honest Errors",
+        "description": "What our AI gateway does when a model fails: retries, timeouts, the fallbacks we have not configured, three quiet failures, and how we watch the gateway.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/litellm-when-a-provider-is-down/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../../">Home</a>
+          <a href="../" aria-current="page">Blog</a>
+          <a class="button" href="../../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>When a Provider Is Down: Fallbacks and Honest Errors</h1>
+          <p class="lede">What our AI gateway does when a model fails: retries, timeouts, the fallbacks we have not configured, three quiet failures, and how we watch the gateway.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2026-12-09">9 December 2026</time></li>
+            <li>9 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>Every model you depend on will fail some day. A gateway can soften that. It can also hide it, which is worse. This post covers the three reliability settings we run, what fallbacks are and why our gateway has none, three failures that look like success, and how we watch the whole thing.</p>
+<p>We say "not run" where we have not run something. Where we say "the documentation says", we read the current LiteLLM documentation on 9 December 2026. We run v1.110.3, and the documentation is not pinned to that exact release.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li>Our gateway sets <code>num_retries: 2</code>, <code>request_timeout: 600</code> and <code>drop_params: true</code>. It configures no fallbacks.</li>
+<li>A fallback changes which model answers. Add one only where the caller can accept that.</li>
+<li>A passing liveness check, an expired provider key and a provider's monthly cap all fail later or elsewhere than you expect. Test each end to end.</li>
+<li>Our availability target is 99.5% over 28 days. It is provisional and it measures liveness only.</li>
+</ul>
+</blockquote>
+<p>This is the seventh post in the series. The <a href="https://www.tokdio.com/blog/litellm-your-own-ai-machine/">last one</a> put a local model behind the gateway. The <a href="https://www.tokdio.com/blog/litellm-what-we-got-wrong/">next one</a> lists what we got wrong.</p>
+<h2 id="what-do-our-three-settings-do">What do our three settings do?</h2>
+<p>This is the whole reliability section of our <code>config.yaml</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">litellm_settings</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">drop_params</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">num_retries</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">request_timeout</span><span class="kw">:</span><span class="at"> </span><span class="dv">600</span></span></code></pre></div>
+<p><strong><code>num_retries: 2</code>.</strong> LiteLLM retries a failed call to the same model name twice before it gives up. The documentation's example describes the setting as retrying "on each model_name". So a call can be tried three times.</p>
+<p><strong><code>request_timeout: 600</code>.</strong> A call that takes more than 600 seconds raises a timeout error. Ten minutes is long. The file does not say why we chose it. Our reading is that the local model is slow and reasons before it answers. Put the two settings together and one stuck call could hold a caller for around thirty minutes, by simple arithmetic. We have not timed that.</p>
+<p><strong><code>drop_params: true</code>.</strong> Providers disagree about which OpenAI-style parameters they accept. With this on, LiteLLM drops a parameter the backend does not support instead of returning a 400 (<a href="https://docs.litellm.ai/docs/completion/drop_params">docs</a>). It only drops unsupported OpenAI parameters. Others pass through to the provider.</p>
+<p>The cost of that last setting is quiet. A caller asks for a structured response format, the backend cannot honour it, and the call still succeeds with plain text. If your callers check their own output, that is fine. If they trust it, you have traded a loud error for a silent one.</p>
+<p>There are also retries outside the gateway. Our factory's record for 5 and 6 December shows agent runs that restarted three times and then stopped, on a "502 status code (no body)" from the gateway in one case and on a name, <code>litellm.home</code>, that would not resolve in others. The record gives no cause for the 502. The name lookup failed before any request reached the gateway. Both are a reminder that a failure can happen in more than one place, and each place may retry on its own.</p>
+<h2 id="does-our-gateway-have-fallbacks">Does our gateway have fallbacks?</h2>
+<p>No. The <code>config.yaml</code> has no <code>fallbacks</code>, no <code>default_fallbacks</code> and no router settings. Our README's opening line says the gateway holds "failover" in one place. That is aspiration, not the file. We have not exported the routes stored in the database to check them for settings of their own.</p>
+<p>A fallback tells the gateway: if this model name fails after its retries, try that one. The documentation shows the shape (<a href="https://docs.litellm.ai/docs/proxy/reliability">reliability docs</a>):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">litellm_settings</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">fallbacks</span><span class="kw">:</span><span class="at"> </span><span class="kw">[{</span><span class="fu">&quot;shuri/qwen4&quot;</span><span class="kw">:</span><span class="fu"> </span><span class="kw">[</span><span class="st">&quot;qwen-cloud/qwen3.8-flash&quot;</span><span class="kw">]}]</span></span></code></pre></div>
+<p>We have not run this ourselves yet. Facts from the documentation:</p>
+<ul>
+<li>Fallbacks are tried in the order listed, after the retries on the first name are used up.</li>
+<li><code>fallbacks</code> covers errors in general, such as a rate limit. Context-window overflows and content-policy refusals have their own settings, <code>context_window_fallbacks</code> and <code>content_policy_fallbacks</code>.</li>
+<li><code>default_fallbacks</code> names a group to try when a model with no entry of its own fails.</li>
+<li>The hop limit is <code>max_fallbacks</code>, which defaults to 5.</li>
+<li>A caller can also send <code>fallbacks</code> in a single request's body.</li>
+</ul>
+<p>Think before you add one, because a fallback changes the answer. It may change the model, the quality and the price. For us it could also change where a prompt goes: from a machine on our network to a hosted provider. A fallback is right for a caller that does not care which model answered. It is wrong for one that needs the local route for privacy.</p>
+<p>A fallback can also hide an outage from you. The caller sees a success, so check the gateway's logs, where the public name and the upstream model are recorded separately.</p>
+<h3 id="where-do-our-agents-fail-over">Where do our agents fail over?</h3>
+<p>In the agents, not the gateway. Two of our Hermes agent homes have their own provider order, written down in a runbook. The gateway is the second of four tiers:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Provider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary</td>
+<td>Claude, on a subscription login, outside the gateway</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>qwen-cloud</code>, through the gateway, on a key with a budget</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A free model on Nous</td>
+</tr>
+<tr>
+<td>3</td>
+<td>OpenAI Codex</td>
+</tr>
+</tbody>
+</table>
+<p>The runbook marks this plainly as not applied to any host yet. The live agents still run the order they had before.</p>
+<p>An agent that fails over itself knows its task and can decide whether a weaker model is acceptable. The gateway cannot. The cost is that each agent carries its own list.</p>
+<h2 id="which-failures-look-like-success">Which failures look like success?</h2>
+<p>Three, all from our README.</p>
+<p><strong>The liveness check passes while a route fails.</strong> <code>/health/liveliness</code> returns 200 when the process is up. The documentation says it checks no dependencies. <code>/health/readiness</code> adds a database check, still not a model check. A route can be broken, or a provider can reject you, while both stay green (<a href="https://docs.litellm.ai/docs/proxy/health">health docs</a>).</p>
+<p>The model-level check is <code>GET /health</code>. It sends a real test request to each model, so it costs tokens each time unless you turn on background checks (<code>background_health_checks</code> and <code>health_check_interval</code> under <code>general_settings</code>). We have not turned them on. What we do is send one real request after any change:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> http://litellm.home/v1/chat/completions <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LITELLM_API_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;hetzner/qwen3.8-27b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}]}&#39;</span></span></code></pre></div>
+<p><strong>An expired provider key fails only at call time.</strong> The key sits encrypted in the database. Nothing tests it until a request uses it. Then it comes back through the gateway as the provider's 401. Our README says so for Hetzner. A 401 can also be the gateway rejecting the caller's own key, so read the error text before you rotate anything. The documentation shows the gateway's own rejection as "Authentication Error, Invalid API key provided." A provider's 401 should read differently, though we have not captured one to show you.</p>
+<p><strong>A provider's monthly cap arrives as a payment error.</strong> Our shared OpenRouter key has a monthly cap and has already returned HTTP 402. The README's remedy is a matching gateway budget, so the gateway stops the caller before the provider does. Budget exceeded errors come from the gateway itself, before any provider call, and read as <code>budget_exceeded</code>.</p>
+<p>Two cautions here. First, our README says the result is "a clean 429". The documentation for the version we run says the default status is 422, changed from 429 in v1.104.0 because SDKs retry a 429 on their own, and a retry cannot help once a budget is spent. You can set <code>budget_exceeded_status_code: 429</code> to get the old behaviour. We have not, so for us it is 422. Second, the README lists the budget as something to do. We cannot tell from the repository whether it exists. The sum of the keys' budgets must also stay under the provider's cap, or the gateway will not hit it first. That is our reasoning, not the README's.</p>
+<h2 id="what-do-we-watch-and-what-do-we-not">What do we watch, and what do we not?</h2>
+<p><strong>Availability target.</strong> 99.5% over 28 days, which leaves 201.6 minutes of error budget per window. The measure is <code>probe_success</code> for <code>/health/liveliness</code> from a probe on a separate monitoring host, divided by all probes in the window. Three Uptime Kuma alerts read burn-rate rules from Prometheus: fast, slow and ticket. The SLO document marks the target as provisional.</p>
+<p>It measures liveness only, so by the section above it cannot see a broken route.</p>
+<p>Our error budget policy says what the budget changes:</p>
+<table>
+<thead>
+<tr>
+<th>Budget remaining</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over 50%</td>
+<td>Normal change cadence</td>
+</tr>
+<tr>
+<td>25 to 50%</td>
+<td>Change the host only for fixes and security updates</td>
+</tr>
+<tr>
+<td>Under 25%</td>
+<td>Freeze non-essential changes; reliability work next</td>
+</tr>
+<tr>
+<td>Exhausted</td>
+<td>Freeze until recovered or the owner records an exception; write a postmortem</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Not done yet, as our sources mark it:</strong></p>
+<ul>
+<li>No measured history. The target stays provisional until one full 28-day window is recorded.</li>
+<li>All three alert levels go to one email channel. The SLO document says delivery through it was not test-fired.</li>
+<li>No plain Uptime Kuma monitor on the gateway itself. The README calls it a manual step in the Kuma screen. The inventory lists it as open.</li>
+<li>Nothing in our sources shows a per-route check running on a schedule. That is the gap the section above describes.</li>
+</ul>
+<p><strong>Memory limit and restart policy.</strong> The gateway container has <code>mem_limit: 1536m</code> and <code>restart: unless-stopped</code>. The reason is a public report that LiteLLM's memory climbs over days until a restart (<a href="https://github.com/BerriAI/litellm/issues/12685">issue 12685</a>). We have not reproduced it. The host also runs our web app, its worker, a CI runner, two image builders and a proxy in about 6.1 GiB, so a leak would starve its neighbours. A limit turns "eats the host" into "restarts and shows up in Kuma". The database container is limited to 512 MB. If Kuma starts flapping, read <code>docker stats</code> first.</p>
+<p>One Docker detail: <code>restart: unless-stopped</code> restarts a container that exits, as an out-of-memory kill does. It does not restart one that is only marked unhealthy.</p>
+<p><strong>Nightly dump, and what it leaves out.</strong> A timer runs <code>pg_dump</code> at 03:40 local time, compresses the result and writes it to a shared drive. It keeps 14 dumps. The dump does not contain <code>LITELLM_SALT_KEY</code>. That key encrypts every provider key stored through the admin screen, so a restore needs the dump and the key together. Without the key, every provider key has to be entered again. The key cannot be rotated. We keep it in our password manager. Our README records no restore test, and it warns that the shared drive is not host-isolated, so do not treat the dump as secret-free.</p>
+<h2 id="what-to-do-this-week">What to do this week</h2>
+<ol type="1">
+<li>Write down your retry and timeout settings and add the two together.</li>
+<li>Decide per caller whether a different model answering is acceptable. If not, add no fallback.</li>
+<li>Send one real request per route after every key change.</li>
+<li>Set a gateway budget below each provider's cap, and know the status code your version returns.</li>
+<li>Put the salt key where the dump is not.</li>
+</ol>
+<p>tokdio sets this up for teams. <a href="https://www.tokdio.com/#tell-us">Tell us the work</a> and we will say what we would watch in your gateway.</p>
+<h2 id="sources">Sources</h2>
+<p>All retrieved 2026-12-09. Our gateway configuration, README, SLO documents and agent runbook are our own records.</p>
+<ul>
+<li>LiteLLM, "Reliability: fallbacks, retries, timeouts, cooldowns", <a href="https://docs.litellm.ai/docs/proxy/reliability">https://docs.litellm.ai/docs/proxy/reliability</a></li>
+<li>LiteLLM, "Drop unsupported params", <a href="https://docs.litellm.ai/docs/completion/drop_params">https://docs.litellm.ai/docs/completion/drop_params</a></li>
+<li>LiteLLM, "Health checks", <a href="https://docs.litellm.ai/docs/proxy/health">https://docs.litellm.ai/docs/proxy/health</a></li>
+<li>LiteLLM, "Budget exceeded errors", <a href="https://docs.litellm.ai/docs/proxy/budget_exceeded_errors">https://docs.litellm.ai/docs/proxy/budget_exceeded_errors</a></li>
+<li>BerriAI/litellm, issue 12685 (memory growth), <a href="https://github.com/BerriAI/litellm/issues/12685">https://github.com/BerriAI/litellm/issues/12685</a></li>
+</ul>
+        <ul class="tags" aria-label="Topics">
+          <li>LiteLLM</li>
+          <li>AI gateway</li>
+          <li>reliability</li>
+          <li>monitoring</li>
+          <li>AI agents</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">All posts</a>
+      </div>
+    </footer>
+  </body>
+</html>

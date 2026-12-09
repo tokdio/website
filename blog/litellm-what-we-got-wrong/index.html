@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="The mistakes and surprises from running a LiteLLM gateway: a firewall rule that did nothing, a key we can't rotate, green health checks over broken routes, and the items still open today." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>What We Got Wrong Setting Up Our AI Gateway | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/litellm-what-we-got-wrong/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="What We Got Wrong Setting Up Our AI Gateway" />
+    <meta property="og:description" content="The mistakes and surprises from running a LiteLLM gateway: a firewall rule that did nothing, a key we can't rotate, green health checks over broken routes, and the items still open today." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/litellm-what-we-got-wrong/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "What We Got Wrong Setting Up Our AI Gateway",
+        "description": "The mistakes and surprises from running a LiteLLM gateway: a firewall rule that did nothing, a key we can't rotate, green health checks over broken routes, and the items still open today.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/litellm-what-we-got-wrong/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../../">Home</a>
+          <a href="../" aria-current="page">Blog</a>
+          <a class="button" href="../../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>What We Got Wrong Setting Up Our AI Gateway</h1>
+          <p class="lede">The mistakes and surprises from running a LiteLLM gateway: a firewall rule that did nothing, a key we can't rotate, green health checks over broken routes, and the items still open today.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2026-12-09">9 December 2026</time></li>
+            <li>9 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>This is the last post in our series on running an AI gateway. The first seven taught what works. This one lists what we got wrong, what surprised us, and what is still not done. Every item comes from our own notes, commits and test records.</p>
+<p>Some are fixed. Several are not. We say which.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li>A firewall rule on the host did nothing for the gateway's port. Docker publishes ports ahead of it.</li>
+<li>The salt key can't be rotated and isn't in the database dump. A restore needs both.</li>
+<li>"Healthy" means the process is up. It says nothing about whether a model answers.</li>
+<li>The gateway's spend log is not our whole AI bill, by choice. Write that down where people read the numbers.</li>
+<li>Our written key list fell behind the live gateway within days, and the first person's key had no ceiling.</li>
+<li>Issuing a key is not the same as migrating a consumer. Several of ours hold a key and still send their work elsewhere.</li>
+</ul>
+</blockquote>
+<h2 id="1-we-gave-every-factory-one-shared-key">1. We gave every factory one shared key</h2>
+<p>Our three agent "factories" (engineering, product and growth) first reached the gateway with one shared key. That defeated the point. The commit that fixed it, on 26 November 2026, says it plainly: per-factory spend, revocation and attribution were impossible, and rotating one factory's access meant rotating it for every factory.</p>
+<p>Each factory now has its own key: engineering at 40 US dollars per 30 days, product and growth at 5 each. The old shared key, with a 50-dollar budget, is kept for rollback.</p>
+<p><strong>Still open:</strong> that rollback key still exists, and a planned model chain in one of our runbooks still routes through it. A key kept "for rollback" tends to stay in use. Set a date to revoke it.</p>
+<p><strong>The lesson:</strong> one key per consumer from the first day. Splitting later means touching every consumer twice. Post 2 shows how to issue them.</p>
+<h2 id="2-our-key-list-fell-behind-and-the-first-person-got-no-ceiling">2. Our key list fell behind, and the first person got no ceiling</h2>
+<p>On 5 December 2026 we set up a second engineer's machine and gave that engineer a personal key, bound to a LiteLLM user. It was made in the admin screen. Within days, the key table in our gateway notes no longer matched the live gateway: the written table lists only the agent keys, and the personal key is missing from it. Keys made in the admin screen are recorded in the gateway's database and nowhere else, so a document written by hand drifts the first time someone clicks "create".</p>
+<p>The same key shows the second mistake. Every agent key has a dollar ceiling that resets. The first human key was issued with an unlimited budget and no reset. It has spent a fraction of a cent so far, but nothing would stop it if that changed. We treated a person as more trustworthy than an agent, when the reason for a ceiling is accidents, not trust.</p>
+<p><strong>Still open:</strong> the personal key has no budget, and the written key table does not list it.</p>
+<p><strong>The lesson:</strong> make the gateway the record. Read the key list from the gateway itself rather than keeping a copy by hand, and give every key a ceiling on the day it is made, people included. Post 2 shows how to set one; post 4 covers what to do when someone runs out.</p>
+<h2 id="3-our-firewall-rule-was-a-no-op">3. Our firewall rule was a no-op</h2>
+<p>Our deploy playbook added a host firewall rule allowing the gateway's port 4000 only from our internal network. It restricted nothing.</p>
+<p>Docker rewrites the destination of a published port before the host firewall's input rules are consulted. So an <code>allow 4000/tcp from ...</code> rule on the input chain has no effect on a container started with <code>ports: "4000:4000"</code>. We measured it both ways. The note now sits next to the port in our compose file:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="co"># Published on ALL interfaces. What restricts it is the fleet&#39;s</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="co"># `ufw route` policy (DOCKER-USER), not the INPUT rule. That is a</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="co"># no-op for a published port, since Docker DNATs published ports</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="co"># ahead of ufw&#39;s INPUT chain.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">- </span><span class="st">&quot;4000:4000&quot;</span></span></code></pre></div>
+<p>What actually restricts the port is a separate policy in Docker's own forwarding chain, installed on every Docker host we run.</p>
+<p><strong>Still open:</strong> we are widening one allowed source range. The new policy is written, but the live firewall has not been converged to it yet.</p>
+<p><strong>The lesson:</strong> if your gateway runs in Docker, test access from a network that should be blocked. Don't trust the rule list.</p>
+<h2 id="4-the-salt-key-cant-be-rotated-and-the-dump-doesnt-include-it">4. The salt key can't be rotated, and the dump doesn't include it</h2>
+<p>LiteLLM encrypts the provider keys it stores using a value called <code>LITELLM_SALT_KEY</code>. Its <a href="https://docs.litellm.ai/docs/proxy/prod">production guide</a> says not to change it after adding a model, because the stored credentials become unreadable. The <a href="https://docs.litellm.ai/docs/proxy/master_key_rotations">master key rotation page</a> adds that there is no in-place migration for a salt-key change: every stored credential would have to be registered again.</p>
+<p>What we nearly missed was the backup. Our nightly job dumps the gateway's database at 03:40 and keeps 14 copies. The dump does not contain the salt key, because the key lives in the environment, not the database. A restore from the dump alone would bring back every stored provider key as something we can't decrypt. The salt key now has its own entry in our password manager, and our notes say a restore needs both.</p>
+<p>A smaller surprise: the dump files are readable by one user only, but they sit on a shared network export, and file permissions don't isolate one host from another there. The dump holds encrypted provider keys and every key's spend history.</p>
+<p><strong>Still open:</strong> a network export that only the gateway's host can reach would be a stronger boundary. We have not built it. Until then we treat the dump as sensitive.</p>
+<p><strong>The lesson:</strong> write your restore steps, then check that every item they need is somewhere other than the server you are restoring.</p>
+<h2 id="5-green-health-checks-broken-routes">5. Green health checks, broken routes</h2>
+<p>LiteLLM's <a href="https://docs.litellm.ai/docs/proxy/health">health documentation</a> is exact about this: <code>/health/liveliness</code> means the process is up, and checks no dependencies. <code>/health/readiness</code> adds the database. Neither sends a request to a model.</p>
+<p>We built on the first one anyway. Our availability target for the gateway is 99.5% over 28 days, and it is measured by a probe of <code>/health/liveliness</code>. That tells us the gateway is running. It does not tell us that any model answers through it.</p>
+<p>We have seen the difference twice:</p>
+<ul>
+<li>A provider key that expires or is rotated fails only when someone calls it, as a 401 from the provider passed back through the gateway. Liveness stays green.</li>
+<li>During a test of our chat front end, test prompts never rendered an answer, while the same checks returned 200 for the front end and for the gateway's liveness endpoint. Our own test record says it directly: those health responses establish endpoint health only, not a completed model answer.</li>
+</ul>
+<p>The check that would have caught both is a real completion with a real virtual key:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> http://litellm.home/v1/chat/completions <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer sk-REPLACE_ME&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;model&quot;:&quot;hetzner/qwen3.8-27b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;ping&quot;}]}&#39;</span></span></code></pre></div>
+<p><strong>Still open:</strong> we have no scheduled check that sends a real completion. Our gateway notes also list a simple Uptime Kuma monitor on the liveness endpoint as not yet created. Separately, our availability alerts do exist and reported up when they were created in September, but their email delivery has never been test-fired, and the target is provisional until a full 28-day window is recorded.</p>
+<p><strong>The lesson:</strong> monitor the thing your users do. For a gateway, that is a completion. Post 7 covers this in full.</p>
+<h2 id="6-we-kept-the-coding-tool-off-the-gateway-and-the-total-shows-it">6. We kept the coding tool off the gateway, and the total shows it</h2>
+<p>Our coding agents run the <code>claude</code> command-line tool under a subscription login. Moving them onto the gateway would take two environment variables, and the gateway serves the API they need. We decided not to, and we'd make the same call again.</p>
+<p>The reason is a trap. The gateway credential takes priority over the subscription login, so the agents would silently stop using the plan and start paying per token for work the plan already covers. Nothing would break. The bill would just change.</p>
+<p>The cost of that choice is visibility. Those agents' spend will never appear in the gateway's spend log. They report their own usage into a separate cost ledger, per run, with daily and per-attempt budgets set elsewhere. So our real AI total is the gateway's spend log <strong>plus</strong> that ledger.</p>
+<p><strong>The lesson:</strong> list every AI cost that does not pass through the gateway, and put that list next to the report. Post 3 covers what a usage report misses.</p>
+<h2 id="7-a-key-is-not-a-migration">7. A key is not a migration</h2>
+<p>Our notes list the consumers we planned to move, cheapest first. Their honest summary today: the gateway is deployed, and consumers still hold their own keys.</p>
+<ul>
+<li>A music service calls a local model through its own native API, not the OpenAI-style one. Moving it means switching API, not just changing an address.</li>
+<li>Agent sessions already open keep their old provider until reset. Restarting the gateway does not move them.</li>
+<li>Two of our assistant agents have gateway keys installed, with budgets, and still send their work through another provider.</li>
+</ul>
+<p>A key with zero spend looks like a quiet consumer. It may be a consumer that never moved. Our notes also disagree with themselves here: the key table says the factories use their keys, while the migration list still marks the factories' agent homes as not migrated. We have not reconciled the two.</p>
+<p><strong>The lesson:</strong> a consumer is migrated when its requests show up under its own key in the spend log. Check there, not in the configuration.</p>
+<h2 id="8-smaller-surprises">8. Smaller surprises</h2>
+<p><strong>A free model has no dollar ceiling.</strong> Our Hetzner models are free while that provider's experiment runs. The gateway records their tokens, but a budget in dollars can't stop a consumer that spends nothing. A model allowlist limits who can use them; nothing limits how much.</p>
+<p><strong>A provider cap belongs in the gateway too.</strong> One shared provider key has a monthly cap on the provider's side and has already returned HTTP 402 in the middle of work. Our notes say to give it a matching gateway budget, so the limit arrives as a clean refusal from the gateway instead. That provider is not on the gateway yet, so this is still to do.</p>
+<p><strong>Two settings disagree.</strong> Our compose file sets <code>STORE_MODEL_IN_DB</code> to <code>False</code>, with a comment about keeping the model list declarative. Our <code>config.yaml</code> sets <code>store_model_in_db: true</code>, and our notes tell you to add keyed providers through the admin screen. The models and the tool server we added that way still work, so the database store is in effect. We have not yet removed the contradiction.</p>
+<h2 id="what-is-still-open-today">What is still open today</h2>
+<p>As of 9 December 2026:</p>
+<ul>
+<li>A scheduled check that sends a real completion through the gateway.</li>
+<li>The simple liveness monitor in our gateway notes, and a test-fire of the availability alerts' email.</li>
+<li>Revoking the shared rollback key.</li>
+<li>A budget on the first personal key, and a key list generated from the gateway instead of written by hand.</li>
+<li>Converging the widened firewall source range.</li>
+<li>A host-only export for the database dumps.</li>
+<li>Moving the consumers that hold a key but don't use it.</li>
+<li>A gateway budget matching the capped provider key, once that provider is added.</li>
+<li>One clear answer on where the model list is stored.</li>
+</ul>
+<h2 id="where-this-series-ends">Where this series ends</h2>
+<p>Previous: <a href="https://www.tokdio.com/blog/litellm-when-a-provider-is-down/">When a provider is down: fallbacks and honest errors</a>. Start of the series: <a href="https://www.tokdio.com/blog/litellm-one-door-for-every-model/">One door for every model</a>.</p>
+<p>tokdio sets up gateways like this for teams, including the checks and restore steps we learned the hard way. If you want one that someone answers for, <a href="https://www.tokdio.com/#tell-us">Tell us the work</a>.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>AI gateway</li>
+          <li>LiteLLM</li>
+          <li>lessons learned</li>
+          <li>AI cost control</li>
+          <li>platform engineering</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">All posts</a>
+      </div>
+    </footer>
+  </body>
+</html>

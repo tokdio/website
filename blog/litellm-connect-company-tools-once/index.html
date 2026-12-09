@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="Put a shared tool behind your LiteLLM gateway as an MCP server: store its credential once, let each key list and call its tools, rotate the credential in one place, and limit who can reach it." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>Connect Company Tools Once: MCP Servers Behind the Gateway | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/litellm-connect-company-tools-once/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Connect Company Tools Once: MCP Servers Behind the Gateway" />
+    <meta property="og:description" content="Put a shared tool behind your LiteLLM gateway as an MCP server: store its credential once, let each key list and call its tools, rotate the credential in one place, and limit who can reach it." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/litellm-connect-company-tools-once/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Connect Company Tools Once: MCP Servers Behind the Gateway",
+        "description": "Put a shared tool behind your LiteLLM gateway as an MCP server: store its credential once, let each key list and call its tools, rotate the credential in one place, and limit who can reach it.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/litellm-connect-company-tools-once/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../../">Home</a>
+          <a href="../" aria-current="page">Blog</a>
+          <a class="button" href="../../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>Connect Company Tools Once: MCP Servers Behind the Gateway</h1>
+          <p class="lede">Put a shared tool behind your LiteLLM gateway as an MCP server: store its credential once, let each key list and call its tools, rotate the credential in one place, and limit who can reach it.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2026-12-09">9 December 2026</time></li>
+            <li>9 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>Agents are more useful when they can reach your company's tools: analytics, tickets, documentation, the database of record. The usual way to connect one is to give every agent its own copy of the tool's credential. Ten agents, ten copies, and one day you need to change it.</p>
+<p>This is the fifth post in our series on the LiteLLM gateway we run for our own agents and tools. The <a href="https://www.tokdio.com/blog/litellm-sharing-the-token-budget/">previous post</a> covered sharing the model budget. This one covers tools. LiteLLM can sit in front of MCP servers, the Model Context Protocol servers that expose a tool to an AI client, the same way it sits in front of models. The credential is stored once in the gateway, and each caller uses the virtual key it already has.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li>Store a tool's credential once, in the gateway. Callers use their own virtual key and never see it.</li>
+<li>Start with a read-only tool and a read-only upstream account. The gateway does not make a tool safe; the upstream account does.</li>
+<li>Rotating the credential is one update in the gateway, not a change on every machine.</li>
+<li>Access is set per key, down to individual tools. Check what your keys can reach before you add a second server.</li>
+</ul>
+</blockquote>
+<h2 id="why-put-a-tool-behind-the-gateway">Why put a tool behind the gateway?</h2>
+<p>Four reasons, in the order they mattered to us.</p>
+<ol type="1">
+<li><strong>One copy of the credential.</strong> It is stored in the gateway's database, encrypted. No agent's configuration file holds it.</li>
+<li><strong>One identity per caller.</strong> An agent reaches the tool with the same virtual key it uses for models, so you already know who it is.</li>
+<li><strong>One place to rotate.</strong> When the credential changes, you update the gateway. Nothing else moves.</li>
+<li><strong>One place to decide access.</strong> Which keys may use which servers, and which tools on them, is set at the gateway.</li>
+</ol>
+<p>The trade is that the gateway becomes the path to the tool. If the gateway is down, the tool is unreachable for every agent that depends on it.</p>
+<h2 id="what-we-connect">What we connect</h2>
+<p>Our gateway carries exactly one MCP server. From our gateway notes:</p>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Upstream</th>
+<th>Upstream login</th>
+<th>Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>umami</code></td>
+<td>The native MCP endpoint of our Umami 3.5.1 web analytics</td>
+<td>API key of a view-only Umami user</td>
+<td>23 read-only tools: traffic, sessions, events, funnels, retention, realtime</td>
+</tr>
+</tbody>
+</table>
+<p>Three choices here are worth copying.</p>
+<p><strong>Read-only first.</strong> Analytics is a good first tool. Agents ask useful questions of it, and the worst a confused agent can do is read too much.</p>
+<p><strong>The upstream account carries the real limit.</strong> The Umami user can only view. Whatever any caller does through the gateway, it cannot change a site, because the credential it borrows cannot. Gateway access rules are a second line, not the first.</p>
+<p><strong>Stored in the database, not the config file.</strong> The server is defined in the gateway's Postgres database rather than in <code>config.yaml</code>, so it survives a redeploy without a config change, and the credential never appears in a file we commit.</p>
+<h2 id="how-a-server-is-added">How a server is added</h2>
+<p>LiteLLM offers three ways: the admin screen, the REST API, or a <code>mcp_servers</code> block in <code>config.yaml</code>. Database storage needs <code>store_model_in_db: true</code>, which our gateway already sets for model keys.</p>
+<p>Through the API, a server with a static bearer credential looks like this. The field names match LiteLLM's MCP server request type and its authentication documentation; the token is a placeholder.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-X</span> POST http://litellm.home/v1/mcp/server <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;server_name&quot;: &quot;umami&quot;,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;alias&quot;: &quot;umami&quot;,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;url&quot;: &quot;https://analytics.example.com/mcp&quot;,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;transport&quot;: &quot;http&quot;,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;auth_type&quot;: &quot;bearer_token&quot;,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;credentials&quot;: {&quot;auth_value&quot;: &quot;REPLACE_ME&quot;}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="st">      }&#39;</span></span></code></pre></div>
+<p>With <code>auth_type: bearer_token</code>, the gateway sends <code>Authorization: Bearer &lt;auth_value&gt;</code> to the upstream on every request. The documentation lists other types for upstreams that want an <code>X-API-Key</code> header, HTTP Basic, or OAuth.</p>
+<p>The credential is encrypted at rest under <code>LITELLM_SALT_KEY</code>, the same key that protects stored model credentials. Our notes carry one warning about that key: it cannot be rotated. Change it and every stored credential becomes unreadable and has to be entered again. A database backup without the salt key restores servers with credentials nobody can read, so keep the two together in your restore plan.</p>
+<h2 id="how-a-caller-lists-and-uses-the-tools">How a caller lists and uses the tools</h2>
+<p>There are two ways in. Both use the caller's own virtual key.</p>
+<p><strong>Over REST, for scripts and checks.</strong> This is the call we use to confirm the server is healthy after any change:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Which servers can this key see?</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> http://litellm.home/v1/mcp/server <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LITELLM_API_KEY</span><span class="st">&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># List one server&#39;s tools.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="st">&#39;http://litellm.home/mcp-rest/tools/list?server_id=SERVER_ID&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LITELLM_API_KEY</span><span class="st">&quot;</span></span></code></pre></div>
+<p>The documentation also describes <code>POST /mcp-rest/tools/call</code>, with a body of <code>server_id</code>, <code>name</code> and <code>arguments</code> (use <code>{}</code> for a tool that takes none, never <code>null</code>).</p>
+<p><strong>As an MCP server, for AI clients.</strong> The gateway serves the MCP protocol itself at <code>/mcp</code>. An MCP client points there and sends its virtual key in the <code>x-litellm-api-key</code> header:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;mcpServers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;company-tools&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;http://litellm.home/mcp&quot;</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">&quot;x-litellm-api-key&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer sk-REPLACE_ME&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>The client then sees the tools of every server that key can reach, each name prefixed with its server's name. To expose one server only, the documentation gives a per-server path, <code>/&lt;server_name&gt;/mcp</code>. Its examples use a server defined in <code>config.yaml</code>; we have not confirmed the path for a server stored in the database. For Claude Code it shows:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span> mcp add <span class="at">--transport</span> http company-analytics <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  http://litellm.home/umami/mcp <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--header</span> <span class="st">&quot;x-litellm-api-key: Bearer </span><span class="va">$LITELLM_API_KEY</span><span class="st">&quot;</span></span></code></pre></div>
+<p>We have checked our server with the REST tools list. Our notes do not record an AI client connected through <code>/mcp</code>, so treat the client setup above as taken from the documentation, not from our own use.</p>
+<h2 id="how-the-credential-is-rotated">How the credential is rotated</h2>
+<p>This is where the design pays off. Our notes describe the rotation in two steps:</p>
+<ol type="1">
+<li><strong>Make a new credential upstream.</strong> In Umami, create a new API key as the view-only user (<code>POST /api/me/api-keys</code> in Umami's API).</li>
+<li><strong>Update the server in the gateway.</strong> Call <code>PUT /v1/mcp/server</code> with the master key, from inside the gateway's container.</li>
+</ol>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-X</span> PUT http://litellm.home/v1/mcp/server <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;server_id&quot;: &quot;SERVER_ID&quot;,</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;server_name&quot;: &quot;umami&quot;,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;alias&quot;: &quot;umami&quot;,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;url&quot;: &quot;https://analytics.example.com/mcp&quot;,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;transport&quot;: &quot;http&quot;,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;auth_type&quot;: &quot;bearer_token&quot;,</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;credentials&quot;: {&quot;auth_value&quot;: &quot;REPLACE_ME&quot;}</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="st">      }&#39;</span></span></code></pre></div>
+<p>Send the server's whole definition, not just the new credential. Read it first with <code>GET /v1/mcp/server/{server_id}</code>. In an older LiteLLM release we read, fields left out of the update fell back to their defaults, and the default transport is not <code>http</code>. We have not confirmed whether our version still does this, so we send everything.</p>
+<p>Then check it with the tools list above, using an ordinary virtual key, not the master key. A wrong credential fails at call time, not when you save it. Our notes make the same point about model routes: the gateway's health check can pass while a route behind it fails, so verify with a real call.</p>
+<p>Last, delete the old key in Umami. Our notes do not record that step, so it is our advice rather than our record: until the old credential is revoked upstream, rotating it has changed nothing for whoever might hold a copy.</p>
+<p>No agent was touched. That is the point.</p>
+<h2 id="how-access-to-a-server-is-limited">How access to a server is limited</h2>
+<p>We have not run this ourselves yet. Our gateway has no LiteLLM teams, and our notes record no MCP grant on any key. Everything in this section comes from the current LiteLLM documentation, which reflects releases newer than ours, so check each setting against your version.</p>
+<p><strong>Per key.</strong> A key's <code>object_permission</code> block lists the servers it may reach and, optionally, the tools on each:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-X</span> POST http://litellm.home/key/generate <span class="dt">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;key_alias&quot;: &quot;reporting-agent&quot;,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;object_permission&quot;: {</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="st">          &quot;mcp_servers&quot;: [&quot;umami&quot;],</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="st">          &quot;mcp_tool_permissions&quot;: {&quot;umami&quot;: [&quot;TOOL_NAME_1&quot;, &quot;TOOL_NAME_2&quot;]}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="st">        }</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="st">      }&#39;</span></span></code></pre></div>
+<p>Leave a server out of <code>mcp_tool_permissions</code> and the key may use all its tools. Set <code>mcp_servers</code> to <code>["no-mcp-servers"]</code> to block MCP access for a key entirely.</p>
+<p><strong>Per team.</strong> By default, a key with no MCP selection inherits its team's servers. The documentation calls that inheritance a risk: every key issued under a team silently reaches every server the team can reach, and the reach widens when the team's list grows. It recommends setting <code>require_key_mcp_access_defined: true</code> under <code>general_settings</code>, which makes the team a ceiling instead of a default, so a key reaches only what it was granted. Turn it on after your keys carry their own grants, or keys that relied on inheritance lose access.</p>
+<p><strong>Per group, or for everyone.</strong> A server can belong to <code>mcp_access_groups</code>, and a key or team granted the group gets every server in it. A server marked <code>allow_all_keys: true</code> is open to every key. The documentation suggests that only for shared, low-risk utilities.</p>
+<p><strong>On the server itself.</strong> <code>allowed_tools</code> limits which of the upstream's tools the gateway exposes at all, whatever the key.</p>
+<p>Before you add a second server, list what each key can see with <code>GET /v1/mcp/server</code> under that key. That answers the access question for your version directly, and it is the check we would run first on our own gateway.</p>
+<h2 id="what-to-do-this-week">What to do this week</h2>
+<ol type="1">
+<li>Pick one read-only tool your agents ask about most often.</li>
+<li>Create a dedicated, least-privileged account for it upstream.</li>
+<li>Add it to the gateway as a server stored in the database, with the credential in the server, not in any agent's configuration.</li>
+<li>Check it with the REST tools list under an ordinary key.</li>
+<li>Write down the rotation steps, including revoking the old credential upstream, before you need them.</li>
+<li>Decide which keys may reach it, and confirm with <code>GET /v1/mcp/server</code> under each key.</li>
+</ol>
+<p>Next in the series: <a href="https://www.tokdio.com/blog/litellm-your-own-ai-machine/">putting your own AI machine behind the same door</a>. The previous post is <a href="https://www.tokdio.com/blog/litellm-sharing-the-token-budget/">giving the token budget out fairly</a>.</p>
+<p>tokdio sets this up for teams: the tools, the credentials, and the access rules, with someone who answers for them. <a href="https://www.tokdio.com/#tell-us">Tell us the work</a>.</p>
+<h2 id="sources">Sources</h2>
+<p>Checked on 2026-12-09. Our gateway runs <code>litellm-database</code> v1.110.3; the documentation reflects newer releases, so confirm a field exists on your version.</p>
+<ul>
+<li>LiteLLM, "MCP overview and authentication", <a href="https://docs.litellm.ai/docs/mcp">https://docs.litellm.ai/docs/mcp</a> and <a href="https://docs.litellm.ai/docs/mcp_authentication">https://docs.litellm.ai/docs/mcp_authentication</a></li>
+<li>LiteLLM, "MCP REST API", <a href="https://docs.litellm.ai/docs/mcp_rest_api">https://docs.litellm.ai/docs/mcp_rest_api</a></li>
+<li>LiteLLM, "Using the MCP gateway", <a href="https://docs.litellm.ai/docs/mcp_usage">https://docs.litellm.ai/docs/mcp_usage</a></li>
+<li>LiteLLM, "MCP access control", <a href="https://docs.litellm.ai/docs/mcp_control">https://docs.litellm.ai/docs/mcp_control</a></li>
+<li>LiteLLM, "Grant MCP access", <a href="https://docs.litellm.ai/docs/mcp_grant_access">https://docs.litellm.ai/docs/mcp_grant_access</a></li>
+<li>LiteLLM, "Claude Code client setup", <a href="https://docs.litellm.ai/docs/proxy/client_setup/claude_code">https://docs.litellm.ai/docs/proxy/client_setup/claude_code</a></li>
+<li>LiteLLM, "Rotating the master key" (what the salt key encrypts), <a href="https://docs.litellm.ai/docs/proxy/master_key_rotations">https://docs.litellm.ai/docs/proxy/master_key_rotations</a></li>
+<li>Model Context Protocol, specification, <a href="https://modelcontextprotocol.io">https://modelcontextprotocol.io</a></li>
+</ul>
+        <ul class="tags" aria-label="Topics">
+          <li>LiteLLM</li>
+          <li>AI gateway</li>
+          <li>MCP</li>
+          <li>AI agents</li>
+          <li>access control</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">All posts</a>
+      </div>
+    </footer>
+  </body>
+</html>

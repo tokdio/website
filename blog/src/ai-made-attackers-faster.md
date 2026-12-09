@@ -261,7 +261,7 @@ We'd rather publish that status than a cleaner story. If the reviewer and the hu
 
 You can see how a mission moves through each institution on the [Tokdio home page](https://www.tokdio.com/).
 
-**Want this for your product?** [Build a mission brief](https://www.tokdio.com/#mission-brief) with the outcome you want, the evidence you have, and the decision that must stay human.
+**Want this for your product?** [Build a mission brief](https://www.tokdio.com/#tell-us) with the outcome you want, the evidence you have, and the decision that must stay human.
 
 ## Frequently Asked Questions
 

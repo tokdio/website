@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="How to give each AI consumer its own LiteLLM virtual key with a dollar budget and a model allowlist, why the master key never leaves your hands, and how to swap a key safely." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>A Key for Every Person, a Budget for Every Team | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/litellm-a-key-for-every-person/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="A Key for Every Person, a Budget for Every Team" />
+    <meta property="og:description" content="How to give each AI consumer its own LiteLLM virtual key with a dollar budget and a model allowlist, why the master key never leaves your hands, and how to swap a key safely." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/litellm-a-key-for-every-person/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2026-12-09" />
+    <meta property="article:modified_time" content="2026-12-09" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "A Key for Every Person, a Budget for Every Team",
+        "description": "How to give each AI consumer its own LiteLLM virtual key with a dollar budget and a model allowlist, why the master key never leaves your hands, and how to swap a key safely.",
+        "datePublished": "2026-12-09",
+        "dateModified": "2026-12-09",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/litellm-a-key-for-every-person/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../../">Home</a>
+          <a href="../" aria-current="page">Blog</a>
+          <a class="button" href="../../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>A Key for Every Person, a Budget for Every Team</h1>
+          <p class="lede">How to give each AI consumer its own LiteLLM virtual key with a dollar budget and a model allowlist, why the master key never leaves your hands, and how to swap a key safely.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2026-12-09">9 December 2026</time></li>
+            <li>8 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>An AI gateway only helps with cost if each consumer has its own key. Share one key and a single runaway agent spends everyone's money, and you cannot tell who did it.</p>
+<p>This is the second post in a series on the LiteLLM gateway we run for our own agents and tools. The <a href="https://www.tokdio.com/blog/litellm-one-door-for-every-model/">first post</a> explains why a team wants one door in front of its models. This one covers the mechanics: how to issue a key that has a name, a dollar limit, a reset period and a list of models it may call.</p>
+<blockquote>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li>The master key skips every budget. Use it to mint other keys, and never hand it to a consumer.</li>
+<li>A virtual key carries an alias, a dollar budget, a budget period and a model allowlist, set in one request.</li>
+<li>We issue one key per agent or tool, and have started per-person keys: one engineer so far, with no budget on that key yet. We have not run LiteLLM teams.</li>
+<li>A key is replaced by minting a new one, installing it, checking it, then revoking the old one.</li>
+</ul>
+</blockquote>
+<h2 id="what-is-the-difference-between-the-master-key-and-a-virtual-key">What is the difference between the master key and a virtual key?</h2>
+<p>The master key is the root credential of the gateway. You set it as an environment variable when you start LiteLLM. Our own setup notes say it plainly: it "bypasses every budget" and is for admin and minting use only.</p>
+<p>A virtual key is a credential the gateway creates and stores in its database. Each one has its own limits and shows up under its own name in the usage records. LiteLLM needs a database for this. Without one it falls back to master-key-only authentication: no virtual keys, no budgets, no spend history. We run the <code>litellm-database</code> image with Postgres for that reason, and the key and budget features below depend on it.</p>
+<p>Here is the rule that matters. If a consumer is configured with the master key, its spend is still recorded, but it is never capped. So the master key stays with the person who administers the gateway. Everything else gets a virtual key.</p>
+<h2 id="how-do-you-create-a-key-with-a-budget">How do you create a key with a budget?</h2>
+<p>One call to the gateway's <code>/key/generate</code> endpoint, authenticated with the master key. This is the shape we use, from our setup notes, with the address swapped for a placeholder host and a placeholder alias:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">LLM_ADMIN_KEY</span><span class="op">=</span>sk-REPLACE_ME      <span class="co"># the master key; admin shell only</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">xh</span> POST http://litellm.home/key/generate <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>   <span class="st">&quot;Authorization:Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>   key_alias=example-agent  max_budget:=5  budget_duration=30d <span class="dt">\</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>   models:=<span class="st">&#39;[&quot;shuri/qwen4&quot;,&quot;qwen-cloud/qwen3.8-flash&quot;]&#39;</span></span></code></pre></div>
+<p><code>xh</code> is a command-line HTTP client. With curl, send the same four fields as a JSON body to the same URL, with the same <code>Authorization</code> header.</p>
+<p>The response contains the new key, beginning <code>sk-</code>. Copy it straight into the consumer's secret store.</p>
+<p>Each field earns its place:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>key_alias</code></td>
+<td>The name that appears in every usage report. Name the consumer, not the person who happened to create the key.</td>
+</tr>
+<tr>
+<td><code>max_budget</code></td>
+<td>The ceiling in US dollars. Once the key's spend reaches it, the gateway blocks the key.</td>
+</tr>
+<tr>
+<td><code>budget_duration</code></td>
+<td>How often spend returns to zero. Durations take seconds, minutes, hours, days, weeks or months (<code>30s</code>, <code>30m</code>, <code>1h</code>, <code>30d</code>, <code>1w</code>, <code>1mo</code>). Without it the budget never resets.</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>The allowlist of model names this key may call.</td>
+</tr>
+</tbody>
+</table>
+<p>All four are documented on the <a href="https://docs.litellm.ai/docs/proxy/key_budgets">LiteLLM virtual keys and key budgets pages</a>.</p>
+<h3 id="three-things-that-catch-people-out">Three things that catch people out</h3>
+<p><strong>An empty allowlist is not a locked door.</strong> The documentation says an empty model list adds no restriction on the key. If you want a key limited to two models, list the two models.</p>
+<p><strong>A dollar budget needs a price.</strong> The budget counts computed cost. If a route has no price, the key's spend stays at zero and the limit never trips. One of our routes is a free hosted inference service, and our notes say that a dollar budget gives no usage ceiling on it. The allowlist limits what the key can reach. It does not limit how much. The next post, <a href="https://www.tokdio.com/blog/litellm-who-spent-what/">who spent what</a>, goes into this.</p>
+<p><strong>"30d" may not mean thirty days.</strong> Our notes describe our budgets as dollars per 30 days. The current LiteLLM documentation says resets land on calendar boundaries, so <code>30d</code> and <code>1mo</code> reset on the first of the month, at midnight UTC unless you set a timezone in <code>litellm_settings</code>. We have not checked which behaviour our gateway shows. Check <code>budget_reset_at</code> on one of your own keys before you promise a team that its budget refreshes on a given day.</p>
+<h2 id="what-happens-when-a-key-runs-out">What happens when a key runs out?</h2>
+<p>The gateway refuses the request before it reaches the provider. The error type is <code>budget_exceeded</code>, and the documentation gives the default HTTP status as 422 (older versions used 429, so confirm on yours). The setting <code>budget_exceeded_status_code</code> in <code>litellm_settings</code> changes it. Make your consumers handle that response in a readable way, for example by stopping and reporting rather than retrying in a loop.</p>
+<p>The refusal has one exception. A model priced explicitly at zero, with both <code>input_cost_per_token</code> and <code>output_cost_per_token</code> set to <code>0</code>, skips budget checks. That lets a key that has spent its budget keep using a free or self-hosted model. A model with no price set is treated as paid.</p>
+<p>To change a limit later, call <code>/key/update</code> with the key and the new <code>max_budget</code> or <code>budget_duration</code>. Lower the cap below what the key has already spent and its next request is blocked.</p>
+<h2 id="what-does-one-key-per-consumer-look-like-in-practice">What does one key per consumer look like in practice?</h2>
+<p>Here is part of our real table. Every key has an alias, a ceiling, a 30-day period and a list of models.</p>
+<table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>Budget</th>
+<th>Consumed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>factory-engineering</code></td>
+<td>40 USD / 30d</td>
+<td>Our engineering software factory</td>
+</tr>
+<tr>
+<td><code>factory-product</code></td>
+<td>5 USD / 30d</td>
+<td>The product factory</td>
+</tr>
+<tr>
+<td><code>factory-growth</code></td>
+<td>5 USD / 30d</td>
+<td>The growth factory</td>
+</tr>
+<tr>
+<td><code>hermes-ops</code></td>
+<td>5 USD / 30d</td>
+<td>Hermes Ops, the default and its maintenance jobs</td>
+</tr>
+<tr>
+<td><code>hermes-fleet</code></td>
+<td>50 USD / 30d</td>
+<td>A shared credential kept only for rollback</td>
+</tr>
+</tbody>
+</table>
+<p>Our notes list eight agent keys, and the table shows five. The point of the table is the shape: a runaway factory hits its own ceiling instead of everyone's, and the usage report names it.</p>
+<p>We chose per-consumer keys because our consumers are agents. An agent loops and retries without anyone watching, so it is the most likely thing to spend money by accident. A budget is its seatbelt.</p>
+<h2 id="what-about-a-key-for-every-person-and-a-budget-for-every-team">What about a key for every person and a budget for every team?</h2>
+<p>We have started on the first half. On 5 December 2026 we set up a second engineer's machine and gave that engineer a personal key. It is tied to a LiteLLM user for that person, has no team, and allows about 23 models, including our local model route and the Qwen routes. It was issued without a budget: unlimited, with no reset, while every agent key has one. Of the keys we run, it is the only one with no ceiling. So far its lifetime spend is about USD 0.0002. That is one person, not a policy. Our own setup notes still list only the agent keys, so the notes trail the live gateway.</p>
+<p>We have not run teams ourselves. Everything below about teams comes from the LiteLLM documentation, and the endpoints and fields are checked against it. Test them on a spare gateway before you rely on them.</p>
+<p>LiteLLM models three levels above the key:</p>
+<ul>
+<li>A <strong>team</strong> has its own budget. Create one with <code>/team/new</code>, using <code>team_alias</code>, <code>max_budget</code>, <code>budget_duration</code> and optionally <code>team_member_budget</code>, a default allowance for each member.</li>
+<li>A <strong>user</strong> is a person. Create one with <code>/user/new</code>, which accepts a <code>user_id</code>, a model list, <code>max_budget</code> and <code>budget_duration</code>.</li>
+<li>A <strong>key</strong> can belong to both. Add <code>user_id</code> and <code>team_id</code> to the <code>/key/generate</code> request and the key is that person's key inside that team.</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a team with a monthly budget and a default allowance per member.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-X</span> POST http://litellm.home/team/new <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;team_alias&quot;: &quot;example-team&quot;,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;max_budget&quot;: 100,</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;budget_duration&quot;: &quot;1mo&quot;,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">        &quot;team_member_budget&quot;: 20</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">      }&#39;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Mint a key for one person in that team (team_id comes from the reply above).</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sS</span> <span class="at">-X</span> POST http://litellm.home/key/generate <span class="dt">\</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&quot;Authorization: Bearer </span><span class="va">$LLM_ADMIN_KEY</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">-H</span> <span class="st">&#39;Content-Type: application/json&#39;</span> <span class="dt">\</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> <span class="st">&#39;{&quot;user_id&quot;: &quot;alice&quot;, &quot;team_id&quot;: &quot;TEAM_ID_FROM_THE_REPLY&quot;}&#39;</span></span></code></pre></div>
+<p>The documentation is clear that budgets stack. Spend on a key also counts toward its team and the team member who owns it, and in some cases toward the owner's personal budget. LiteLLM checks every budget that applies and rejects the request when any one is over its cap. So a person with money left is still blocked when the team runs out. That is the behaviour a team lead wants, and it is also the answer when someone asks why their key stopped working with room to spare.</p>
+<h2 id="where-does-the-key-live-on-the-consuming-side">Where does the key live on the consuming side?</h2>
+<p>A key is only as safe as the place it is stored. Ours are kept like this, from our setup notes and automation:</p>
+<ul>
+<li>The master list of consumer keys sits in an encrypted secrets file in our infrastructure repository, not in plain text. Each host has its own entry.</li>
+<li>An automation play writes the key into the one place that host's agent reads it, a file readable only by its owner (mode <code>0600</code>). The Hermes agent homes use an environment file for this.</li>
+<li>One coding tool reads its key from a dedicated key file first, then from environment variables, then from the agent's environment file.</li>
+<li>Nothing is written into the gateway's <code>config.yaml</code>. Provider keys, the credentials for the models behind the gateway, are stored through the admin screen and encrypted in the database. That is a different set of secrets from the virtual keys in this post.</li>
+</ul>
+<p>The rule behind all of it: one place per consumer, readable by that consumer only, and written by a script instead of pasted by hand.</p>
+<h2 id="how-do-you-replace-a-key">How do you replace a key?</h2>
+<p>Replace a key when someone who held it leaves, when it may have been exposed, or when you move a consumer to a new host. Here is the order we use. Steps 2 to 4 come from how our deployment automation works. Step 1 is the call shown earlier.</p>
+<ol type="1">
+<li><strong>Mint the new key</strong> with the same alias, budget and model list, using the master key.</li>
+<li><strong>Install it</strong> by running the automation that writes it to the consumer's environment file. Before it writes anything, the play that installs two of our agents' keys calls <code>/key/info</code> with the new key and refuses to continue unless the key's alias matches the consumer it is meant for. That catches a pasted key for the wrong host.</li>
+<li><strong>Restart the consumer.</strong> Our notes warn that Hermes sessions already in flight keep their old provider until they are reset with <code>/new</code> or <code>/reset</code>. Restarting the gateway does not move them.</li>
+<li><strong>Check one real request</strong> under the new alias in the admin screen's usage view or logs.</li>
+<li><strong>Revoke the old key</strong> with <code>/key/delete</code>, sending <code>{"keys": ["&lt;old key&gt;"]}</code>, or block it with <code>/key/block</code> if you want it recoverable.</li>
+</ol>
+<p>Our notes do not describe step 5, so that part comes from the documentation, and we have not tested it. The new key keeps its own spend count, so expect a replacement to start from zero and confirm that with <code>/key/info</code>.</p>
+<p>LiteLLM also has <code>/key/{key}/regenerate</code>, which rotates a key in place and can keep the old one valid for a grace period. The documentation marks it as an Enterprise feature that needs a licence, and we run the open-source build, so we mint and swap by hand.</p>
+<h2 id="where-to-start-this-week">Where to start this week</h2>
+<ol type="1">
+<li>Keep the master key out of every consumer. Put it in a password manager and use it only in an admin shell.</li>
+<li>List your consumers: every agent, tool and script that calls a model.</li>
+<li>Mint one key each, with an alias, a small budget, a period and an allowlist of the models it needs.</li>
+<li>Move each consumer to its key, then check the usage view for that alias.</li>
+</ol>
+<p>The next posts cover what to do with the numbers: <a href="https://www.tokdio.com/blog/litellm-who-spent-what/">how to read the usage records</a>, then <a href="https://www.tokdio.com/blog/litellm-sharing-the-token-budget/">how to share the token budget fairly</a>.</p>
+<p>tokdio sets this up for teams: the keys, the budgets and the reports that show who used what. <a href="https://www.tokdio.com/#tell-us">Tell us the work</a> and we will tell you what it would take.</p>
+<h2 id="sources">Sources</h2>
+<p>Checked on 2026-12-09 against the LiteLLM documentation at docs.litellm.ai. Our gateway runs <code>litellm-database</code> v1.110.3, and the documentation reflects newer releases, so confirm a field exists on your version.</p>
+<ul>
+<li>LiteLLM, "Virtual keys", <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">https://docs.litellm.ai/docs/proxy/virtual_keys</a></li>
+<li>LiteLLM, "Key budgets", <a href="https://docs.litellm.ai/docs/proxy/key_budgets">https://docs.litellm.ai/docs/proxy/key_budgets</a></li>
+<li>LiteLLM, "Budget reset times and timezones", <a href="https://docs.litellm.ai/docs/proxy/budget_reset_and_tz">https://docs.litellm.ai/docs/proxy/budget_reset_and_tz</a></li>
+<li>LiteLLM, "Budget exceeded errors", <a href="https://docs.litellm.ai/docs/proxy/budget_exceeded_errors">https://docs.litellm.ai/docs/proxy/budget_exceeded_errors</a></li>
+<li>LiteLLM, "Free model budgets", <a href="https://docs.litellm.ai/docs/proxy/free_model_budgets">https://docs.litellm.ai/docs/proxy/free_model_budgets</a></li>
+<li>LiteLLM, "Team budgets", <a href="https://docs.litellm.ai/docs/proxy/team_budgets">https://docs.litellm.ai/docs/proxy/team_budgets</a></li>
+<li>LiteLLM, "Team member budgets", <a href="https://docs.litellm.ai/docs/proxy/team_member_budgets">https://docs.litellm.ai/docs/proxy/team_member_budgets</a></li>
+<li>LiteLLM, "Internal user budgets", <a href="https://docs.litellm.ai/docs/proxy/internal_user_budgets">https://docs.litellm.ai/docs/proxy/internal_user_budgets</a></li>
+</ul>
+        <ul class="tags" aria-label="Topics">
+          <li>LiteLLM</li>
+          <li>AI gateway</li>
+          <li>virtual keys</li>
+          <li>AI budgets</li>
+          <li>access control</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">All posts</a>
+      </div>
+    </footer>
+  </body>
+</html>
