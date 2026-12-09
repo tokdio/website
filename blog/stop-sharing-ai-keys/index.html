@@ -174,7 +174,7 @@
 
 <h2 id="what-does-one-key-each-look-like">What does "one key each" look like?</h2>
 <p>The model is simple. One server holds every real credential: the provider keys for the models and the logins for company tools. That server is a gateway. Everyone else, person or machine, gets a key of their own that works only at the gateway. The gateway checks that key, applies its limits, uses the real credential on the caller's behalf and records the request under the caller's name.</p>
-<p>We use <a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM</a> for this, an open-source gateway that speaks the OpenAI API format, so any tool that talks to OpenAI can talk to it by changing its base address. LiteLLM calls the per-consumer keys virtual keys. They need a database: without one, its <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">virtual keys documentation</a> says you can't generate them, and you are left with one master key. We run the <code>litellm-database</code> image, v1.110.3, with Postgres, on one virtual machine called <code>cosmo</code>. A companion post covers the gateway itself: what it costs to run, how it fails, and how it is backed up.</p>
+<p>We use <a href="https://docs.litellm.ai/docs/simple_proxy">LiteLLM</a> for this, an open-source gateway that speaks the OpenAI API format, so any tool that talks to OpenAI can talk to it by changing its base address. LiteLLM calls the per-consumer keys virtual keys. They need a database: without one, its <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">virtual keys documentation</a> says you can't generate them, and you are left with one master key. We run the <code>litellm-database</code> image, v1.110.3, with Postgres, on one virtual machine called <code>cosmo</code>.</p>
 <p>Two secrets sit above all the others, and they are not the same thing.</p>
 <ul>
 <li><strong>The master key</strong> is the gateway's root credential. It mints, changes and deletes keys. Our setup notes put its danger in one line: it bypasses every budget. A consumer configured with it is logged but never capped.</li>
@@ -669,7 +669,7 @@
 </ol>
 <p><strong>Every month:</strong> read the key list from the gateway itself and compare it with who should have access. Any key with no ceiling, no spend for weeks, or no owner you can name is a question to answer.</p>
 <h2 id="what-else-one-key-each-gives-you">What else one key each gives you</h2>
-<p>Briefly, because a companion post covers each in depth.</p>
+<p>Briefly, because each is a subject of its own.</p>
 <p><strong>Cost reporting.</strong> Once every consumer has its own key, the gateway's spend log can answer who spent what, by alias and model. Its dollar figures are computed, not invoiced: plan routes are estimates, free routes read $0, and anything that bypasses the gateway is missing, including the coding tool our agents run on a flat subscription, which we keep off the gateway on purpose so it doesn't start billing per token.</p>
 <p><strong>The local model.</strong> Our own AI machine is one more route, <code>shuri/qwen4</code>, and callers reach it with the same personal or machine key. The machine trusts the gateway; the gateway knows the caller. Adding a person means a key at the gateway, not a change on the machine.</p>
 <p><strong>Failure and monitoring.</strong> A key that works is the best health check. The gateway's liveness endpoint can answer 200 while a provider key behind it has expired, so after any credential change we send one real request with an ordinary key.</p>

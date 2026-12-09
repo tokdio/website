@@ -121,7 +121,7 @@ Company tools have the same problem with a different credential. An agent that r
 
 The model is simple. One server holds every real credential: the provider keys for the models and the logins for company tools. That server is a gateway. Everyone else, person or machine, gets a key of their own that works only at the gateway. The gateway checks that key, applies its limits, uses the real credential on the caller's behalf and records the request under the caller's name.
 
-We use [LiteLLM](https://docs.litellm.ai/docs/simple_proxy) for this, an open-source gateway that speaks the OpenAI API format, so any tool that talks to OpenAI can talk to it by changing its base address. LiteLLM calls the per-consumer keys virtual keys. They need a database: without one, its [virtual keys documentation](https://docs.litellm.ai/docs/proxy/virtual_keys) says you can't generate them, and you are left with one master key. We run the `litellm-database` image, v1.110.3, with Postgres, on one virtual machine called `cosmo`. A companion post covers the gateway itself: what it costs to run, how it fails, and how it is backed up.
+We use [LiteLLM](https://docs.litellm.ai/docs/simple_proxy) for this, an open-source gateway that speaks the OpenAI API format, so any tool that talks to OpenAI can talk to it by changing its base address. LiteLLM calls the per-consumer keys virtual keys. They need a database: without one, its [virtual keys documentation](https://docs.litellm.ai/docs/proxy/virtual_keys) says you can't generate them, and you are left with one master key. We run the `litellm-database` image, v1.110.3, with Postgres, on one virtual machine called `cosmo`.
 
 Two secrets sit above all the others, and they are not the same thing.
 
@@ -607,7 +607,7 @@ The first check we would run on our own gateway is the simplest: call `GET /v1/m
 
 ## What else one key each gives you
 
-Briefly, because a companion post covers each in depth.
+Briefly, because each is a subject of its own.
 
 **Cost reporting.** Once every consumer has its own key, the gateway's spend log can answer who spent what, by alias and model. Its dollar figures are computed, not invoiced: plan routes are estimates, free routes read $0, and anything that bypasses the gateway is missing, including the coding tool our agents run on a flat subscription, which we keep off the gateway on purpose so it doesn't start billing per token.
 
