@@ -18,7 +18,7 @@
 }
 
 .brand-hero h1 {
-  max-width: 12ch;
+  max-width: none;
   color: var(--brand-ink);
   font: 400 clamp(3.35rem, 8vw, 7.5rem) / 0.93 "Instrument Serif", Georgia, serif;
   letter-spacing: -0.02em;
@@ -65,7 +65,7 @@
   text-underline-offset: 0.25em;
 }
 
-.olympus-preview {
+.work-preview {
   overflow: hidden;
   margin: 0;
   border: 1px solid #493629;
@@ -75,7 +75,7 @@
   box-shadow: 0 1.25rem 2.2rem -1.1rem #3c241d55;
 }
 
-.olympus-preview figcaption {
+.work-preview figcaption {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -100,11 +100,14 @@
   padding: clamp(1rem, 3vw, 1.65rem);
 }
 
-.preview-content h2 {
+.preview-title {
   margin: 0.4rem 0 1.35rem;
   color: var(--brand-paper);
   font-size: clamp(1.35rem, 2.8vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .preview-steps > div {
