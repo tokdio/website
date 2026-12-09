@@ -294,7 +294,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        width: var(--flow-progress, 12.5%);
+        width: var(--flow-progress, 20%);
         border-radius: inherit;
         background: linear-gradient(90deg, #d69b63, #ffbb68, #e88d79);
         transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -540,13 +540,13 @@
         <div class="hidden items-center gap-7 lg:flex">
           <a
             class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="#mission"
-            >Mission flow</a
+            href="#how"
+            >How it works</a
           >
           <a
             class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#control"
-            >Human control</a
+            >You stay in charge</a
           >
           <a
             class="nav-link text-sm text-stone-400 transition hover:text-white"
@@ -556,7 +556,7 @@
           <a
             class="nav-link text-sm text-stone-400 transition hover:text-white"
             href="#answers"
-            >Answers</a
+            >Questions</a
           >
           <a
             class="nav-link text-sm text-stone-400 transition hover:text-white"
@@ -594,13 +594,13 @@
         <div class="grid grid-cols-2 gap-2 border-t border-white/8 pt-4">
           <a
             class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="#mission"
-            >Mission flow</a
+            href="#how"
+            >How it works</a
           >
           <a
             class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#control"
-            >Human control</a
+            >You stay in charge</a
           >
           <a
             class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
@@ -610,7 +610,7 @@
           <a
             class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
             href="#answers"
-            >Answers</a
+            >Questions</a
           >
           <a
             class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
@@ -660,18 +660,23 @@
         for it. Waiting on the owner's approved wording (build order step 2).
       -->
 
-      <section id="mission" class="section-pad border-t border-white/8">
+      <section id="how" class="section-pad border-t border-white/8">
         <div class="container-page">
           <div
             class="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end"
           >
             <div class="max-w-4xl">
-              <p class="eyebrow">One mission · complete loop</p>
+              <p class="eyebrow">How it works</p>
               <h2 class="mt-5 text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
-                Explore every stage, owner, output, and human gate.
+                Five stages, from your first message to finished work.
               </h2>
+              <p class="mt-6 max-w-3xl text-stone-400">
+                Agents do most of the work. An engineer leads each stage and
+                answers for it. You decide what gets built and whether it is
+                finished.
+              </p>
               <p class="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-stone-400">
-                Illustrative workflow · not live work
+                Example · not live work
               </p>
             </div>
             <div class="flex flex-col items-start gap-2 md:items-end">
@@ -694,7 +699,7 @@
           </div>
 
           <details class="walkthrough-detail">
-            <summary>Open the illustrative mission console</summary>
+            <summary>Open the example as a console</summary>
             <div class="relative min-w-0 lg:pt-2">
               <div
                 id="hero-console"
@@ -711,7 +716,7 @@
                   <p
                     class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
                   >
-                    Illustrative mission walkthrough · not live
+                    Example walkthrough · not live
                   </p>
                   <span
                     class="hidden rounded-full border border-white/10 px-2 py-1 font-mono text-[0.65rem] uppercase text-stone-400 sm:inline-flex"
@@ -789,12 +794,12 @@
                       <p
                         class="font-mono text-xs uppercase tracking-[0.12em] text-cyan"
                       >
-                        Example mission · TKD-024
+                        Example piece of work
                       </p>
                       <p
                         class="mt-2 max-w-xl text-balance text-xl font-semibold leading-tight tracking-[-0.035em] text-white md:text-3xl"
                       >
-                        Reduce checkout abandonment before the seasonal launch.
+                        Fix a recurring checkout error.
                       </p>
                     </div>
                     <span
@@ -804,8 +809,8 @@
                   </div>
 
                   <div
-                    class="relative z-10 mt-8 grid grid-cols-4 gap-2 sm:grid-cols-8"
-                    aria-label="Mission lifecycle"
+                    class="relative z-10 mt-8 grid grid-cols-5 gap-2"
+                    aria-label="Stages of the work"
                   >
                     <div
                       class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
@@ -815,7 +820,7 @@
                       <span
                         class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
                       ></span
-                      ><span class="font-mono text-xs uppercase">Discover</span>
+                      ><span class="font-mono text-xs uppercase">Understand</span>
                     </div>
                     <div
                       class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
@@ -824,7 +829,7 @@
                       <span
                         class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
                       ></span
-                      ><span class="font-mono text-xs uppercase">Design</span>
+                      ><span class="font-mono text-xs uppercase">Scope</span>
                     </div>
                     <div
                       class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
@@ -851,34 +856,7 @@
                       <span
                         class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
                       ></span
-                      ><span class="font-mono text-xs uppercase">Release</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="5"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Launch</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="6"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Sell</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="7"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Support</span>
+                      ><span class="font-mono text-xs uppercase">Hand over</span>
                     </div>
                   </div>
 
@@ -892,20 +870,20 @@
                         <span
                           id="hero-owner"
                           class="font-mono text-xs uppercase tracking-[0.1em] text-cyan"
-                          >Beacon owns Discover</span
+                          >Understand · led by an engineer</span
                         >
                         <span
                           id="hero-status"
                           class="rounded-full bg-blue/12 px-2 py-1 font-mono text-xs uppercase text-cyan"
-                          >Example: reviewing scope</span
+                          >Example: understanding</span
                         >
                       </div>
                       <p
                         id="hero-action"
                         class="mt-4 text-sm font-semibold text-white md:text-base"
                       >
-                        Reconciling customer evidence before proposing bounded
-                        work.
+                        An engineer talks with you and reads what you already
+                        have.
                       </p>
                       <div
                         class="mt-5 h-1 overflow-hidden rounded-full bg-white/8"
@@ -923,16 +901,16 @@
                       <p
                         class="font-mono text-xs uppercase tracking-[0.1em] text-stone-400"
                       >
-                        Stage output
+                        What comes out
                       </p>
                       <p
                         id="hero-output"
                         class="mt-3 text-sm font-semibold text-white"
                       >
-                        Problem brief + bounded work request
+                        A short written account of the work
                       </p>
                       <p id="hero-evidence" class="mt-2 text-xs text-stone-400">
-                        Sources: analytics, support, customer context
+                        Agents: read your code, tickets and documents
                       </p>
                     </article>
                   </div>
@@ -944,13 +922,13 @@
                       <p
                         class="font-mono text-xs uppercase tracking-[0.06em] text-stone-400"
                       >
-                        Next gate
+                        You decide
                         <span id="hero-gate" class="text-white"
-                          >Confirm durable work request</span
+                          >Confirm we have understood the work</span
                         >
                       </p>
                       <span class="hidden font-mono text-xs text-lime sm:inline"
-                        >No consequential action auto-approved</span
+                        >Nothing lasting happens without your yes</span
                       >
                     </div>
                   </div>
@@ -965,9 +943,9 @@
               class="flow-rail overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               <div
-                class="grid min-w-[62rem] grid-cols-8 gap-2"
+                class="grid min-w-[40rem] grid-cols-5 gap-2 md:min-w-0"
                 role="tablist"
-                aria-label="Tokdio mission lifecycle"
+                aria-label="Stages of the work"
               >
                 <button
                   type="button"
@@ -980,8 +958,8 @@
                 >
                   <span class="flow-number font-mono text-xs text-stone-400"
                     >01</span
-                  ><span class="mt-2 block text-sm font-semibold">Discover</span
-                  ><span class="mt-1 block text-xs text-stone-400">Beacon</span>
+                  ><span class="mt-2 block text-sm font-semibold">Understand</span
+                  ><span class="mt-1 block text-xs text-stone-400">Engineer leads</span>
                 </button>
                 <button
                   type="button"
@@ -994,8 +972,8 @@
                 >
                   <span class="flow-number font-mono text-xs text-stone-400"
                     >02</span
-                  ><span class="mt-2 block text-sm font-semibold">Design</span
-                  ><span class="mt-1 block text-xs text-stone-400">Craft</span>
+                  ><span class="mt-2 block text-sm font-semibold">Scope</span
+                  ><span class="mt-1 block text-xs text-stone-400">You approve</span>
                 </button>
                 <button
                   type="button"
@@ -1009,7 +987,7 @@
                   <span class="flow-number font-mono text-xs text-stone-400"
                     >03</span
                   ><span class="mt-2 block text-sm font-semibold">Build</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Agents work</span>
                 </button>
                 <button
                   type="button"
@@ -1023,7 +1001,7 @@
                   <span class="flow-number font-mono text-xs text-stone-400"
                     >04</span
                   ><span class="mt-2 block text-sm font-semibold">Verify</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
+                  ><span class="mt-1 block text-xs text-stone-400">Agents and engineer</span>
                 </button>
                 <button
                   type="button"
@@ -1036,52 +1014,8 @@
                 >
                   <span class="flow-number font-mono text-xs text-stone-400"
                     >05</span
-                  ><span class="mt-2 block text-sm font-semibold">Release</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="5"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >06</span
-                  ><span class="mt-2 block text-sm font-semibold">Launch</span
-                  ><span class="mt-1 block text-xs text-stone-400">Rally</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="6"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >07</span
-                  ><span class="mt-2 block text-sm font-semibold">Sell</span
-                  ><span class="mt-1 block text-xs text-stone-400">Bridge</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="7"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >08</span
-                  ><span class="mt-2 block text-sm font-semibold">Support</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Resolve</span
-                  >
+                  ><span class="mt-2 block text-sm font-semibold">Hand over</span
+                  ><span class="mt-1 block text-xs text-stone-400">You accept</span>
                 </button>
               </div>
             </div>
@@ -1089,7 +1023,7 @@
             <div
               class="mt-2 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.08em] text-stone-400"
             >
-              <span id="flow-step">Stage 1 of 8 · Discover</span>
+              <span id="flow-step">Stage 1 of 5 · Understand</span>
               <span class="md:hidden">Select a stage to explore</span>
               <span class="hidden md:inline">← → keys switch stages</span>
             </div>
@@ -1112,36 +1046,37 @@
                   class="absolute -right-24 -top-24 size-64 rounded-full bg-blue/12 blur-3xl"
                   aria-hidden="true"
                 ></div>
-                <p id="stage-owner" class="eyebrow">Beacon owns Discover</p>
+                <p id="stage-owner" class="eyebrow">Understand · led by an engineer</p>
                 <h3 id="stage-title" class="mt-5 text-3xl md:text-5xl">
-                  Turn signals into a decision worth funding.
+                  We learn the work from you.
                 </h3>
                 <p id="stage-story" class="mt-5 max-w-2xl text-stone-400">
-                  Research customer conversations, product analytics,
-                  operational evidence, market context, and business
-                  constraints.
+                  An engineer talks with you and reads what you already have:
+                  code, tickets, documents. Agents help gather and sort the
+                  detail.
                 </p>
                 <div class="mt-9 grid gap-3 sm:grid-cols-2">
                   <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
                     <p class="font-mono text-xs uppercase text-stone-400">
-                      Output
+                      What comes out
                     </p>
                     <p
                       id="stage-output"
                       class="mt-2 text-sm font-semibold text-white"
                     >
-                      Problem brief + bounded work request
+                      A short written account of the work and what finished
+                      looks like
                     </p>
                   </div>
                   <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
                     <p class="font-mono text-xs uppercase text-stone-400">
-                      Human gate
+                      Where a person decides
                     </p>
                     <p
                       id="stage-gate"
                       class="mt-2 text-sm font-semibold text-white"
                     >
-                      Confirm problem framing and durable request
+                      You confirm we have understood the work.
                     </p>
                   </div>
                 </div>
@@ -1153,16 +1088,16 @@
                     <p
                       class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
                     >
-                      Stage evidence
+                      Who does what
                     </p>
                     <p class="mt-2 text-sm text-stone-400">
-                      Nothing moves forward as invisible work.
+                      Every stage has a named person behind it.
                     </p>
                   </div>
                   <span
                     id="stage-state"
                     class="rounded-full border border-cyan/20 bg-cyan/8 px-3 py-1 font-mono text-xs uppercase text-cyan"
-                    >In review</span
+                    >Engineer leads</span
                   >
                 </div>
                 <div class="mt-7 space-y-3">
@@ -1172,17 +1107,18 @@
                     <div class="flex items-center gap-3">
                       <span
                         class="grid size-8 shrink-0 place-items-center rounded-lg bg-blue/10 text-blue"
-                        >↳</span
+                        aria-hidden="true"
+                        >1</span
                       >
                       <div>
+                        <p class="font-mono text-xs uppercase text-stone-400">
+                          Engineer
+                        </p>
                         <p
                           id="evidence-one"
-                          class="text-sm font-semibold text-white"
+                          class="mt-1 text-sm font-semibold text-white"
                         >
-                          Checkout analytics segmented
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Source linked · confidence visible
+                          Talks with you and writes down the goal
                         </p>
                       </div>
                     </div>
@@ -1193,17 +1129,19 @@
                     <div class="flex items-center gap-3">
                       <span
                         class="grid size-8 shrink-0 place-items-center rounded-lg bg-violet/10 text-violet"
-                        >↳</span
+                        aria-hidden="true"
+                        >2</span
                       >
                       <div>
+                        <p class="font-mono text-xs uppercase text-stone-400">
+                          Agents
+                        </p>
                         <p
                           id="evidence-two"
-                          class="text-sm font-semibold text-white"
+                          class="mt-1 text-sm font-semibold text-white"
                         >
-                          Support themes reconciled
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Conflicts retained · no invented certainty
+                          Read your code, tickets and documents, and list what
+                          they find
                         </p>
                       </div>
                     </div>
@@ -1214,17 +1152,18 @@
                     <div class="flex items-center gap-3">
                       <span
                         class="grid size-8 shrink-0 place-items-center rounded-lg bg-pink/10 text-pink"
-                        >✓</span
+                        aria-hidden="true"
+                        >3</span
                       >
                       <div>
+                        <p class="font-mono text-xs uppercase text-stone-400">
+                          You
+                        </p>
                         <p
                           id="evidence-three"
-                          class="text-sm font-semibold text-white"
+                          class="mt-1 text-sm font-semibold text-white"
                         >
-                          Acceptance criteria drafted
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Owner decision requested
+                          Confirm the account is right
                         </p>
                       </div>
                     </div>
@@ -1978,8 +1917,8 @@ Find and fix the recurring checkout friction.</textarea
             <a class="button-primary" href="#mission-brief"
               ><span class="relative">Build a mission brief</span
               ></a
-            ><a class="button-secondary" href="#mission"
-              >Explore the eight-stage flow</a
+            ><a class="button-secondary" href="#how"
+              >See how it works</a
             >
           </div>
         </div>
@@ -2013,147 +1952,100 @@ Find and fix the recurring checkout friction.</textarea
         var compactMotion = window.matchMedia("(max-width: 767px)");
         var stages = [
           {
-            owner: "Beacon owns Discover",
-            title: "Turn signals into a decision worth funding.",
+            name: "Understand",
+            owner: "Understand · led by an engineer",
+            title: "We learn the work from you.",
             story:
-              "Research customer conversations, product analytics, operational evidence, market context, and business constraints.",
-            output: "Problem brief + bounded work request",
-            gate: "Confirm problem framing and durable request",
-            state: "In review",
+              "An engineer talks with you and reads what you already have: code, tickets, documents. Agents help gather and sort the detail.",
+            output:
+              "A short written account of the work and what finished looks like",
+            gate: "You confirm we have understood the work.",
+            state: "Engineer leads",
             action:
-              "Reconciling customer evidence before proposing bounded work.",
-            status: "Reviewing scope",
-            evidence: "Sources: analytics, support, customer context",
+              "An engineer talks with you and reads what you already have.",
+            status: "Understanding",
+            evidence: "Agents: read your code, tickets and documents",
             rows: [
-              "Checkout analytics segmented",
-              "Support themes reconciled",
-              "Acceptance criteria drafted",
+              "Talks with you and writes down the goal",
+              "Read your code, tickets and documents, and list what they find",
+              "Confirm the account is right",
             ],
           },
           {
-            owner: "Craft owns Design",
-            title: "Give the decision a form people can use.",
+            name: "Scope",
+            owner: "Scope · agreed with you",
+            title: "We agree what will be built, and what it will cost.",
             story:
-              "Map the journey, prototype the flow, write interface copy, and create the experience and creative specification.",
-            output: "Build-ready experience spec",
-            gate: "Approve the experience",
-            state: "Prototyping",
+              "The engineer splits the work into pieces that can each be checked, with an estimate of time and cost. Agents draft the plan; the engineer answers for it.",
+            output:
+              "A scope: the pieces of work, how each is checked, and the estimate",
+            gate: "You approve the scope before any building starts.",
+            state: "Waits for you",
             action:
-              "Mapping the failure journey and testing three recovery concepts against the approved requirement.",
-            status: "Shaping",
-            evidence: "Evidence: prototype + decision log",
+              "The plan is ready. Nothing is built until you approve it.",
+            status: "Waiting for you",
+            evidence: "Agents: draft the plan and the checks",
             rows: [
-              "Journey friction mapped",
-              "Recovery variants prototyped",
-              "Experience decision recorded",
+              "Splits the work and sets how each piece is checked",
+              "Draft the plan and the checks",
+              "Approve the scope, or change it",
             ],
           },
           {
-            owner: "Aegis owns Build",
-            title: "Turn the approved experience into reviewable change.",
+            name: "Build",
+            owner: "Build · done by agents",
+            title: "Agents do the work.",
             story:
-              "Implement application, data, integrations, infrastructure, and migrations against the accepted requirement.",
-            output: "Reviewable implementation",
-            gate: "Approve consequential scope",
-            state: "Building",
+              "Agents write the change in your code, one piece at a time, inside the limits of the scope. Every attempt is recorded, including the ones that fail.",
+            output: "A proposed change for each piece of work",
+            gate: "An engineer steps in when an agent is stuck.",
+            state: "Agents work",
             action:
-              "Implementing the recovery path with scoped repository and data authority.",
+              "Agents write the fix and run your tests, one piece at a time.",
             status: "Building",
-            evidence: "Evidence: changes linked to requirement",
+            evidence: "Agents: write the change and run your tests",
             rows: [
-              "Implementation scoped",
-              "Changes linked to brief",
-              "Review context assembled",
+              "Watches progress and steps in when an agent is stuck",
+              "Write the change and run your tests",
+              "Nothing to do; you can follow the record",
             ],
           },
           {
-            owner: "Aegis owns Verify",
-            title: "Prove the work before confidence travels.",
+            name: "Verify",
+            owner: "Verify · agents and an engineer",
+            title: "Every change is checked before you see it.",
             story:
-              "Run functional, integration, regression, accessibility, performance, quality, security, and independent verification — on demand and on a recurring cadence.",
-            output: "Release verdict + test evidence",
-            gate: "Accept residual risk",
-            state: "Verifying",
+              "Your tests, our checks and a separate review run on every change. An engineer reads the result. Work that fails goes back, and the failure stays on the record.",
+            output: "A checked change, with the test results attached",
+            gate: "The engineer decides whether it is ready to show you.",
+            state: "Being checked",
             action:
-              "Running critical-path, accessibility, security, and regression evidence against the release candidate.",
-            status: "Verifying",
-            evidence: "Evidence: passing and failing proof retained",
+              "Tests and a separate review run; an engineer reads the result.",
+            status: "Checking",
+            evidence: "Agents: run the tests and a separate review",
             rows: [
-              "Critical path exercised",
-              "Quality findings resolved",
-              "Release verdict prepared",
+              "Reviews the change and the results",
+              "Run the tests and a separate review",
+              "Nothing yet; only checked work reaches you",
             ],
           },
           {
-            owner: "Aegis owns Release",
-            title: "Move the change while keeping a safe return path.",
+            name: "Hand over",
+            owner: "Hand over · accepted by you",
+            title: "You accept each piece of work.",
             story:
-              "Deploy, migrate, observe health and errors, and roll back or remediate when evidence requires it.",
-            output: "Release candidate + deploy plan",
-            gate: "Approve production mutation",
-            state: "Awaiting owner",
+              "You see the change, what was checked, and what it cost. You accept it, or send it back with a reason. Nothing goes live without your yes.",
+            output: "Finished work in your hands, with its record",
+            gate: "You accept the work, or send it back.",
+            state: "Your decision",
             action:
-              "Release candidate is ready. Production remains unchanged until the owner gate clears.",
-            status: "Human gate",
-            evidence: "Evidence: deploy plan + rollback path",
+              "The checked work is in front of you, with its record and cost.",
+            status: "Your decision",
+            evidence: "Agents: prepare the summary and the release",
             rows: [
-              "Release candidate sealed",
-              "Rollback path verified",
-              "Production approval requested",
-            ],
-          },
-          {
-            owner: "Rally owns Launch",
-            title: "Bring the release and its market together.",
-            story:
-              "Activate positioning through content, SEO, email, social, creative, campaigns, ads, and measurable experiments.",
-            output: "Published launch + attribution",
-            gate: "Approve public claims",
-            state: "Activating",
-            action:
-              "Preparing the launch narrative, channel plan, creative package, and attribution contract.",
-            status: "Activating",
-            evidence: "Evidence: claims mapped to proof",
-            rows: [
-              "Positioning aligned",
-              "Creative package reviewed",
-              "Attribution activated",
-            ],
-          },
-          {
-            owner: "Bridge owns Sell",
-            title: "Turn demand into a relationship that remembers.",
-            story:
-              "Prospect, qualify, preserve CRM context, manage proposals, onboarding, renewal, and expansion.",
-            output: "Relationship record + next action",
-            gate: "Approve commercial commitment",
-            state: "Engaging",
-            action:
-              "Connecting qualified demand to relationship context, commitments, and accountable next actions.",
-            status: "Engaging",
-            evidence: "Evidence: commitments attributed",
-            rows: [
-              "Demand qualified",
-              "Context preserved",
-              "Next action owned",
-            ],
-          },
-          {
-            owner: "Resolve owns Support",
-            title: "Resolve the issue and return the learning.",
-            story:
-              "Answer from verified knowledge, triage conversations, escalate uncertainty, and detect recurring customer pain.",
-            output: "Resolution + next product signal",
-            gate: "Approve knowledge promotion",
-            state: "Learning",
-            action:
-              "Resolving customer conversations and routing recurring friction back into the next Beacon decision.",
-            status: "Closing loop",
-            evidence: "Evidence: resolution + recurring theme",
-            rows: [
-              "Resolution verified",
-              "Knowledge candidate drafted",
-              "Signal returned to Beacon",
+              "Shows you the work and answers for it",
+              "Prepare the summary and the release",
+              "Accept it, or send it back",
             ],
           },
         ];
@@ -2189,7 +2081,7 @@ Find and fix the recurring checkout friction.</textarea
           },
         };
 
-        var HUMAN_GATE_INDEX = 4;
+        var HUMAN_GATE_INDEX = 1;
         var currentStage = 0;
         var storyPaused = true;
         var storyStarted = false;
@@ -2247,7 +2139,7 @@ Find and fix the recurring checkout friction.</textarea
           });
           document.documentElement.style.setProperty(
             "--flow-progress",
-            String((currentStage + 1) * 12.5) + "%",
+            String(((currentStage + 1) * 100) / stages.length) + "%",
           );
           text("stage-owner", stage.owner);
           text("stage-title", stage.title);
@@ -2271,11 +2163,12 @@ Find and fix the recurring checkout friction.</textarea
               " of " +
               String(stages.length) +
               " · " +
-              stage.owner.split(" owns ")[1],
+              stage.name,
           );
           var meter = document.getElementById("hero-meter");
           if (meter)
-            meter.style.width = String((currentStage + 1) * 12.5) + "%";
+            meter.style.width =
+              String(((currentStage + 1) * 100) / stages.length) + "%";
           if (stagePanel) {
             stagePanel.setAttribute(
               "aria-labelledby",
@@ -2366,7 +2259,7 @@ Find and fix the recurring checkout friction.</textarea
             text("flow-toggle-label", "Continue example");
             if (note)
               note.textContent =
-                "Owner approval required. Example paused before production.";
+                "Your approval is needed. The example waits here until you continue.";
             return;
           }
           text("flow-toggle-icon", storyPaused ? "▶" : "Ⅱ");
@@ -2381,7 +2274,7 @@ Find and fix the recurring checkout friction.</textarea
           if (note)
             note.textContent =
               compactMotion.matches && storyPaused
-                ? "The lifecycle is manual by default on small screens."
+                ? "The stages are manual by default on small screens."
                 : "";
         }
 
@@ -2445,19 +2338,19 @@ Find and fix the recurring checkout friction.</textarea
         }
 
         if ("IntersectionObserver" in window) {
-          var storyVisibility = { top: false, mission: false };
+          var storyVisibility = { top: false, how: false };
           var storyObserver = new IntersectionObserver(
             function (entries) {
               entries.forEach(function (entry) {
                 storyVisibility[entry.target.id] = entry.isIntersecting;
               });
-              storyInView = storyVisibility.top || storyVisibility.mission;
+              storyInView = storyVisibility.top || storyVisibility.how;
               if (storyInView) startStory();
               else stopStoryTimer();
             },
             { threshold: 0.05 },
           );
-          [document.getElementById("top"), document.getElementById("mission")]
+          [document.getElementById("top"), document.getElementById("how")]
             .filter(Boolean)
             .forEach(function (section) {
               storyObserver.observe(section);
@@ -2675,7 +2568,7 @@ Find and fix the recurring checkout friction.</textarea
           document.querySelectorAll('.nav-link[href^="#"]'),
         );
         var trackedSections = Array.prototype.slice
-          .call(document.querySelectorAll("#mission, #control, #institutions, #answers"));
+          .call(document.querySelectorAll("#how, #control, #institutions, #answers"));
         if ("IntersectionObserver" in window && sectionLinks.length) {
           var navigationObserver = new IntersectionObserver(
             function (entries) {
