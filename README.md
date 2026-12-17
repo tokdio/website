@@ -24,6 +24,6 @@ The site is deployed from the `main` branch through GitHub Pages. The intended c
 
 ## Thanks
 
-Thanks to everyone who contributes to Tokdio.
+Thanks to everyone who contributes to Tokdio and its projects.
 
 <!-- proof: main moved for catch-up -->
