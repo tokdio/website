@@ -23,3 +23,5 @@ pages share `blog/blog.css` and do not load the Tailwind runtime.
 The site is deployed from the `main` branch through GitHub Pages. The intended custom domain is `tokdio.com`; DNS cutover is managed separately from this repository.
 
 <!-- proof: main moved for catch-up -->
+
+<!-- proof: main moved for catch-up 2 -->
