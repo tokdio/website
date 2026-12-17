@@ -4,9 +4,9 @@ The public landing page for [Tokdio](https://tokdio.github.io/website/).
 
 Tokdio turns business outcomes into shipped, sold, and supported software while people retain authority over direction, budgets, approvals, and evidence.
 
-## About
+## Who we are
 
-Tokdio builds and supports software for businesses.
+Tokdio builds and supports software for businesses, and is based in Nepal.
 
 ## Local preview
 
