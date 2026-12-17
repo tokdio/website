@@ -4,6 +4,10 @@ The public landing page for [Tokdio](https://tokdio.github.io/website/).
 
 Tokdio turns business outcomes into shipped, sold, and supported software while people retain authority over direction, budgets, approvals, and evidence.
 
+## About
+
+Tokdio builds and supports software for businesses.
+
 ## Local preview
 
 Serve the repository root with any static HTTP server, then open `index.html`.
