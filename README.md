@@ -6,7 +6,7 @@ Tokdio turns business outcomes into shipped, sold, and supported software while 
 
 ## Who we are
 
-Tokdio builds and supports software for businesses, and is based in Nepal.
+Tokdio builds and supports software for businesses, and is based in Kathmandu, Nepal.
 
 ## Local preview
 
