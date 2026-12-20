@@ -325,8 +325,8 @@ If you want something similar sooner, copy the rules, not the code. Make CI the 
 
 ## Follow along
 
-A documentation site is coming at docs.tokdio.com, with setup instructions and a page for each part of the factory described here. It is not live yet. Public pages there and on this blog will describe an example estate, not mine.
+The documentation is live at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/): a quickstart, guides for setting up and using the factory, the concepts and vocabulary from this post, a reference and the roadmap. Like this post, it describes an example estate, not mine.
 
-Until then, this blog is where I will write about what we build and what breaks.
+This blog is where I will write about what we build and what we learn.
 
 If you are building something like this, I would like to hear what broke for you. That is the part nobody writes down.
