@@ -24,7 +24,7 @@ The rest of this post is long, so here is the short version up front. Sindri tak
 > - Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.
 > - A task the factory cannot yet do stops it, with the reason written down. The factory is fixed and the task runs again: the factory improves itself, one stop at a time.
 > - Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.
-> - Bring your own Claude Code or Codex for the work you steer; sindri takes the part nobody needs to watch.
+> - Bring your own coding agent (for example Claude Code or Codex) for the work you steer; sindri takes the part nobody needs to watch.
 > - The factory never stops a run on a timer. The owner stops runs, not a clock.
 
 A word on honesty before we start. I mark everything in the project's own documents as proven, partial or unbuilt, and I will do the same here. Where I say a thing works, I have seen it work on a real run. Where it is built but not yet seen, I say so. Where it is only designed, I say that too. Sindri is still being proven piece by piece. It is not finished, and nobody but me has set it up yet.
