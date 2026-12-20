@@ -50,7 +50,14 @@ What sindri does is less exciting than "an AI engineer", and more useful. It **a
 The other tools did not go away. They found their places:
 
 - **Your coding agent** is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.
-- **Hermes** became mimir, a chat desk: the place I talk to from my phone, which can file work for the factory on my behalf.
+- **Hermes** is the automation around the work: chat, schedules, webhooks and hooks, the event-driven layer that Warp's Open Factory describes as triggers. It is where something happening (a message from my phone, a failing check, a nightly schedule) turns into work. My Hermes setup is called mimir.
+
+The line between Hermes and sindri is the important part. Hermes is flexible and conversational, which is exactly what you want for deciding *what* should happen. Sindri is deterministic Rust, which is what you want for *doing* it the same way every time. They talk through two narrow doors:
+
+- **The inbox.** Hermes hands sindri work by filing an issue assigned to the factory, or by writing a short `sindri:` comment on a record or pull request. Hermes never logs into a host, never runs a sindri command and never merges.
+- **The outbox.** Sindri answers by writing notes on the forge: a question, a progress note, an alert, a hand-off. Hermes reads them and decides who hears what, when, and on which channel.
+
+That split is the lesson of my first attempt. When the conversational layer also carried the automation, every failure was tangled. Now each side does the job it is good at, and either can be replaced without touching the other.
 - **Sindri** takes over once the work is decided, and runs it with nobody watching.
 
 If you are a developer, this is the part I would want to hear: you bring your own coding agent. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.
@@ -155,7 +162,7 @@ Brokk is not built yet. His design is complete, and I will give it its own secti
 
 ### mimir
 
-Mimir is not part of the factory. It is the engineering desk, the Hermes assistant from the story above: one chat assistant that lives with the rest of my estate's operations, and the place where messages from chat reach the issue tracker. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.
+Mimir is not part of the factory. It is my Hermes setup from the story above: the engineering desk and the automation around the factory, living with the rest of my estate's operations. It reaches the factory only through the inbox and hears back only through the outbox. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.
 
 I keep that boundary firm. Mixing the two would make the factory depend on whichever chat service I used that year.
 
