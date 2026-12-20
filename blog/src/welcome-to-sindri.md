@@ -50,7 +50,7 @@ What sindri does is less exciting than "an AI engineer", and more useful. It **a
 The other tools did not go away. They found their places:
 
 - **Your coding agent** is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.
-- **Hermes** is the automation around the work: chat, schedules, webhooks and hooks, the event-driven layer that Warp's Open Factory describes as triggers. It is where something happening (a message from my phone, a failing check, a nightly schedule) turns into work. My Hermes setup is called mimir.
+- **Hermes** is the automation around the work: chat, schedules, webhooks and hooks: the event-driven layer every factory needs in front of it. It is where something happening (a message from my phone, a failing check, a nightly schedule) turns into work. My Hermes setup is called mimir.
 
 The line between Hermes and sindri is the important part. Hermes is flexible and conversational, which is exactly what you want for deciding *what* should happen. Sindri is deterministic Rust, which is what you want for *doing* it the same way every time. They talk through two narrow doors:
 
