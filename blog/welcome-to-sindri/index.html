@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#171411" />
-    <meta name="description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself." />
+    <meta name="description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where your coding agent and Hermes fit, and how the factory improves itself." />
     <meta name="author" content="Prakash Poudel" />
     <title>Welcome to Sindri | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/blog/welcome-to-sindri/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Tokdio" />
     <meta property="og:title" content="Welcome to Sindri" />
-    <meta property="og:description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself." />
+    <meta property="og:description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where your coding agent and Hermes fit, and how the factory improves itself." />
     <meta property="og:url" content="https://www.tokdio.com/blog/welcome-to-sindri/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <meta property="article:published_time" content="2026-12-20" />
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Welcome to Sindri",
-        "description": "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself.",
+        "description": "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where your coding agent and Hermes fit, and how the factory improves itself.",
         "datePublished": "2026-12-20",
         "dateModified": "2026-12-20",
         "author": { "@type": "Person", "name": "Prakash Poudel" },
@@ -62,7 +62,7 @@
         <div class="wrap">
           <p class="kicker"><a href="../">Tokdio blog</a></p>
           <h1>Welcome to Sindri</h1>
-          <p class="lede">A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself.</p>
+          <p class="lede">A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where your coding agent and Hermes fit, and how the factory improves itself.</p>
           <ul class="byline">
             <li>Prakash Poudel</li>
             <li><time datetime="2026-12-20">20 December 2026</time></li>
@@ -93,26 +93,25 @@
 <p>I got tired of being the glue.</p>
 <p>Coding agents are good now. But a session in a terminal is not a process. Someone has to start it, watch it, notice when it stalls, open the pull request, read the CI, and ask for another try. That someone was me. A tool that saves time had become a second job.</p>
 <p>So the goal was narrow: throw a message at a system and come back to a pull request. If the system failed, it should say so in words I could act on. No platform, no dashboard, no fleet of agents chatting with each other. And because we build software for other people, I had to trust it near real repositories. That shaped the rules more than any technical choice did.</p>
-<h2 id="where-sindri-sits-claude-codex-hermes-and-the-factory">Where sindri sits: Claude, Codex, Hermes and the factory</h2>
+<h2 id="three-layers-your-coding-agent-hermes-and-sindri">Three layers: your coding agent, Hermes and sindri</h2>
+<h3 id="how-it-started">How it started</h3>
 <p>Sindri did not start as a factory. It started as my coding agent.</p>
 <p>I used Claude Code every day, with my own agents, skills and hooks around it, and it worked well as a tool I steered. So the obvious next step was to let it run without me. I wired it to Hermes, an open-source assistant that can take messages and run jobs, and tried to make the whole thing unattended.</p>
 <p>It worked, sometimes. Mostly I ended up fixing Hermes. Every unattended failure was a mix of the assistant's own state, the agent's session and my glue, and untangling them took longer than doing the work. So I pulled the automation out into its own small program. That program is sindri.</p>
-<p>What sindri does is less exciting than "an AI engineer", and more useful. It <strong>advances git</strong>: a branch, a commit, a push, a pull request, a merge where allowed. It <strong>journals</strong> every step in a record, so I can review what happened and fix the factory when it goes wrong. And it <strong>integrates a few tools</strong>: the forge, CI, a model gateway and OpenSpec. That is most of it.</p>
-<p>The other tools did not go away. They found their places:</p>
-<ul>
-<li><strong>Your coding agent</strong> is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.</li>
-<li><strong>Hermes</strong> is the automation around the work: chat, schedules, webhooks and hooks: the event-driven layer every factory needs in front of it. It is where something happening (a message from my phone, a failing check, a nightly schedule) turns into work. My Hermes setup is called mimir.</li>
-</ul>
-<p>The line between Hermes and sindri is the important part. Hermes is flexible and conversational, which is exactly what you want for deciding <em>what</em> should happen. Sindri is deterministic Rust, which is what you want for <em>doing</em> it the same way every time. They talk through two narrow doors:</p>
+<p>None of the tools went away. Each found the job it is good at, and the result is three layers.</p>
+<h3 id="your-coding-agent-where-you-think">Your coding agent: where you think</h3>
+<p>Claude Code, Codex or whichever one you like, with your own skills and hooks. This is where you explore, plan and decide what should be built. You steer it. We call this BYOCA: bring your own coding agent. Sindri does not ask you to give up the setup you have tuned.</p>
+<h3 id="hermes-the-automation-around-the-work">Hermes: the automation around the work</h3>
+<p>Hermes is the event-driven layer in front of the factory: chat, schedules, webhooks and hooks. It is where something happening turns into work: a message from my phone, a failing check, a nightly schedule. It is also where the factory's words come back to people: it decides who hears what, when, and on which channel, at once or in a morning digest. Hermes is flexible and conversational, which is exactly what you want for deciding <em>what</em> should happen.</p>
+<h3 id="sindri-the-factory">Sindri: the factory</h3>
+<p>Sindri is deterministic Rust, which is what you want for <em>doing</em> it the same way every time. Once the work is decided, sindri runs it with nobody watching. It <strong>advances git</strong>: a branch, a commit, a push, a pull request, a merge where allowed. It <strong>journals</strong> every step in a record, so I can review what happened and fix the factory when it goes wrong. And it <strong>integrates a few tools</strong>: the forge, CI, a model gateway and OpenSpec. That is most of it, and it is less exciting than "an AI engineer", and more useful.</p>
+<h3 id="two-doors-between-hermes-and-sindri">Two doors between Hermes and sindri</h3>
+<p>Hermes and sindri talk only through two narrow doors, both on the forge:</p>
 <ul>
 <li><strong>The inbox.</strong> Hermes hands sindri work by filing an issue assigned to the factory, or by writing a short <code>sindri:</code> comment on a record or pull request. Hermes never logs into a host, never runs a sindri command and never merges.</li>
-<li><strong>The outbox.</strong> Sindri answers by writing notes on the forge: a question, a progress note, an alert, a hand-off. Hermes reads them and decides who hears what, when, and on which channel.</li>
+<li><strong>The outbox.</strong> Sindri answers by writing notes: a question, a progress note, an alert, a hand-off. Hermes reads them and carries them to people.</li>
 </ul>
-<p>That split is the lesson of my first attempt. When the conversational layer also carried the automation, every failure was tangled. Now each side does the job it is good at, and either can be replaced without touching the other.</p>
-<ul>
-<li><strong>Sindri</strong> takes over once the work is decided, and runs it with nobody watching.</li>
-</ul>
-<p>If you are a developer, this is the part I would want to hear: you bring your own coding agent. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.</p>
+<p>That split is the lesson of my first attempt. When the conversational layer also carried the automation, every failure was tangled. Now each layer does the job it is good at, and any of them can be replaced without touching the others. If you are a developer, this is the part I would want to hear: you keep your coding agent, you keep your automation, and sindri takes only the part you never wanted to watch.</p>
 <h2 id="answers-before-the-run">Answers before the run</h2>
 <p>This is the idea the rest of the factory rests on.</p>
 <p>A run has nobody to ask. One of the rules says no human steers a run, so when the agent meets a question in the middle of the work, there is no one there to answer it. It can guess, or it can stop. Guessing is how you get a confident pull request that does the wrong thing. Stopping is honest, but a factory that stops every time it is unsure is not a factory.</p>
@@ -167,9 +166,6 @@
 <h3 id="brokk-the-patrol-designed-not-built">brokk, the patrol (designed, not built)</h3>
 <p>Brokk worked the bellows. When Sindri forged, Brokk kept the air moving so the fire never dropped. Sindri's patrol is named for him, and it does only that: checks that every dwarf is alive, and says so when one is not.</p>
 <p>Brokk is not built yet. His design is complete, and I will give it its own section below, because it is the best example I have of "small by rule" at work.</p>
-<h3 id="mimir">mimir</h3>
-<p>Mimir is not part of the factory. It is my Hermes setup from the story above: the engineering desk and the automation around the factory, living with the rest of my estate's operations. It reaches the factory only through the inbox and hears back only through the outbox. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.</p>
-<p>I keep that boundary firm. Mixing the two would make the factory depend on whichever chat service I used that year.</p>
 <h2 id="how-much-rope-the-autonomy-ladder">How much rope: the autonomy ladder</h2>
 <p>Not every repository deserves the same trust. A throwaway project and a payroll system should not share a policy. Each repository has a level from L0 to L3, and the level decides what the factory may do on its own.</p>
 <ul>
@@ -263,7 +259,7 @@
 <p><strong>One rollup, one comment per dwarf.</strong> Each dwarf keeps a single comment on a single issue and edits it in place every round. That is its heartbeat, and an edit notifies nobody. A healthy estate is one issue with one short line per dwarf.</p>
 <p><strong>Peer silence.</strong> Each round also reads the other dwarves' heartbeats. One older than half an hour, by the forge's clock, is a silent dwarf, and one other dwarf says so. No dwarf is the only one that can.</p>
 <p><strong>Liveness, never progress.</strong> A run whose process is alive is never a finding, however old or quiet. Brokk has no stop, surrender, abort, kill or time cap, in code or configuration.</p>
-<p><strong>Detect, then hand off.</strong> Brokk sends one note when a finding appears or clears, or a dwarf goes silent or returns. When to remind me, what goes in the morning digest, and what happens if the daily line stops arriving are the desk's decisions, not the patrol's. The factory says what it saw. The desk decides what I need to hear.</p>
+<p><strong>Detect, then hand off.</strong> Brokk sends one note when a finding appears or clears, or a dwarf goes silent or returns. When to remind me, what goes in the morning digest, and what happens if the daily line stops arriving are Hermes's decisions, not the patrol's. The factory says what it saw. Hermes decides what I need to hear.</p>
 <h2 id="what-we-learned-from-other-factories">What we learned from other factories</h2>
 <p>I am not the first to build one of these, so I read what I could find: Steve Yegge's Gas Town and its follow-up, Amp's cloud environments, the unattended coding agents at Stripe and Uber, and the ones at Ramp and Spotify. A caveat on that reading: most of it was secondary write-ups, and I did not read Yegge's own posts. If I have misread Gas Town, that is why.</p>
 <p><strong>One patrol, not two.</strong> Gas Town splits its watchers into a Witness per project and a Deacon for the whole town, because it runs many agents on one machine. Sindri's patrol only observes, so one role covers every host. As it was described to me, that Deacon once killed workers in the middle of a job. A watcher that can act will eventually act wrongly. One that can only speak cannot.</p>
@@ -279,7 +275,7 @@
 <ul>
 <li>Brokk is designed and unbuilt.</li>
 <li>GitHub is supported in part, at L2 at most. GitLab is not built.</li>
-<li>Chat as a way in, beyond the desk, is not built.</li>
+<li>Hermes carrying the factory's notes to people is built in part; the morning digest is not yet seen on a real event.</li>
 <li>Nobody but me has set sindri up. The setup guide exists, but no second person has tried it. That is the biggest open question about whether this is a tool or only my habit.</li>
 <li>Several parts are built and unit-tested but not yet seen on a real run. The documents mark them, and I carry the marks into what I say.</li>
 <li>Earning and losing autonomy levels automatically is designed, not built. Today I edit a file.</li>

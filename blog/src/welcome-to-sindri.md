@@ -1,6 +1,6 @@
 ---
 title: "Welcome to Sindri"
-description: "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself."
+description: "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where your coding agent and Hermes fit, and how the factory improves itself."
 slug: "welcome-to-sindri"
 date: "2026-12-20"
 dateDisplay: "20 December 2026"
@@ -37,7 +37,9 @@ Coding agents are good now. But a session in a terminal is not a process. Someon
 
 So the goal was narrow: throw a message at a system and come back to a pull request. If the system failed, it should say so in words I could act on. No platform, no dashboard, no fleet of agents chatting with each other. And because we build software for other people, I had to trust it near real repositories. That shaped the rules more than any technical choice did.
 
-## Where sindri sits: Claude, Codex, Hermes and the factory
+## Three layers: your coding agent, Hermes and sindri
+
+### How it started
 
 Sindri did not start as a factory. It started as my coding agent.
 
@@ -45,22 +47,28 @@ I used Claude Code every day, with my own agents, skills and hooks around it, an
 
 It worked, sometimes. Mostly I ended up fixing Hermes. Every unattended failure was a mix of the assistant's own state, the agent's session and my glue, and untangling them took longer than doing the work. So I pulled the automation out into its own small program. That program is sindri.
 
-What sindri does is less exciting than "an AI engineer", and more useful. It **advances git**: a branch, a commit, a push, a pull request, a merge where allowed. It **journals** every step in a record, so I can review what happened and fix the factory when it goes wrong. And it **integrates a few tools**: the forge, CI, a model gateway and OpenSpec. That is most of it.
+None of the tools went away. Each found the job it is good at, and the result is three layers.
 
-The other tools did not go away. They found their places:
+### Your coding agent: where you think
 
-- **Your coding agent** is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.
-- **Hermes** is the automation around the work: chat, schedules, webhooks and hooks: the event-driven layer every factory needs in front of it. It is where something happening (a message from my phone, a failing check, a nightly schedule) turns into work. My Hermes setup is called mimir.
+Claude Code, Codex or whichever one you like, with your own skills and hooks. This is where you explore, plan and decide what should be built. You steer it. We call this BYOCA: bring your own coding agent. Sindri does not ask you to give up the setup you have tuned.
 
-The line between Hermes and sindri is the important part. Hermes is flexible and conversational, which is exactly what you want for deciding *what* should happen. Sindri is deterministic Rust, which is what you want for *doing* it the same way every time. They talk through two narrow doors:
+### Hermes: the automation around the work
+
+Hermes is the event-driven layer in front of the factory: chat, schedules, webhooks and hooks. It is where something happening turns into work: a message from my phone, a failing check, a nightly schedule. It is also where the factory's words come back to people: it decides who hears what, when, and on which channel, at once or in a morning digest. Hermes is flexible and conversational, which is exactly what you want for deciding *what* should happen.
+
+### Sindri: the factory
+
+Sindri is deterministic Rust, which is what you want for *doing* it the same way every time. Once the work is decided, sindri runs it with nobody watching. It **advances git**: a branch, a commit, a push, a pull request, a merge where allowed. It **journals** every step in a record, so I can review what happened and fix the factory when it goes wrong. And it **integrates a few tools**: the forge, CI, a model gateway and OpenSpec. That is most of it, and it is less exciting than "an AI engineer", and more useful.
+
+### Two doors between Hermes and sindri
+
+Hermes and sindri talk only through two narrow doors, both on the forge:
 
 - **The inbox.** Hermes hands sindri work by filing an issue assigned to the factory, or by writing a short `sindri:` comment on a record or pull request. Hermes never logs into a host, never runs a sindri command and never merges.
-- **The outbox.** Sindri answers by writing notes on the forge: a question, a progress note, an alert, a hand-off. Hermes reads them and decides who hears what, when, and on which channel.
+- **The outbox.** Sindri answers by writing notes: a question, a progress note, an alert, a hand-off. Hermes reads them and carries them to people.
 
-That split is the lesson of my first attempt. When the conversational layer also carried the automation, every failure was tangled. Now each side does the job it is good at, and either can be replaced without touching the other.
-- **Sindri** takes over once the work is decided, and runs it with nobody watching.
-
-If you are a developer, this is the part I would want to hear: you bring your own coding agent. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.
+That split is the lesson of my first attempt. When the conversational layer also carried the automation, every failure was tangled. Now each layer does the job it is good at, and any of them can be replaced without touching the others. If you are a developer, this is the part I would want to hear: you keep your coding agent, you keep your automation, and sindri takes only the part you never wanted to watch.
 
 ## Answers before the run
 
@@ -159,12 +167,6 @@ The agent is meant to be configuration too: one of the rules says the agent and 
 Brokk worked the bellows. When Sindri forged, Brokk kept the air moving so the fire never dropped. Sindri's patrol is named for him, and it does only that: checks that every dwarf is alive, and says so when one is not.
 
 Brokk is not built yet. His design is complete, and I will give it its own section below, because it is the best example I have of "small by rule" at work.
-
-### mimir
-
-Mimir is not part of the factory. It is my Hermes setup from the story above: the engineering desk and the automation around the factory, living with the rest of my estate's operations. It reaches the factory only through the inbox and hears back only through the outbox. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.
-
-I keep that boundary firm. Mixing the two would make the factory depend on whichever chat service I used that year.
 
 ## How much rope: the autonomy ladder
 
@@ -279,7 +281,7 @@ The design is written and agreed. None of it is built. I describe it because it 
 
 **Liveness, never progress.** A run whose process is alive is never a finding, however old or quiet. Brokk has no stop, surrender, abort, kill or time cap, in code or configuration.
 
-**Detect, then hand off.** Brokk sends one note when a finding appears or clears, or a dwarf goes silent or returns. When to remind me, what goes in the morning digest, and what happens if the daily line stops arriving are the desk's decisions, not the patrol's. The factory says what it saw. The desk decides what I need to hear.
+**Detect, then hand off.** Brokk sends one note when a finding appears or clears, or a dwarf goes silent or returns. When to remind me, what goes in the morning digest, and what happens if the daily line stops arriving are Hermes's decisions, not the patrol's. The factory says what it saw. Hermes decides what I need to hear.
 
 ## What we learned from other factories
 
@@ -307,7 +309,7 @@ It has a cost: a run can burn compute while I sleep. I design around that with v
 
 - Brokk is designed and unbuilt.
 - GitHub is supported in part, at L2 at most. GitLab is not built.
-- Chat as a way in, beyond the desk, is not built.
+- Hermes carrying the factory's notes to people is built in part; the morning digest is not yet seen on a real event.
 - Nobody but me has set sindri up. The setup guide exists, but no second person has tried it. That is the biggest open question about whether this is a tool or only my habit.
 - Several parts are built and unit-tested but not yet seen on a real run. The documents mark them, and I carry the marks into what I say.
 - Earning and losing autonomy levels automatically is designed, not built. Today I edit a file.
