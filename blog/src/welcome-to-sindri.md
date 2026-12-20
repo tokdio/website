@@ -1,6 +1,6 @@
 ---
 title: "Welcome to Sindri"
-description: "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and what broke."
+description: "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and how the factory improves itself."
 slug: "welcome-to-sindri"
 date: "2026-12-20"
 dateDisplay: "20 December 2026"
