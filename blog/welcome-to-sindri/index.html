@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#171411" />
-    <meta name="description" content="A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we learned from other factories." />
+    <meta name="description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and what broke." />
     <meta name="author" content="Prakash Poudel" />
     <title>Welcome to Sindri | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/blog/welcome-to-sindri/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Tokdio" />
     <meta property="og:title" content="Welcome to Sindri" />
-    <meta property="og:description" content="A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we learned from other factories." />
+    <meta property="og:description" content="A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and what broke." />
     <meta property="og:url" content="https://www.tokdio.com/blog/welcome-to-sindri/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <meta property="article:published_time" content="2026-12-20" />
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "Welcome to Sindri",
-        "description": "A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we learned from other factories.",
+        "description": "A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and what broke.",
         "datePublished": "2026-12-20",
         "dateModified": "2026-12-20",
         "author": { "@type": "Person", "name": "Prakash Poudel" },
@@ -62,11 +62,11 @@
         <div class="wrap">
           <p class="kicker"><a href="../">Tokdio blog</a></p>
           <h1>Welcome to Sindri</h1>
-          <p class="lede">A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we learned from other factories.</p>
+          <p class="lede">A tour of sindri, our self-hosted engineering factory: a decided change comes in, a pull request comes out, and nobody attends the run. Why the answers must come before the run, where Claude, Codex and Hermes fit, and what broke.</p>
           <ul class="byline">
             <li>Prakash Poudel</li>
             <li><time datetime="2026-12-20">20 December 2026</time></li>
-            <li>20 min read</li>
+            <li>24 min read</li>
           </ul>
         </div>
       </header>
@@ -74,6 +74,7 @@
       <article class="post">
 <p>I have a small factory in my house. You send it a message. Some time later a pull request shows up. In between, nobody sits in front of it, and nobody is allowed to.</p>
 <p>That is the whole product. It is called sindri, and this post is the tour.</p>
+<p>Sindri is an <strong>engineering factory</strong>. It does one kind of work: it turns a decided software change into a pull request that the repository's own CI has judged. It is not a general automation platform, not a chat assistant and not an agent framework. Everything below follows from keeping it that narrow.</p>
 <p>The rest of this post is long, so here is the short version up front. Sindri takes work from an issue tracker, runs a coding agent on one of a few ordinary Macs, opens a pull request, waits for the repository's own CI to judge it, and writes down what happened. It merges its own work only in repositories I have marked for that, and never in places that guard money or secrets. It has thirteen rules. It breaks often. Every break is a bug in the factory, never something I fix by hand.</p>
 <blockquote>
 <p><strong>Key Takeaways</strong></p>
@@ -82,6 +83,8 @@
 <li>CI is the only judge. The agent's own report of success counts for nothing.</li>
 <li>Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.</li>
 <li>A failed run is a factory bug. We fix the factory and restart from the original message.</li>
+<li>Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.</li>
+<li>Bring your own Claude Code or Codex for the work you steer; sindri takes the part nobody needs to watch.</li>
 <li>The factory never stops a run on a timer. The owner stops runs, not a clock.</li>
 </ul>
 </blockquote>
@@ -90,6 +93,26 @@
 <p>I got tired of being the glue.</p>
 <p>Coding agents are good now. But a session in a terminal is not a process. Someone has to start it, watch it, notice when it stalls, open the pull request, read the CI, and ask for another try. That someone was me. A tool that saves time had become a second job.</p>
 <p>So the goal was narrow: throw a message at a system and come back to a pull request. If the system failed, it should say so in words I could act on. No platform, no dashboard, no fleet of agents chatting with each other. And because we build software for other people, I had to trust it near real repositories. That shaped the rules more than any technical choice did.</p>
+<h2 id="where-sindri-sits-claude-codex-hermes-and-the-factory">Where sindri sits: Claude, Codex, Hermes and the factory</h2>
+<p>Sindri did not start as a factory. It started as my coding agent.</p>
+<p>I used Claude Code every day, with my own agents, skills and hooks around it, and it worked well as a tool I steered. So the obvious next step was to let it run without me. I wired it to Hermes, an open-source assistant that can take messages and run jobs, and tried to make the whole thing unattended.</p>
+<p>It worked, sometimes. Mostly I ended up fixing Hermes. Every unattended failure was a mix of the assistant's own state, the agent's session and my glue, and untangling them took longer than doing the work. So I pulled the automation out into its own small program. That program is sindri.</p>
+<p>What sindri does is less exciting than "an AI engineer", and more useful. It <strong>advances git</strong>: a branch, a commit, a push, a pull request, a merge where allowed. It <strong>journals</strong> every step in a record, so I can review what happened and fix the factory when it goes wrong. And it <strong>integrates a few tools</strong>: the forge, CI, a model gateway and OpenSpec. That is most of it.</p>
+<p>The other tools did not go away. They found their places:</p>
+<ul>
+<li><strong>Claude Code or Codex</strong>, with your own skills and hooks, is where you think, explore and plan. You steer it. Keep using whichever one you like.</li>
+<li><strong>Hermes</strong> became mimir, a chat desk: the place I talk to from my phone, which can file work for the factory on my behalf.</li>
+<li><strong>Sindri</strong> takes over once the work is decided, and runs it with nobody watching.</li>
+</ul>
+<p>If you are a developer, this is the part I would want to hear: you bring your own Claude or Codex. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.</p>
+<h2 id="answers-before-the-run">Answers before the run</h2>
+<p>This is the idea the rest of the factory rests on.</p>
+<p>A run has nobody to ask. One of the rules says no human steers a run, so when the agent meets a question in the middle of the work, there is no one there to answer it. It can guess, or it can stop. Guessing is how you get a confident pull request that does the wrong thing. Stopping is honest, but a factory that stops every time it is unsure is not a factory.</p>
+<p>So the answers have to exist before the run starts.</p>
+<p>I write the work down in detail first, as an <strong>OpenSpec</strong> change: a proposal that says why, a design that records the decisions, the alternatives and the open questions, a spec of requirements in plain "shall" sentences, each with scenarios and a way to verify it, and a task list of small steps, each ending in a proof. For bigger pieces I plan the phases first with <strong>GSD</strong>, a planning workflow for coding agents, before any change is written. All of this happens in my steered tools, before sindri sees anything.</p>
+<p>The second half of the idea is who writes those plans. <strong>The strongest model I have drafts the plan and recommends an answer to every open question.</strong> I read the recommendations and accept or overrule each one, usually in minutes. My answers are recorded as decisions in the repository. Then a cheaper model, inside the factory, only has to execute a plan that already says what to do. The expensive thinking happens once, up front, where a person can check it. The run is mostly typing.</p>
+<p>The patrol described later in this post is a real example. A top model read the factory's code and history and wrote its full design, with ten open questions and a recommended answer for each. I answered all ten in one sitting. Nothing about the patrol will need to be asked mid-run.</p>
+<p>A <strong>roadmap</strong> carries a plan through the factory: an ordered list of changes, built one per signal. And when an answer is still missing mid-run, the factory does not guess. It stops and asks me in writing, and the record says the run needed a person.</p>
 <h2 id="the-rules">The rules</h2>
 <p>Everything in sindri hangs off thirteen rules. They sit at the front of the repository and bind every person and every agent. A few matter most.</p>
 <p><strong>Signal in, pull request out.</strong> The signal is just a message: a sentence or two describing a change. There is one named exception. If the signal allows changing nothing, and the agent has measured that the case holds, the factory delivers a report instead, and I decide whether that answers the signal.</p>
@@ -131,13 +154,13 @@
 <p>The <strong>base</strong> is what a workspace starts from. For us it is the host's toolchain: language runtimes, the container engine, the agent, and the sindri binary itself. It is set up once per host.</p>
 <p>Notice what the base is not. The application's dependencies are not in it. Every run clones fresh and installs them again, because every run starts clean. That costs time. For one of our larger projects, a full verification takes about half an hour, mostly installs. I accept it for now: a hidden cache is how a run passes on one machine and fails on another.</p>
 <h3 id="the-agent">the agent</h3>
-<p>The agent is Pi, an open-source coding agent, running headless on the host. Most repositories run it on Claude, through a Claude Code login; a few run an open-weight Qwen model through our own model gateway. Which model a repository gets is a setting in the same policy file that holds the autonomy levels.</p>
+<p>The agent is Pi, an open-source coding agent, running headless on the host. Each repository picks its model: Claude through a Claude Code login, or an open-weight model such as Qwen or DeepSeek through our own model gateway. The default is an open-weight model; a repository that needs Claude asks for it. Which model a repository gets is a setting in the same policy file that holds the autonomy levels.</p>
 <p>The agent is meant to be configuration too: one of the rules says the agent and the model provider must be swappable, so Claude Code, Codex or another headless agent could take Pi's place. Pi is the only one proven in sindri so far. I will not tell you which model is best. The answer changes every few weeks.</p>
 <h3 id="brokk-the-patrol-designed-not-built">brokk, the patrol (designed, not built)</h3>
 <p>Brokk worked the bellows. When Sindri forged, Brokk kept the air moving so the fire never dropped. Sindri's patrol is named for him, and it does only that: checks that every dwarf is alive, and says so when one is not.</p>
 <p>Brokk is not built yet. His design is complete, and I will give it its own section below, because it is the best example I have of "small by rule" at work.</p>
 <h3 id="mimir">mimir</h3>
-<p>Mimir is not part of the factory. It is the engineering desk: one chat assistant that lives with the rest of my estate's operations, and the place where messages from chat reach the issue tracker. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.</p>
+<p>Mimir is not part of the factory. It is the engineering desk, the Hermes assistant from the story above: one chat assistant that lives with the rest of my estate's operations, and the place where messages from chat reach the issue tracker. Mimir can ask the factory for things as me, the same way I could. The factory itself has no chat channel and no bot of its own for talking to people. When it must speak to me, it writes in the issue tracker, and mimir is meant to carry the words onward to me in chat. That hand-off is built in part and not yet seen on a real event.</p>
 <p>I keep that boundary firm. Mixing the two would make the factory depend on whichever chat service I used that year.</p>
 <h2 id="how-much-rope-the-autonomy-ladder">How much rope: the autonomy ladder</h2>
 <p>Not every repository deserves the same trust. A throwaway project and a payroll system should not share a policy. Each repository has a level from L0 to L3, and the level decides what the factory may do on its own.</p>
@@ -148,6 +171,46 @@
 <li><strong>L3</strong> is delivery. When CI passes on the exact commit, and the change touches nothing protected, the factory merges its own pull request.</li>
 </ul>
 <p>A repository's level is the lower of two numbers in the policy file: a ceiling and a start. The ceiling is the most it may ever have. The start is where it sits now.</p>
+<h3 id="the-repositories-around-the-factory">The repositories around the factory</h3>
+<p>Sindri keeps its state in ordinary git repositories, each with one job. Seeing them together makes the rest of this post easier to follow.</p>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The factory</td>
+<td>Sindri's code, its rules, the as-built documents and the OpenSpec changes</td>
+</tr>
+<tr>
+<td>The policy</td>
+<td>The levels, the models, and who may send work. The factory's bots can only read it</td>
+</tr>
+<tr>
+<td>The issue tracker</td>
+<td>One issue per signal: the record, the run's journal</td>
+</tr>
+<tr>
+<td>Conversations</td>
+<td>The threads where the factory's notes and questions to people live</td>
+</tr>
+<tr>
+<td>The scoreboard</td>
+<td>One row per attempt, failures included, kept by the judge</td>
+</tr>
+<tr>
+<td>The proving ground</td>
+<td>A test repository where real runs do trivial work, so a change to the factory is proven before it touches an application</td>
+</tr>
+<tr>
+<td>The applications</td>
+<td>The repositories the factory actually works on</td>
+</tr>
+</tbody>
+</table>
 <h3 id="who-writes-the-policy">Who writes the policy</h3>
 <p>The policy file lives in its own repository, and the factory's bots can only read it. Before using any level, each host checks that its own bot cannot push to that repository. If it can, everything drops to L0. A factory that can rewrite its own permissions has no permissions.</p>
 <p>Failure in the policy is also failure toward safety. A missing file, an unknown key, a level that does not parse, or a repository the bot cannot read all fail toward L0, with the reason written down. I learned the cost of that last one the hard way; see what broke, below.</p>
@@ -173,7 +236,7 @@
 <p><strong>Surrender</strong> stops a live run and saves what it had. It commits the tracked changes as a clearly marked work-in-progress commit, pushes them, writes a handover note, and opens a pull request whose title says it is work in progress and skips CI. Then a person, or a later resume, can pick it up. If I finish a surrendered run by hand, the record says "taken over" and the attempt counts as needing a human. That is the single exception to "a failed run is a factory bug", and it is written into the rule.</p>
 <p><strong>Abort</strong> stops the run and throws everything away: it closes the pull request, deletes the branch, closes the record. Surrender has been seen on real runs, a take-over included. Abort is built and tested.</p>
 <h2 id="roadmaps-and-conversations">Roadmaps and conversations</h2>
-<p>Single messages are not the only way in. A <strong>roadmap</strong> is an issue listing an ordered set of OpenSpec changes, a spec-first change format with a proposal, a design and a task list. The factory works through the list one change per signal, checks the base branch before each, and stops and says so if anything is off. At L3 it merges each green change and moves on. I have seen this work, merges included. I have not seen every edge, such as a retry, and the documents say so.</p>
+<p>Single messages are not the only way in. A <strong>roadmap</strong>, the way a plan written before the run reaches the factory, is an issue listing an ordered set of OpenSpec changes. The factory works through the list one change per signal, checks the base branch before each, and stops and says so if anything is off. At L3 it merges each green change and moves on. I have seen this work, merges included. I have not seen every edge, such as a retry, and the documents say so.</p>
 <p>The factory can also talk, a little, through an <strong>outbox</strong>: one place from which it writes notes to people. Answers to questions on its own pull requests, progress notes, alerts and hand-offs all go through it. A journal on disk records each note before it is sent, so a network fault delays a note instead of losing it. Notes, answers and the hand-off to me are seen working. Most other kinds are unit-tested only.</p>
 <p>One rule there I like more than I expected: machine-readable events never name a person with an at-sign. If a message is for a person, it goes out as a note, on purpose. A factory that logs a lot and also pings a lot gets ignored.</p>
 <h2 id="what-broke">What broke</h2>
