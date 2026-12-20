@@ -1,11 +1,11 @@
 ---
 title: "Welcome to Sindri"
-description: "A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we refused to copy."
+description: "A tour of sindri, our self-hosted software factory: a message comes in, a pull request comes out, and nobody attends the run. The cast, the machinery, what broke, and what we learned from other factories."
 slug: "welcome-to-sindri"
 date: "2026-12-20"
 dateDisplay: "20 December 2026"
 lastUpdated: "2026-12-20"
-readingTime: "21 min read"
+readingTime: "20 min read"
 author: "Prakash Poudel"
 tags: ["software factory", "AI agents", "sindri", "autonomy", "DevOps"]
 ---
@@ -21,7 +21,7 @@ The rest of this post is long, so here is the short version up front. Sindri tak
 > - CI is the only judge. The agent's own report of success counts for nothing.
 > - Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.
 > - A failed run is a factory bug. We fix the factory and restart from the original message.
-> - We copied vocabulary and ideas from other factories, and we refused two things on purpose.
+> - The factory never stops a run on a timer. The owner stops runs, not a clock.
 
 A word on honesty before we start. I mark everything in the project's own documents as proven, partial or unbuilt, and I will do the same here. Where I say a thing works, I have seen it work on a real run. Where it is built but not yet seen, I say so. Where it is only designed, I say that too. Sindri is still being proven piece by piece. It is not finished, and nobody but me has set it up yet.
 
@@ -89,7 +89,7 @@ On a small estate, the controller can be one of your own machines. On mine it is
 
 A **host** is a machine. That is all it is. A Mac mini in a closet, an old laptop, whatever has a power supply and a network connection. Hosts keep ordinary names, like planets or places.
 
-A **dwarf** is the worker who lives on a host: its coding agent, plus the bot user it commits and opens pull requests as. If a host is a workshop, the dwarf is the smith standing in it. I split these two ideas apart on purpose. The machine and the worker are different things, and mixing them made the early documents confusing. A new dwarf takes its name from the poem's list of dwarves, so the supply of names is long.
+A **dwarf** is the worker who lives on a host: its coding agent, plus the bot user it commits and opens pull requests as. If a host is a workshop, the dwarf is the smith standing in it. A new dwarf takes its name from the poem's list of dwarves, so the supply of names is long.
 
 A host takes one run at a time on its main slot. A lock enforces it. A second signal for a busy host is refused before any record is opened, with the name of whoever holds the lock.
 
@@ -97,29 +97,21 @@ A host takes one run at a time on its main slot. A lock enforces it. A second si
 
 A **workspace** is where one job runs: isolated, used once, thrown away afterwards. Today that means a fresh clone in a scratch directory plus the containers the run starts. When the run ends, it is removed.
 
-I rejected "sandbox" because it stresses isolation, and I care about the work. I also wanted a word that would still be right if a workspace someday ran in a cloud container instead of on a Mac in my house.
-
 ### base
 
 The **base** is what a workspace starts from. For us it is the host's toolchain: language runtimes, the container engine, the agent, and the sindri binary itself. It is set up once per host.
 
-Notice what the base is not. The application's dependencies are not in it. Every run clones fresh and installs them again, because rule 5 says every run starts clean. That costs time. For one of our larger projects, a full verification takes about half an hour, mostly installs. I accept it for now: a hidden cache is how a run passes on one machine and fails on another.
-
-### uru, reserved
-
-Uru is the metal that Thor's hammer was forged from. I have reserved the name for a **prebuilt base image per repository**, with dependencies already installed, rebuilt only when the setup file changes on the main branch.
-
-It is not built. It would break rule 5, which is why it needs my explicit decision first, and why it also needs a measured cost: the install time per run. Other factories pre-warm their environments, and the time savings are real. But I would rather have a name waiting than a cache I cannot explain.
+Notice what the base is not. The application's dependencies are not in it. Every run clones fresh and installs them again, because every run starts clean. That costs time. For one of our larger projects, a full verification takes about half an hour, mostly installs. I accept it for now: a hidden cache is how a run passes on one machine and fails on another.
 
 ### the agent
 
-The agent is an open-source coding agent that runs headless on the host. Which model it talks to is a setting, chosen per repository in the same policy file that holds the autonomy levels (rule 7: the agent and the model provider are configuration). I will not tell you which model is best. The answer changes every few weeks.
+The agent is an open-source coding agent that runs headless on the host. Which model it talks to is a setting, chosen per repository in the same policy file that holds the autonomy levels. I will not tell you which model is best. The answer changes every few weeks.
 
 ### brokk, the patrol (designed, not built)
 
 Brokk worked the bellows. When Sindri forged, Brokk kept the air moving so the fire never dropped. Sindri's patrol is named for him, and it does only that: checks that every dwarf is alive, and says so when one is not.
 
-Brokk is not built yet. His design is complete, and I will give it its own section below, because it is the best example I have of rule 11 at work.
+Brokk is not built yet. His design is complete, and I will give it its own section below, because it is the best example I have of "small by rule" at work.
 
 ### mimir
 
@@ -172,7 +164,7 @@ Records tell you what happened. They do not tell you whether it counts.
 
 For that there is a judge. After each finished attempt, `sindri judge` reads the record, the run's logs, the pull request, the CI result and the diff. It reads the rules too, because the rules are embedded in the binary. Then one model call, with no tools and no ability to change anything, produces a row for the **scoreboard**: a single file listing every end-to-end attempt, failures included.
 
-The scoreboard tracks three things, per rule 10: time from signal to pull request, the share of runs that needed no human, and pull requests merged per week. A run where someone had to touch the pull request counts as needing a human. A report with no pull request counts as a run but not a delivery.
+The scoreboard tracks three things: time from signal to pull request, the share of runs that needed no human, and pull requests merged per week. A run where someone had to touch the pull request counts as needing a human. A report with no pull request counts as a run but not a delivery.
 
 The judge keeps its own scoreboard pull request open and merges it itself, but only when the change touches that one file, every commit on it is from a factory bot, and the checks pass. I wrote that exception into the rules rather than letting it creep in.
 
@@ -182,7 +174,7 @@ The judge is running on real records from all our hosts. Some attempts it leaves
 
 I do not stop runs on a timer, and I will come back to that. But I do sometimes stop a run myself, and sindri has two commands for it.
 
-**Surrender** stops a live run and saves what it had. It commits the tracked changes as a clearly marked work-in-progress commit, pushes them, writes a handover note, and opens a pull request whose title says it is work in progress and skips CI. Then a person, or a later resume, can pick it up. If I finish a surrendered run by hand, the record says "taken over" and the attempt counts as needing a human. That is the single exception to the third rule, and it is written into the rule.
+**Surrender** stops a live run and saves what it had. It commits the tracked changes as a clearly marked work-in-progress commit, pushes them, writes a handover note, and opens a pull request whose title says it is work in progress and skips CI. Then a person, or a later resume, can pick it up. If I finish a surrendered run by hand, the record says "taken over" and the attempt counts as needing a human. That is the single exception to "a failed run is a factory bug", and it is written into the rule.
 
 **Abort** stops the run and throws everything away: it closes the pull request, deletes the branch, closes the record. Surrender has been seen on real runs, a take-over included. Abort is built and tested.
 
@@ -196,7 +188,7 @@ One rule there I like more than I expected: machine-readable events never name a
 
 ## What broke
 
-Honest accounts of breakage are the most useful part of any write-up about a factory, so I will be plain. I wrote the case for the patrol before the patrol, because rule 11 demanded a measured failure first. The list has thirteen items. These taught me the most.
+Honest accounts of breakage are the most useful part of any write-up about a factory, so I will be plain. I wrote the case for the patrol before the patrol, because "small by rule" demanded a measured failure first. The list has thirteen items. These taught me the most.
 
 **The laptop that slept.** One host is a laptop. Mid-run it went to sleep on battery for almost six minutes. The run paused and the record said nothing. I found out afterwards from the system's power log.
 
@@ -204,11 +196,11 @@ Honest accounts of breakage are the most useful part of any write-up about a fac
 
 **The scheduler that never loaded.** The inbox runs on a timer. On one host the timer did not load, so every pass was started by hand. On another it cannot load at all, because the machine has no graphical login.
 
-**The stale binary.** A host said it was current while one release behind. Another stale binary waited the full four hours for checks that had been skipped, on a pull request that had been green for four. I learned to distrust any check that reports "current."
+**The stale binary.** A host said it was current while one release behind. Another, running old code, waited four hours for checks that had been skipped, and gave up on a pull request that was already green. I learned to distrust any check that reports "current."
 
 **One bad key.** A single repository in the policy file that the bots could not read dropped every repository on every host to L0. The only signal was one line in a log. I found it by chance.
 
-**The vanished loop.** A loop waiting to resume a roadmap simply disappeared. The roadmap stopped at change 22 of 24 and went on only after I deleted four ledger comments by hand. We still do not know why. I would rather say that than invent a cause.
+**The vanished loop.** A loop waiting to resume a roadmap simply disappeared. The roadmap stopped at change 22 of 24 and went on only after I deleted four of its bookkeeping comments by hand. We still do not know why. I would rather say that than invent a cause.
 
 **The agent that waited.** An agent sat with no open connection for over two hours, holding its host's lock while other work queued behind it. It was alive, so I chose to wait. That decision shaped the patrol more than any other.
 
@@ -232,33 +224,27 @@ The design is written and agreed. None of it is built. I describe it because it 
 
 I am not the first to build one of these, so I read what I could find: Steve Yegge's Gas Town and its follow-up, Amp's cloud environments, the unattended coding agents at Stripe and Uber, and the ones at Ramp and Spotify. A caveat on that reading: most of it was secondary write-ups, and I did not read Yegge's own posts. If I have misread Gas Town, that is why.
 
-### What we took
-
-**Vocabulary.** For the place where a job runs, almost everyone uses a plain noun: workspace, devbox, environment, sandbox. I chose workspace. Stripe and Uber call their agents Minions, and Gas Town calls them Polecats and its coordinator a Mayor. I wanted names that would not collide and that kept the Norse theme: dwarves, and Durin.
-
 **One patrol, not two.** Gas Town splits its watchers into a Witness per project and a Deacon for the whole town, because it runs many agents on one machine. Sindri's patrol only observes, so one role covers every host. As it was described to me, that Deacon once killed workers in the middle of a job. A watcher that can act will eventually act wrongly. One that can only speak cannot.
 
-**Warm environments.** Stripe pre-warms development environments, and Amp starts cloud environments from a setup snapshot. That is the idea behind uru, waiting for install time to become a failure I can measure.
+**Warm environments.** Stripe pre-warms development environments, and Amp starts cloud environments from a setup snapshot. A prebuilt base per repository, with dependencies already installed, would cut the install time every run pays today. It waits for that time to become a failure I can measure.
 
 **A verifier loop inside the turn.** Spotify and Ramp feed lint, compile and test results back to the agent before it pushes. We use fix rounds after CI, which is slower. This waits for the scoreboard to show it would help.
 
 **Waking on a red main branch**, as Amp's environments wake on failing CI, and **a merge queue** like Gas Town's Refinery. Both are on the list, each waiting for its own measured failure.
 
-Every one of these sits in the open-work list as an idea, with the failure that must be measured before it is admitted. None is scheduled. Rule 11 applies to ideas I admire, too.
+Every one of these sits in the open-work list as an idea, with the failure that must be measured before it is admitted. None is scheduled. "Small by rule" applies to ideas I admire, too.
 
-### What we rejected
+## No stall timer
 
-**A stall timer.** Some factories detect "stuck" runs and stop them after a set time without progress. I rejected that. A long run is not a stuck run: an agent that works four hours on a large change is doing its job. And a timer cannot tell an agent that is thinking from one that is dead, so it will sometimes kill good work.
+Some factories detect "stuck" runs and stop them after a set time without progress. Sindri does not. A long run is not a stuck run: an agent that works four hours on a large change is doing its job. And a timer cannot tell an agent that is thinking from one that is dead, so it will sometimes kill good work.
 
 So sindri has no stall rule. A silent agent is made visible, with one event that says what was measured and gives the command to end it, but it is never stopped. A run that gets nowhere ends when I end it. The owner stops runs, not a clock. That one choice shaped half the design: the patrol checks liveness, not progress, for exactly this reason.
 
 It has a cost: a run can burn compute while I sleep. I design around that with visible state and cheap stops, not with a rule that decides for me.
 
-**A cloud workspace that takes the tokens off the estate.** Running every job in a vendor's cloud is convenient, but it moves repository access and model credentials off machines I control. A workspace may someday be something other than a Mac in my house, but not one that takes the credentials with it.
-
 ## What is not done
 
-- Brokk is designed and unbuilt. Uru is a reserved name.
+- Brokk is designed and unbuilt.
 - GitHub is supported in part, at L2 at most. GitLab is not built.
 - Chat as a way in, beyond the desk, is not built.
 - Nobody but me has set sindri up. The setup guide exists, but no second person has tried it. That is the biggest open question about whether this is a tool or only my habit.
