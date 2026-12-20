@@ -51,7 +51,7 @@ Everything in sindri hangs off thirteen rules. They sit at the front of the repo
 
 **Small by rule.** A new component must remove a measured failure. This is the rule I would defend hardest, and it explains the shape of the whole project.
 
-**Buy before build.** Check for an existing open-source tool first. Sindri's agent is an open-source coding agent, its forge is a self-hosted Git server, and its change format is OpenSpec. What we wrote is the missing part: the glue, the judgement and the record.
+**Buy before build.** Check for an existing open-source tool first. Sindri's agent is Pi, an open-source coding agent, its forge is a self-hosted Git server, and its change format is OpenSpec. What we wrote is the missing part: the glue, the judgement and the record.
 
 The last rule says local proof is for bootstrap only. Once the first version was up, every change to the factory went through the factory and CI. We use sindri to build sindri, where I have allowed it.
 
@@ -105,7 +105,9 @@ Notice what the base is not. The application's dependencies are not in it. Every
 
 ### the agent
 
-The agent is an open-source coding agent that runs headless on the host. Which model it talks to is a setting, chosen per repository in the same policy file that holds the autonomy levels. I will not tell you which model is best. The answer changes every few weeks.
+The agent is Pi, an open-source coding agent, running headless on the host. Most repositories run it on Claude, through a Claude Code login; a few run an open-weight Qwen model through our own model gateway. Which model a repository gets is a setting in the same policy file that holds the autonomy levels.
+
+The agent is meant to be configuration too: one of the rules says the agent and the model provider must be swappable, so Claude Code, Codex or another headless agent could take Pi's place. Pi is the only one proven in sindri so far. I will not tell you which model is best. The answer changes every few weeks.
 
 ### brokk, the patrol (designed, not built)
 
