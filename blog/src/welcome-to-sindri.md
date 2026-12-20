@@ -24,7 +24,7 @@ The rest of this post is long, so here is the short version up front. Sindri tak
 > - Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.
 > - A task the factory cannot yet do stops it, with the reason written down. The factory is fixed and the task runs again: the factory improves itself, one stop at a time.
 > - Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.
-> - Bring your own coding agent (for example Claude Code or Codex) for the work you steer; sindri takes the part nobody needs to watch.
+> - Bring your own coding agent, BYOCA (for example Claude Code or Codex), for the work you steer; sindri takes the part nobody needs to watch.
 > - The factory never stops a run on a timer. The owner stops runs, not a clock.
 
 A word on honesty before we start. I mark everything in the project's own documents as proven, partial or unbuilt, and I will do the same here. Where I say a thing works, I have seen it work on a real run. Where it is built but not yet seen, I say so. Where it is only designed, I say that too. Sindri is still being proven piece by piece. It is not finished, and nobody but me has set it up yet.
@@ -49,11 +49,11 @@ What sindri does is less exciting than "an AI engineer", and more useful. It **a
 
 The other tools did not go away. They found their places:
 
-- **Claude Code or Codex**, with your own skills and hooks, is where you think, explore and plan. You steer it. Keep using whichever one you like.
+- **Your coding agent** is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.
 - **Hermes** became mimir, a chat desk: the place I talk to from my phone, which can file work for the factory on my behalf.
 - **Sindri** takes over once the work is decided, and runs it with nobody watching.
 
-If you are a developer, this is the part I would want to hear: you bring your own Claude or Codex. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.
+If you are a developer, this is the part I would want to hear: you bring your own coding agent. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.
 
 ## Answers before the run
 

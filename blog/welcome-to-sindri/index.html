@@ -84,7 +84,7 @@
 <li>Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.</li>
 <li>A task the factory cannot yet do stops it, with the reason written down. The factory is fixed and the task runs again: the factory improves itself, one stop at a time.</li>
 <li>Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.</li>
-<li>Bring your own coding agent (for example Claude Code or Codex) for the work you steer; sindri takes the part nobody needs to watch.</li>
+<li>Bring your own coding agent, BYOCA (for example Claude Code or Codex), for the work you steer; sindri takes the part nobody needs to watch.</li>
 <li>The factory never stops a run on a timer. The owner stops runs, not a clock.</li>
 </ul>
 </blockquote>
@@ -100,11 +100,11 @@
 <p>What sindri does is less exciting than "an AI engineer", and more useful. It <strong>advances git</strong>: a branch, a commit, a push, a pull request, a merge where allowed. It <strong>journals</strong> every step in a record, so I can review what happened and fix the factory when it goes wrong. And it <strong>integrates a few tools</strong>: the forge, CI, a model gateway and OpenSpec. That is most of it.</p>
 <p>The other tools did not go away. They found their places:</p>
 <ul>
-<li><strong>Claude Code or Codex</strong>, with your own skills and hooks, is where you think, explore and plan. You steer it. Keep using whichever one you like.</li>
+<li><strong>Your coding agent</strong> is where you think, explore and plan: Claude Code, Codex or whichever one you like, with your own skills and hooks. You steer it. We call this BYOCA: bring your own coding agent.</li>
 <li><strong>Hermes</strong> became mimir, a chat desk: the place I talk to from my phone, which can file work for the factory on my behalf.</li>
 <li><strong>Sindri</strong> takes over once the work is decided, and runs it with nobody watching.</li>
 </ul>
-<p>If you are a developer, this is the part I would want to hear: you bring your own Claude or Codex. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.</p>
+<p>If you are a developer, this is the part I would want to hear: you bring your own coding agent. Sindri does not ask you to give up the setup you have tuned. It takes only the part you never wanted to watch.</p>
 <h2 id="answers-before-the-run">Answers before the run</h2>
 <p>This is the idea the rest of the factory rests on.</p>
 <p>A run has nobody to ask. One of the rules says no human steers a run, so when the agent meets a question in the middle of the work, there is no one there to answer it. It can guess, or it can stop. Guessing is how you get a confident pull request that does the wrong thing. Stopping is honest, but a factory that stops every time it is unsure is not a factory.</p>
