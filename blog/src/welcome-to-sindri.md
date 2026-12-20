@@ -272,6 +272,8 @@ I do not claim sindri is cheaper or faster than a person. I have not measured it
 
 Maybe, not yet. Sindri is meant for other people's estates, with one host or many, and nothing in it is meant to be tied to my machines. But I have only one estate to test on, so I cannot promise the edges are smooth.
 
+The code is under the PolyForm Shield 1.0.0 licence. Anyone may run and change it, for any purpose. No one may offer sindri, a changed version of it, or a software factory built on it as a product or service, paid or free.
+
 If you want something similar sooner, copy the rules, not the code. Make CI the only judge. Treat a failed run as a bug in the system. Start every run clean. Let the agent commit but never push. Keep a record of every attempt, failures included. And build no component until you can name the failure it removes. Most of what I learned was learning what not to build.
 
 ## Follow along
