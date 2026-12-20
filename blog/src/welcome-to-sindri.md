@@ -16,13 +16,13 @@ That is the whole product. It is called sindri, and this post is the tour.
 
 Sindri is an **engineering factory**. It does one kind of work: it turns a decided software change into a pull request that the repository's own CI has judged. It is not a general automation platform, not a chat assistant and not an agent framework. Everything below follows from keeping it that narrow.
 
-The rest of this post is long, so here is the short version up front. Sindri takes work from an issue tracker, runs a coding agent on one of a few ordinary Macs, opens a pull request, waits for the repository's own CI to judge it, and writes down what happened. It merges its own work only in repositories I have marked for that, and never in places that guard money or secrets. It has thirteen rules. It breaks often. Every break is a bug in the factory, never something I fix by hand.
+The rest of this post is long, so here is the short version up front. Sindri takes work from an issue tracker, runs a coding agent on one of a few ordinary Macs, opens a pull request, waits for the repository's own CI to judge it, and writes down what happened. It merges its own work only in repositories I have marked for that, and never in places that guard money or secrets. It has thirteen rules. When it meets a task it cannot yet do on its own, it does not push through or fake it: it stops, writes down why, and that becomes work on the factory itself. The factory is fixed, a new release goes out, and the original task runs again from the start. I never finish its work by hand.
 
 > **Key Takeaways**
 > - Sindri turns a message into a pull request with no human steering the run.
 > - CI is the only judge. The agent's own report of success counts for nothing.
 > - Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.
-> - A failed run is a factory bug. We fix the factory and restart from the original message.
+> - A task the factory cannot yet do stops it, with the reason written down. The factory is fixed and the task runs again: the factory improves itself, one stop at a time.
 > - Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.
 > - Bring your own Claude Code or Codex for the work you steer; sindri takes the part nobody needs to watch.
 > - The factory never stops a run on a timer. The owner stops runs, not a clock.
@@ -188,7 +188,7 @@ Sindri keeps its state in ordinary git repositories, each with one job. Seeing t
 
 The policy file lives in its own repository, and the factory's bots can only read it. Before using any level, each host checks that its own bot cannot push to that repository. If it can, everything drops to L0. A factory that can rewrite its own permissions has no permissions.
 
-Failure in the policy is also failure toward safety. A missing file, an unknown key, a level that does not parse, or a repository the bot cannot read all fail toward L0, with the reason written down. I learned the cost of that last one the hard way; see what broke, below.
+Failure in the policy is also failure toward safety. A missing file, an unknown key, a level that does not parse, or a repository the bot cannot read all fail toward L0, with the reason written down. I learned the cost of that last one the hard way; see what we learned the hard way, below.
 
 ### What the factory will not merge, ever
 
@@ -240,9 +240,9 @@ The factory can also talk, a little, through an **outbox**: one place from which
 
 One rule there I like more than I expected: machine-readable events never name a person with an at-sign. If a message is for a person, it goes out as a note, on purpose. A factory that logs a lot and also pings a lot gets ignored.
 
-## What broke
+## What we learned the hard way
 
-Honest accounts of breakage are the most useful part of any write-up about a factory, so I will be plain. I wrote the case for the patrol before the patrol, because "small by rule" demanded a measured failure first. The list has thirteen items. These taught me the most.
+Honest accounts of what went wrong are the most useful part of any write-up about a factory, so I will be plain. Each of these became a fix to the factory. I wrote the case for the patrol before the patrol, because "small by rule" demanded a measured failure first. The list has thirteen items. These taught me the most.
 
 **The laptop that slept.** One host is a laptop. Mid-run it went to sleep on battery for almost six minutes. The run paused and the record said nothing. I found out afterwards from the system's power log.
 

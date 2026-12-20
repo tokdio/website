@@ -75,14 +75,14 @@
 <p>I have a small factory in my house. You send it a message. Some time later a pull request shows up. In between, nobody sits in front of it, and nobody is allowed to.</p>
 <p>That is the whole product. It is called sindri, and this post is the tour.</p>
 <p>Sindri is an <strong>engineering factory</strong>. It does one kind of work: it turns a decided software change into a pull request that the repository's own CI has judged. It is not a general automation platform, not a chat assistant and not an agent framework. Everything below follows from keeping it that narrow.</p>
-<p>The rest of this post is long, so here is the short version up front. Sindri takes work from an issue tracker, runs a coding agent on one of a few ordinary Macs, opens a pull request, waits for the repository's own CI to judge it, and writes down what happened. It merges its own work only in repositories I have marked for that, and never in places that guard money or secrets. It has thirteen rules. It breaks often. Every break is a bug in the factory, never something I fix by hand.</p>
+<p>The rest of this post is long, so here is the short version up front. Sindri takes work from an issue tracker, runs a coding agent on one of a few ordinary Macs, opens a pull request, waits for the repository's own CI to judge it, and writes down what happened. It merges its own work only in repositories I have marked for that, and never in places that guard money or secrets. It has thirteen rules. When it meets a task it cannot yet do on its own, it does not push through or fake it: it stops, writes down why, and that becomes work on the factory itself. The factory is fixed, a new release goes out, and the original task runs again from the start. I never finish its work by hand.</p>
 <blockquote>
 <p><strong>Key Takeaways</strong></p>
 <ul>
 <li>Sindri turns a message into a pull request with no human steering the run.</li>
 <li>CI is the only judge. The agent's own report of success counts for nothing.</li>
 <li>Autonomy is a ladder (L0 to L3) set per repository in a file the factory cannot write.</li>
-<li>A failed run is a factory bug. We fix the factory and restart from the original message.</li>
+<li>A task the factory cannot yet do stops it, with the reason written down. The factory is fixed and the task runs again: the factory improves itself, one stop at a time.</li>
 <li>Answers come before the run: plans are written in detail, drafted by the strongest model, and decided by a person up front.</li>
 <li>Bring your own Claude Code or Codex for the work you steer; sindri takes the part nobody needs to watch.</li>
 <li>The factory never stops a run on a timer. The owner stops runs, not a clock.</li>
@@ -213,7 +213,7 @@
 </table>
 <h3 id="who-writes-the-policy">Who writes the policy</h3>
 <p>The policy file lives in its own repository, and the factory's bots can only read it. Before using any level, each host checks that its own bot cannot push to that repository. If it can, everything drops to L0. A factory that can rewrite its own permissions has no permissions.</p>
-<p>Failure in the policy is also failure toward safety. A missing file, an unknown key, a level that does not parse, or a repository the bot cannot read all fail toward L0, with the reason written down. I learned the cost of that last one the hard way; see what broke, below.</p>
+<p>Failure in the policy is also failure toward safety. A missing file, an unknown key, a level that does not parse, or a repository the bot cannot read all fail toward L0, with the reason written down. I learned the cost of that last one the hard way; see what we learned the hard way, below.</p>
 <h3 id="what-the-factory-will-not-merge-ever">What the factory will not merge, ever</h3>
 <p>The factory never merges a change to a protected path. Protected paths are the things that guard everything else: CI configuration, deploy configuration, secrets configuration, and the file that says who must review what. No setting, environment variable or message changes that. If a code path ever merged one, we count it as a defect.</p>
 <p>A repository can also name its own extra paths that always escalate. The obvious examples are database migrations and anything that touches money. The factory also escalates a pull request whose own description claims it changes results, and a change to a migration or a recorded test case that has no human commit on the branch. These checks read where a change is and what it says it does, not what the code does. That is a weakness, and I set L3 only where I accept it.</p>
@@ -239,8 +239,8 @@
 <p>Single messages are not the only way in. A <strong>roadmap</strong>, the way a plan written before the run reaches the factory, is an issue listing an ordered set of OpenSpec changes. The factory works through the list one change per signal, checks the base branch before each, and stops and says so if anything is off. At L3 it merges each green change and moves on. I have seen this work, merges included. I have not seen every edge, such as a retry, and the documents say so.</p>
 <p>The factory can also talk, a little, through an <strong>outbox</strong>: one place from which it writes notes to people. Answers to questions on its own pull requests, progress notes, alerts and hand-offs all go through it. A journal on disk records each note before it is sent, so a network fault delays a note instead of losing it. Notes, answers and the hand-off to me are seen working. Most other kinds are unit-tested only.</p>
 <p>One rule there I like more than I expected: machine-readable events never name a person with an at-sign. If a message is for a person, it goes out as a note, on purpose. A factory that logs a lot and also pings a lot gets ignored.</p>
-<h2 id="what-broke">What broke</h2>
-<p>Honest accounts of breakage are the most useful part of any write-up about a factory, so I will be plain. I wrote the case for the patrol before the patrol, because "small by rule" demanded a measured failure first. The list has thirteen items. These taught me the most.</p>
+<h2 id="what-we-learned-the-hard-way">What we learned the hard way</h2>
+<p>Honest accounts of what went wrong are the most useful part of any write-up about a factory, so I will be plain. Each of these became a fix to the factory. I wrote the case for the patrol before the patrol, because "small by rule" demanded a measured failure first. The list has thirteen items. These taught me the most.</p>
 <p><strong>The laptop that slept.</strong> One host is a laptop. Mid-run it went to sleep on battery for almost six minutes. The run paused and the record said nothing. I found out afterwards from the system's power log.</p>
 <p><strong>The queue that waited.</strong> A queued signal waited over six hours for an unreachable host, then sent a signal that another record had already delivered. Two records for one job.</p>
 <p><strong>The scheduler that never loaded.</strong> The inbox runs on a timer. On one host the timer did not load, so every pass was started by hand. On another it cannot load at all, because the machine has no graphical login.</p>
