@@ -188,6 +188,14 @@ a:hover {
   text-wrap: pretty;
 }
 
+.band .lede a {
+  color: var(--paper-accent);
+}
+
+.band .lede a:hover {
+  color: var(--paper-ink);
+}
+
 .band :focus-visible {
   outline-color: var(--paper-accent);
 }
