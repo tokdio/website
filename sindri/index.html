@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta
+      name="description"
+      content="Join the waiting list for early access to Sindri, the software factory from Tokdio. Tell us which problem you want solved first."
+    />
+    <title>Get early access to Sindri | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/sindri/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Get early access to Sindri" />
+    <meta property="og:url" content="https://www.tokdio.com/sindri/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <style>
+      .waitlist { display: grid; gap: 1.5rem; margin: 2rem 0; }
+      .waitlist label { display: grid; gap: 0.5rem; color: var(--strong); font-weight: 600; }
+      .waitlist input, .waitlist select, .waitlist textarea {
+        width: 100%; min-height: 2.75rem; padding: 0.7rem 0.85rem; border: 1px solid #857b72;
+        border-radius: 0.5rem; background: var(--panel); color: var(--strong); font: 400 1rem / 1.5 var(--sans);
+      }
+      .waitlist button {
+        justify-self: start; min-height: 2.75rem; padding: 0.7rem 1.4rem; border: 0; border-radius: 0.5rem;
+        background: var(--accent); color: var(--ink); font: 600 1rem / 1.4 var(--sans); cursor: pointer;
+      }
+      .waitlist button:hover { background: #ffd297; }
+    </style>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../" aria-label="Tokdio home">
+          <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../">Home</a>
+          <a href="../blog/">Blog</a>
+          <a class="button" href="../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker">Sindri early access</p>
+          <h1>Tell us which problem you want solved first</h1>
+          <p class="lede">
+            Sindri takes a problem or an agreed plan and brings back a finished, tested change for
+            you to approve. Join the waiting list for early access.
+          </p>
+        </div>
+      </header>
+
+      <div class="post">
+        <h2>Join the waiting list</h2>
+        <p>
+          Fill this in and your own email app opens with the message ready. You read it and press
+          send. This page stores nothing.
+        </p>
+        <form class="waitlist" id="waitlist" action="mailto:mission@tokdio.com" method="post" enctype="text/plain">
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" maxlength="100" required />
+          </label>
+          <label>Your company
+            <input name="company" type="text" autocomplete="organization" maxlength="120" required />
+          </label>
+          <label>What should Sindri take off your hands first?
+            <select name="problem">
+              <option>Bugs our customers find before we do</option>
+              <option>Security updates that keep waiting</option>
+              <option>A roadmap that is stuck</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Tell us about it (optional)
+            <textarea name="details" rows="4" maxlength="1000"></textarea>
+          </label>
+          <button type="submit">Write my email</button>
+        </form>
+        <p id="waitlist-status" role="status"></p>
+        <p>
+          No email app on this device? Write to
+          <a href="mailto:mission@tokdio.com?subject=Sindri%20early%20access">mission@tokdio.com</a>
+          with the same details.
+        </p>
+        <p>Want to know more first? Read <a href="../blog/how-sindri-works/">how Sindri works</a>.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">Tokdio home</a>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("waitlist").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var data = new FormData(event.target);
+        var body =
+          "Name: " + data.get("name") +
+          "\nCompany: " + data.get("company") +
+          "\nSolve first: " + data.get("problem") +
+          "\n\n" + data.get("details");
+        document.getElementById("waitlist-status").textContent =
+          "Your email app should now be open. You join the list when you press send there.";
+        window.location.href =
+          "mailto:mission@tokdio.com?subject=" +
+          encodeURIComponent("Sindri early access: " + data.get("company")) +
+          "&body=" + encodeURIComponent(body);
+      });
+    </script>
+  </body>
+</html>
