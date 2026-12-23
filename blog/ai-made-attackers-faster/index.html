@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://www.tokdio.com/blog/ai-made-attackers-faster/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <meta property="article:published_time" content="2026-12-02" />
-    <meta property="article:modified_time" content="2026-12-02" />
+    <meta property="article:modified_time" content="2026-12-24" />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,7 +33,7 @@
         "headline": "AI Made Attackers Faster. Patch Vulnerabilities Faster.",
         "description": "CVE volume passed 72,000 in nine months of 2026 and mean time to exploit has gone negative. A plan: automate signals, let AI prepare fixes, keep rollback.",
         "datePublished": "2026-12-02",
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-24",
         "author": { "@type": "Person", "name": "Prakash Poudel" },
         "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
         "mainEntityOfPage": "https://www.tokdio.com/blog/ai-made-attackers-faster/"
@@ -74,6 +74,7 @@
       <article class="post">
 <p>In the first nine months of 2026, the CVE Program published 72,812 vulnerability records. The whole of 2025 produced 48,244. In 2005 the annual figure was 6,708. Meanwhile, the median time to fully resolve a known-exploited flaw is 43 days. Attackers don't wait 43 days. Some don't wait for the patch.</p>
 <p>This post is the plan we built for our own products, and a record of what broke when we tested it. You'll get the numbers, the architecture, the guardrails, and the part most teams skip: rollback.</p>
+<p>It is written for technical readers. If you run the company rather than the servers, start with <a href="/blog/security-updates-that-do-not-wait/">Security updates should not wait for a quiet week</a>.</p>
 <blockquote>
 <p><strong>Key Takeaways</strong></p>
 <ul>
@@ -209,7 +210,7 @@
 <p>The common case needs no AI at all. The bot opens a pull request that moves one package to its fixed version. Tests run. If they pass, you're most of the way there.</p>
 <p>AI earns its place on the rest. The upgrade breaks a test. The only fix is a major version with a changed API. The vulnerable package is a transitive dependency the bot won't touch. No fixed release exists yet and you need a mitigation. Each of these becomes a task for an AI engineer working on a branch, with the failing check as its definition of done.</p>
 <h3 id="automated-merges-with-rules-in-front-of-the-ai">Automated merges, with rules in front of the AI</h3>
-<p>Here's the pattern we designed. It isn't live yet. The AI doesn't merge. It casts a vote, as a commit status on one exact commit. Branch protection requires that vote plus green CI. The platform does the merge.</p>
+<p>Here's the pattern we designed for dependency updates. It isn't live on our application repositories yet. The AI doesn't merge. It casts a vote, as a commit status on one exact commit. Branch protection requires that vote plus green CI. The platform does the merge.</p>
 <p>Before any model is asked, deterministic rules run:</p>
 <ul>
 <li>The pull request must come from the bot, and so must every commit on it.</li>
@@ -261,11 +262,11 @@
 <p>"Cannot evaluate" is the one that matters most. Automation that turns missing evidence into a pass is worse than none.</p>
 <p>We learned that the direct way. Before trusting any of this, we had independent reviewers attack it. They got our first version to approve pull requests it should have refused. One had a second package quietly jumping a major version beside the real fix. Another had a lockfile entry with a trusted package's name that pointed at a different download. A third carried text in a package's licence field telling the reviewing model to pass it, and that text reached the prompt. None of it was live, and all of it would have shipped that way.</p>
 <p>We also found the scanner we rely on prints a valid, empty-looking result when its database is missing. The only clue is the exit code. And our own refresh job could re-stamp an old database as fresh. A two-month-old dataset reported "no matches" on a lockfile with 82 real findings.</p>
-<p>Fixes for every one of those are in progress. The idea survived the review. What changed is our order of work: test the guardrails as hard as an attacker would, then switch on the merge.</p>
+<p>We have since closed the wrong-approval paths in the reviewer's source. The idea survived the review. What changed is our order of work: test the guardrails as hard as an attacker would, then switch on the merge.</p>
 <h2 id="merge-permission-is-not-production-access">Merge permission is not production access</h2>
 <p>Google's 2025 DORA report, <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">"State of AI-assisted Software Development"</a>, found that AI adoption still has a negative relationship with software delivery stability, even as it improves throughput. That's a reason to keep AI away from servers. It isn't a reason to keep humans in every loop.</p>
 <p>Humans are slow at exactly the wrong steps. Noticing an advisory, working out whether it applies, finding the fixed version, checking the changelog: each step waits on someone's attention, and the queue keeps growing. Give that work to machines. Hand people a finished analysis and a tested fix to review.</p>
-<p>And be precise about what "merge" grants. In the design we've built and reviewed as source, which isn't live yet:</p>
+<p>And be precise about what "merge" grants. In the design we've built and reviewed as source, which isn't live on our application repositories yet:</p>
 <ul>
 <li>The reviewing agent would hold no server credentials.</li>
 <li>It couldn't approve a change to CI, deploy or secrets configuration. Those go to a human.</li>
@@ -320,15 +321,15 @@
 <p>A software factory is a simple idea. Treat engineering work as a production line with named stations, clear hand-offs and inspection at each step. AI crews do the bounded work. People set intent, authority, budgets and approvals.</p>
 <p>The value of the factory framing is inspection. A crew that writes code quickly is common now. A line where every hand-off carries evidence, every station has one owner, and a failed check stops the work is rarer, and it's what makes unattended fixes defensible.</p>
 <p>That's how Tokdio is organised. Each mission moves through institutions that own outcomes. <strong>Aegis</strong> owns Build, Verify and Release. The vulnerability pipeline in this post is designed as Aegis work: a signal arrives, a fix is prepared, evidence is attached, and the decision is meant to be recorded where the operator can see it, in Olympus.</p>
-<p>Where are we today?</p>
+<p>Where are we today? As of 24 December 2026:</p>
 <ul>
-<li>Built and reviewed as source: the offline advisory database, the multi-project scanner intake, and the pull-request reviewer with the five outcomes above.</li>
-<li>In progress: fixes for every finding our independent review reproduced.</li>
-<li>Not yet switched on: unattended merges on application repositories. Each one will start in report-only mode, where the reviewer records what it would have decided and a human still merges.</li>
+<li><strong>In use:</strong> our software factory prepares security updates when we ask for them, and brings them back tested. One was <a href="/blog/security-updates-that-do-not-wait/">ready for review in 5 minutes and 51 seconds</a>. On codebases where we allow it, the factory also merges its own changes once every required check has passed on that exact commit.</li>
+<li><strong>Built:</strong> the offline advisory database, the multi-project scanner intake, and the pull-request reviewer with the five outcomes above. The reviewer is set up for two infrastructure repositories, for routine version updates only.</li>
+<li><strong>Not yet switched on:</strong> advisory-driven dependency updates that merge unattended on application repositories. Each repository will start in report-only mode, where the reviewer records what it would have decided and a human still merges.</li>
 </ul>
-<p>We'd rather publish that status than a cleaner story. If the reviewer and the human agree for long enough, it earns the vote.</p>
+<p>If the reviewer and the human agree for long enough, it earns the vote.</p>
 <p>You can see how a mission moves through each institution on the <a href="https://www.tokdio.com/">Tokdio home page</a>.</p>
-<p><strong>Want this for your product?</strong> <a href="https://www.tokdio.com/#mission-brief">Build a mission brief</a> with the outcome you want, the evidence you have, and the decision that must stay human.</p>
+<p><strong>Want this for your product?</strong> <a href="/sindri/">Join the waiting list for early access</a>, and tell us which problem you want solved first.</p>
 <h2 id="frequently-asked-questions">Frequently Asked Questions</h2>
 <h3 id="do-i-need-ai-to-patch-vulnerabilities-faster">Do I need AI to patch vulnerabilities faster?</h3>
 <p>Not for most of them. Sonatype's 2026 report found about 95% of vulnerable components downloaded already had a fixed version available. A dependency bot and a scanner handle that without a model. AI helps with the remainder: broken tests, major upgrades and fixes with no clean release.</p>
