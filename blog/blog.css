@@ -147,6 +147,12 @@ a:hover {
   gap: 1rem;
 }
 
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
 .site-footer strong {
   margin-right: 0.75rem;
   color: var(--strong);
