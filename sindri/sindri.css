@@ -1,0 +1,149 @@
+/* The waiting list: the blog's paper band beside one form. */
+.band > .wrap.waitlist {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.band > .wrap.waitlist > * {
+  max-width: none;
+}
+
+@media (min-width: 60rem) {
+  .band > .wrap.waitlist {
+    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, 28rem);
+    align-items: start;
+  }
+}
+
+.waitlist a {
+  color: var(--paper-accent);
+}
+
+.waitlist a:hover {
+  color: var(--paper-ink);
+}
+
+.signup {
+  min-width: 0;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.field label span {
+  color: var(--paper-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #8a7667;
+  border-radius: 0.5rem;
+  background: #fffaf1;
+  color: var(--paper-ink);
+  color-scheme: light;
+  font: 400 1rem / 1.5 var(--sans);
+}
+
+.field input[aria-invalid="true"] {
+  border: 2px solid #a11d12;
+}
+
+.field-error,
+.form-status[data-kind="error"] {
+  color: #a11d12;
+  font-weight: 600;
+}
+
+.field-error {
+  margin: 0.5rem 0 0;
+}
+
+.field-error:empty,
+.form-status:empty {
+  display: none;
+}
+
+.signup button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--paper-ink);
+  color: var(--paper);
+  font: 600 1rem / 1.5 var(--sans);
+  cursor: pointer;
+}
+
+.signup button:hover {
+  background: var(--paper-accent);
+}
+
+.signup button[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.form-status {
+  margin: 1rem 0 0;
+}
+
+.small {
+  margin: 1rem 0 0;
+  color: var(--paper-muted);
+  font-size: 0.875rem;
+}
+
+.trap {
+  position: absolute;
+  left: -100vw;
+}
+
+#joined h2 {
+  margin: 0 0 1rem;
+  font: 400 clamp(1.75rem, 4vw, 2.5rem) / 1.08 var(--serif);
+}
+
+#joined strong {
+  overflow-wrap: anywhere;
+}
+
+.proof {
+  display: grid;
+  gap: 1rem 2rem;
+  margin: 2.5rem 0 0;
+}
+
+@media (min-width: 40rem) {
+  .proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proof div {
+  padding-top: 1rem;
+  border-top: 1px solid #c9b9a5;
+}
+
+.proof dt {
+  font: 400 clamp(1.75rem, 3vw, 2.25rem) / 1.1 var(--serif);
+}
+
+.proof dd {
+  margin: 0.5rem 0 0;
+  color: var(--paper-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
