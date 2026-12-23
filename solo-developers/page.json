@@ -1,0 +1,109 @@
+{
+  "h1": "You are one person. The backlog has not noticed.",
+  "description": "The tests, the updates, last night’s bug. Things developers mutter, and a factory for the work you should not be doing by hand.",
+  "summary": "Things developers mutter, and a factory for the work you should not be doing by hand.",
+  "lede": "The updates, the unreliable test, last night’s bug. We built a factory for the work a good developer shouldn’t be doing by hand. The interesting part stays yours.",
+  "more": "See what other developers mutter",
+  "heading": "Things developers mutter",
+  "also": "Also muttered",
+  "closing": "What would you hand over first?",
+  "invitation": [
+    "The factory is called Sindri. It suits one person as well as a company, it answers to your tests, and it is not open to the public. There is, however, a list."
+  ],
+  "needs": {
+    "heading": "What it asks of you",
+    "items": [
+      "A computer you can leave running. Ours are Macs.",
+      "Your own Git server, which today means Forgejo, with tests that run on every change. GitHub repositories can sit beside it, and there a person always merges.",
+      "Docker, or something that behaves like it, and your own Claude account."
+    ],
+    "note": "So far we are the only people who have set it up. Hence the list."
+  },
+  "themes": [
+    "Your evenings",
+    "Your craft",
+    "Your day",
+    "Your tools"
+  ],
+  "concerns": [
+    {
+      "id": "night",
+      "theme": "Your evenings",
+      "status": "proven",
+      "featured": true,
+      "art": "night",
+      "line": "How do I keep working after I’ve gone to bed?",
+      "detail": [
+        "You don’t. You close the laptop. The work, on the other hand, has no bedtime.",
+        "Agree something properly in the evening and our factory can build it overnight, run your tests and leave you a finished change to read with your coffee. If it fails, it says so, which is more than most of us manage at that hour."
+      ],
+      "figure": "01:09 to 07:06",
+      "result": "one night in December, on a game of our own. An agreed plan became a finished change with every check passing. Nobody touched it in between."
+    },
+    {
+      "id": "ten-times",
+      "theme": "Your craft",
+      "status": "proven",
+      "featured": true,
+      "art": "chores",
+      "line": "How do I become a 10x engineer?",
+      "detail": [
+        "We wouldn’t know, and we are wary of anyone who gives you a number. We can only take away the work that was never going to make you better at yours.",
+        "The dependency bump. The small fix you have been stepping over since spring. Our factory takes each one from the request to a tested change, and you read it as you would a colleague’s."
+      ],
+      "figure": "Under 6 min",
+      "result": "from asking for a security check on our own online store product to an update ready for review. Its automated checks passed a few minutes later."
+    },
+    {
+      "id": "break",
+      "theme": "Your evenings",
+      "status": "proven",
+      "art": "break",
+      "line": "I took a break. The work waited for me, all of it.",
+      "detail": [
+        "Take the break anyway. Work will happily break you if you let it, and it does not send flowers.",
+        "Leave our factory a list, in the order you want it done. When one item is finished and merged, it picks up the next. You are allowed to be out."
+      ],
+      "figure": "8 min",
+      "result": "between one feature being merged in our own code quality product and work starting on the next. Nobody pressed anything."
+    },
+    {
+      "id": "meetings",
+      "theme": "Your day",
+      "status": "proven",
+      "art": "meetings",
+      "line": "Four meetings today. I wrote eleven lines.",
+      "detail": [
+        "It cannot attend for you. We did ask.",
+        "It can use the hour, though. Hand it an error on your way in. It works in its own copy of the code, so nothing on your machine is half-finished when you come out."
+      ],
+      "figure": "13 min",
+      "result": "from picking up a live error in our own leave management product to a full answer. The fix was already in, it had the tests to show it, and so it changed nothing."
+    },
+    {
+      "id": "flaky",
+      "theme": "Your craft",
+      "status": "proven",
+      "featured": true,
+      "art": "flaky",
+      "line": "The build is red. Run it again, it’ll be green.",
+      "detail": [
+        "Most codebases have a test that everybody has learned to ignore. You know the one.",
+        "Ask our factory why. It goes looking for the cause, and its own opinion of the result counts for nothing. Your tests decide, as they would for anyone else."
+      ],
+      "figure": "2",
+      "result": "unreliable tests in our own CRM product, both traced to a cause and fixed in about an hour. No check was skipped or loosened."
+    },
+    {
+      "id": "loops",
+      "theme": "Your tools",
+      "status": "unproven",
+      "art": "loops",
+      "line": "I automated it once. Now I maintain the automation.",
+      "detail": [
+        "Our factory runs on loops: what starts a job, what it reads, where it must stop and ask you. They are plain files in a repository you own, so you can write your own.",
+        "Within reason. Today a loop may build straight away, or write a plan and wait for your approval first. It refuses any other shape, and says which part it refused."
+      ]
+    }
+  ]
+}

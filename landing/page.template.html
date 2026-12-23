@@ -7,18 +7,18 @@
     <meta name="theme-color" content="#171411" />
     <meta
       name="description"
-      content="The bug, the security update, the feature you promised. Situations a software founder will recognise, and a factory for the work that waits."
+      content="{{description}}"
     />
-    <title>You asked on Monday. It is now Thursday. | Tokdio</title>
-    <link rel="canonical" href="https://www.tokdio.com/software-founders/" />
+    <title>{{h1}} | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/{{path}}/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tokdio" />
-    <meta property="og:title" content="You asked on Monday. It is now Thursday." />
+    <meta property="og:title" content="{{h1}}" />
     <meta
       property="og:description"
-      content="Situations a software founder will recognise, and a factory for the work that waits."
+      content="{{summary}}"
     />
-    <meta property="og:url" content="https://www.tokdio.com/software-founders/" />
+    <meta property="og:url" content="https://www.tokdio.com/{{path}}/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,10 +29,10 @@
     />
     <link rel="stylesheet" href="../blog/blog.css" />
     <link rel="stylesheet" href="../sindri/sindri.css" />
-    <link rel="stylesheet" href="founders.css" />
+    <link rel="stylesheet" href="../landing/landing.css" />
   </head>
 
-  <body class="founders">
+  <body class="landing">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -52,54 +52,27 @@
       <section class="band" aria-labelledby="title">
         <div class="wrap opening">
           <div>
-            <h1 id="title">You asked on Monday. It is now Thursday.</h1>
-            <p class="lede">
-              The bug, the security update, the feature you promised a customer. Your team is good,
-              and your team is busy. We built a factory for the work that waits.
-            </p>
+            <h1 id="title">{{h1}}</h1>
+            <p class="lede">{{lede}}</p>
             <div class="opening-actions">
               <a class="ask" href="#early-access">Get early access</a>
-              <a href="#concerns">See if any of this sounds familiar</a>
+              <a href="#concerns">{{more}}</a>
             </div>
           </div>
-          <figure class="thread">
-            <ol>
-              <li>
-                <span class="when">Monday, 10:04</span>
-                <p>Any news on the sign-in bug?</p>
-              </li>
-              <li>
-                <span class="when">Tuesday, 16:31</span>
-                <p>The customer is asking again.</p>
-              </li>
-              <li>
-                <span class="when">Thursday, 09:12</span>
-                <p>Morning! Just checking you saw this.</p>
-              </li>
-            </ol>
-            <p class="unanswered">No reply yet</p>
-            <figcaption>An illustration. We suspect you have an original.</figcaption>
-          </figure>
+          <!-- opening -->
         </div>
       </section>
 
       <section class="wrap index" id="concerns" aria-labelledby="concerns-title">
-        <h2 id="concerns-title">Things founders say quietly</h2>
+        <h2 id="concerns-title">{{heading}}</h2>
         <!-- concerns -->
       </section>
 
       <section class="band closing" id="early-access" aria-labelledby="closing-title">
         <div class="wrap waitlist">
           <div>
-            <h2 id="closing-title">Which one is yours?</h2>
-            <p class="lede">
-              The factory is called Sindri. It runs on your own machines and answers to your own
-              tests. We use it on our own products, and it is not open to the public.
-            </p>
-            <p class="lede">
-              There is, however, a list. Tell us which problem hurts most. “Something else” is a
-              perfectly respectable answer.
-            </p>
+            <h2 id="closing-title">{{closing}}</h2>
+            <!-- closing -->
           </div>
 
           <div class="signup">
@@ -176,6 +149,10 @@
       </div>
     </footer>
     <script src="../source.js"></script>
+    <script>
+      // A sign-up here is credited to this page, wherever the visitor came from
+      window.tokdioSource.source_page = "/{{path}}/";
+    </script>
     <script src="../sindri/waitlist.js"></script>
   </body>
 </html>

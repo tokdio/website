@@ -1,4 +1,16 @@
 {
+  "h1": "You asked on Monday. It is now Thursday.",
+  "description": "The bug, the security update, the feature you promised. Situations a software founder will recognise, and a factory for the work that waits.",
+  "summary": "Situations a software founder will recognise, and a factory for the work that waits.",
+  "lede": "The bug, the security update, the feature you promised a customer. Your team is good, and your team is busy. We built a factory for the work that waits.",
+  "more": "See if any of this sounds familiar",
+  "heading": "Things founders say quietly",
+  "also": "Also overheard",
+  "closing": "Which one is yours?",
+  "invitation": [
+    "The factory is called Sindri. It runs on your own machines and answers to your own tests. We use it on our own products, and it is not open to the public.",
+    "There is, however, a list. Tell us which problem hurts most. “Something else” is a perfectly respectable answer."
+  ],
   "themes": [
     "Your customers",
     "Your promises",

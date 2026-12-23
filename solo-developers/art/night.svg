@@ -1,0 +1,10 @@
+<svg viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<path d="M60 226A180 160 0 0 1 420 226" stroke="#ffbb68" stroke-width="3"/><path d="M66.1 184.6L78.3 187.5" stroke="#6b5747" stroke-width="2"/><path d="M84.1 146.0L95.0 151.6" stroke="#6b5747" stroke-width="2"/><path d="M112.7 112.9L121.6 120.8" stroke="#6b5747" stroke-width="2"/><path d="M150.0 87.4L156.3 97.1" stroke="#6b5747" stroke-width="2"/><path d="M193.4 71.5L196.7 82.3" stroke="#6b5747" stroke-width="2"/><path d="M240.0 66.0L240.0 77.2" stroke="#6b5747" stroke-width="2"/><path d="M286.6 71.5L283.3 82.3" stroke="#6b5747" stroke-width="2"/><path d="M330.0 87.4L323.7 97.1" stroke="#6b5747" stroke-width="2"/><path d="M367.3 112.9L358.4 120.8" stroke="#6b5747" stroke-width="2"/><path d="M395.9 146.0L385.0 151.6" stroke="#6b5747" stroke-width="2"/><path d="M413.9 184.6L401.7 187.5" stroke="#6b5747" stroke-width="2"/>
+<path d="M24 226H456" stroke="#6b5747" stroke-width="2"/>
+<path d="M72 206a24 24 0 1 1-26-34a19 19 0 0 0 26 34Z" fill="#f6f0e5"/>
+<circle cx="420" cy="226" r="17" fill="#ffbb68"/><path d="M420 194v-10M443 203l7-7M397 203l-7-7" stroke="#ffbb68" stroke-width="3"/>
+<path d="M120 62h.1M178 34h.1M84 104h.1M300 30h.1M36 56h.1M352 66h.1" stroke="#f6f0e5" stroke-width="4"/>
+<rect x="180" y="138" width="120" height="76" rx="6" fill="#2b241e" stroke="#f6f0e5" stroke-width="2.5"/><path d="M162 226l14-12h128l14 12" fill="#2b241e" stroke="#f6f0e5" stroke-width="2.5"/>
+<path d="M196 158h44M196 174h64M196 190h30" stroke="#ffbb68" stroke-width="4"/>
+<text x="60" y="258" font-family="IBM Plex Mono, monospace" font-size="15" fill="#a8a29e" text-anchor="middle">01:09</text><text x="420" y="268" font-family="IBM Plex Mono, monospace" font-size="15" fill="#a8a29e" text-anchor="middle">07:06</text>
+</svg>

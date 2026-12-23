@@ -1,5 +1,5 @@
-/* The founders' page: the waiting list's paper band at both ends, the
-   concerns between, built from concerns.json by build.mjs. */
+/* The landing pages: the waiting list's paper band at both ends, the concerns
+   between, built from each page.json by build.mjs. */
 .band > .wrap.opening {
   display: grid;
   align-items: center;
@@ -143,6 +143,55 @@
   font-size: clamp(3.25rem, 7vw, 5.5rem);
 }
 
+/* A drawing above its result; the sides swap from one concern to the next */
+.art {
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.art svg,
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene {
+  margin: 0;
+}
+
+.scene svg {
+  border-radius: 0.75rem;
+}
+
+.scene figcaption {
+  margin-top: 1rem;
+  color: var(--paper-muted);
+  font-size: 0.875rem;
+}
+
+.closing h3 {
+  margin: 2.5rem 0 0.75rem;
+  font: 600 1.0625rem / 1.5 var(--sans);
+}
+
+.closing ul,
+.closing h3 ~ p {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  color: var(--paper-muted);
+}
+
+.closing ul {
+  padding-left: 1.25rem;
+}
+
+.closing li {
+  margin-bottom: 0.5rem;
+}
+
 /* The index: a theme beside its concerns, one line each, detail on demand */
 .index > .also {
   margin-top: clamp(3rem, 7vw, 6rem);
@@ -264,7 +313,7 @@
 }
 
 /* The band already closes the page */
-.founders .site-footer {
+.landing .site-footer {
   margin-top: 0;
 }
 
@@ -285,6 +334,36 @@
     margin-top: 0;
   }
 
+  .featured.drawn {
+    grid-template: auto 1fr / minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .featured.drawn h3 {
+    grid-area: 1 / 1;
+  }
+
+  .featured.drawn > div:first-of-type {
+    grid-area: 2 / 1;
+  }
+
+  .featured.drawn .result {
+    grid-area: 1 / 2 / 3;
+    align-self: start;
+  }
+
+  .featured.drawn:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  .featured.drawn:nth-of-type(even) h3,
+  .featured.drawn:nth-of-type(even) > div:first-of-type {
+    grid-column: 2;
+  }
+
+  .featured.drawn:nth-of-type(even) .result {
+    grid-column: 1;
+  }
+
   .theme {
     grid-template-columns: 12rem minmax(0, 1fr);
   }
@@ -302,7 +381,7 @@
 
 /* The longer button label needs the room on the narrowest phones */
 @media (max-width: 22.5rem) {
-  .founders .nav-links a:not(.button) {
+  .landing .nav-links a:not(.button) {
     display: none;
   }
 }

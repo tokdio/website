@@ -1,0 +1,151 @@
+// Renders the landing pages: each <page>/page.json, through page.template.html,
+// into <page>/index.html. opening.html is the picture beside the headline.
+//   node landing/build.mjs                         every page
+//   node landing/build.mjs page.json output.html   one page from other data
+// A new problem is one entry under "concerns". Its status decides what is said:
+//   proven    done on a real product; needs a figure and a result
+//   unproven  built and tested only; carries a line that says so, never a result
+//   idea      never rendered
+// "art" names a decorative drawing in the page's art folder.
+// Up to FULL_UP_TO problems, every one is told in full. Beyond that, the ones
+// marked "featured" stay in full and the rest become an index by theme, one line
+// each. The gap keeps the index from ever appearing with only a few lines in it.
+// The data files are served with the site: keep private links out of them.
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const PAGES = ["software-founders", "solo-developers"];
+const FULL_UP_TO = 8;
+const MOST_FEATURED = 3;
+const UNPROVEN = "Built and tested. Not yet trusted with a real product, so we make no claims.";
+const root = new URL("../", import.meta.url);
+const template = readFileSync(new URL("landing/page.template.html", root), "utf8");
+
+const text = (value) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/(\d) (min)/g, "$1&nbsp;$2");
+
+function render(path, data, out) {
+  const page = JSON.parse(readFileSync(data, "utf8"));
+  const folder = new URL(`${path}/`, root);
+  const { themes, concerns } = page;
+
+  const ids = new Set();
+  for (const c of concerns) {
+    const fail = (why) => {
+      throw new Error(`concern "${c.id}": ${why}`);
+    };
+    if (!/^[a-z][a-z0-9-]*$/.test(c.id ?? "")) fail("needs a lowercase id");
+    if (ids.has(c.id)) fail("the id is used twice");
+    ids.add(c.id);
+    if (!["proven", "unproven", "idea"].includes(c.status)) fail("unknown status");
+    if (!themes.includes(c.theme)) fail("unknown theme");
+    if (!c.line) fail("needs a line");
+    if (c.status === "idea") continue;
+    if (!c.detail?.length) fail("needs detail");
+    if (c.status === "proven" && !(c.figure && c.result)) fail("proven needs a figure and a result");
+    if (c.status === "unproven" && (c.figure || c.result)) fail("unproven may not show a result");
+    if (c.post && !c.link) fail("a post needs link text");
+  }
+
+  const drawing = (name) =>
+    readFileSync(new URL(`art/${name}.svg`, folder), "utf8").trim().replace(/\n\s*/g, "");
+
+  const story = (c, pad) =>
+    [
+      "<div>",
+      ...c.detail.map((p) => `  <p>${text(p)}</p>`),
+      ...(c.post
+        ? [`  <p class="more"><a href="../blog/${c.post}/">${text(c.link)}</a></p>`]
+        : []),
+      "</div>",
+      '<div class="result">',
+      ...(c.art ? [`  <div class="art" aria-hidden="true">${drawing(c.art)}</div>`] : []),
+      ...(c.status === "proven"
+        ? [`  <p class="figure">${text(c.figure)}</p>`, `  <p>${text(c.result)}</p>`]
+        : [`  <p>${UNPROVEN}</p>`]),
+      "</div>",
+    ]
+      .map((line) => pad + line)
+      .join("\n");
+
+  const full = (c) => `
+          <article class="featured${c.art ? " drawn" : ""}" id="${c.id}">
+            <h3>${text(c.line)}</h3>
+  ${story(c, "          ")}
+          </article>`;
+
+  const row = (c) => `
+              <details class="concern" id="${c.id}">
+                <summary><h4>${text(c.line)}</h4></summary>
+                <div class="detail">
+  ${story(c, "                ")}
+                </div>
+              </details>`;
+
+  const live = concerns.filter((c) => c.status !== "idea");
+  const short = live.length <= FULL_UP_TO;
+  const featured = short ? live : live.filter((c) => c.featured);
+  const rest = live.filter((c) => !featured.includes(c));
+  if (!short && (featured.length === 0 || featured.length > MOST_FEATURED)) {
+    throw new Error(`mark 1 to ${MOST_FEATURED} concerns "featured"; ${featured.length} are`);
+  }
+
+  const index = themes
+    .map((theme) => [theme, rest.filter((c) => c.theme === theme)])
+    .filter(([, list]) => list.length)
+    .map(
+      ([theme, list]) => `
+          <section class="theme">
+            <h3>${text(theme)}</h3>
+            <div>${list.map(row).join("")}
+            </div>
+          </section>`,
+    )
+    .join("");
+  const html =
+    featured.map(full).join("") +
+    (rest.length ? `\n        <h2 class="also">${text(page.also)}</h2>${index}` : "");
+
+
+  const { invitation, needs } = page;
+  const closing = [
+    ...invitation.map((p) => `<p class="lede">${text(p)}</p>`),
+    ...(needs
+      ? [
+          `<h3>${text(needs.heading)}</h3>`,
+          `<ul>${needs.items.map((item) => `<li>${text(item)}</li>`).join("")}</ul>`,
+          `<p>${text(needs.note)}</p>`,
+        ]
+      : []),
+  ].join("\n            ");
+  const marks = {
+    "<!-- opening -->": readFileSync(new URL("opening.html", folder), "utf8").trim(),
+    "<!-- concerns -->": html.trim(),
+    "<!-- closing -->": closing,
+  };
+  const words = { ...page, path };
+  const result = template
+    .replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (typeof words[key] !== "string") throw new Error(`${path}: "${key}" is missing`);
+      return text(words[key]);
+    })
+    .replace(/<!-- (opening|concerns|closing) -->/g, (mark) => marks[mark]);
+  writeFileSync(out, result);
+  const held = concerns.length - live.length;
+  console.log(`${path}: ${featured.length} in full, ${rest.length} in the index, ${held} held back`);
+}
+
+const [data, out] = process.argv.slice(2);
+if (data) {
+  const path = process.env.PAGE ?? PAGES[0];
+  render(path, pathToFileURL(data), pathToFileURL(out));
+} else {
+  for (const path of PAGES) {
+    render(path, new URL(`${path}/page.json`, root), new URL(`${path}/index.html`, root));
+  }
+}
