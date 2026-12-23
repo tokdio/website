@@ -65,7 +65,7 @@ Sindri runs on your own machines and answers to your own tests. Your code stays 
 
 Aegis is our own code quality product, and its list had 15 planned features on it. Work began on the evening of 20 December. By 11 in the morning on 23 December all 15 were built, tested and merged, in a row.
 
-And Aegis is one of many. Since 1 December, Sindri has delivered 301 merged changes in 23 days, across 12 codebases. All of them are our own products and tools, including Leave Balance for leave management, RecapCRM for customer relationships and PoloThemes for online stores.
+And Aegis is one of many. Since 1 December, Sindri has delivered more than 260 merged changes in 23 days, across 14 codebases. All of them are our own products and tools, including Sindri itself, Leave Balance for leave management, RecapCRM for customer relationships and PoloThemes for online stores.
 
 The largest companies already work this way. Stripe says [over 1,300 changes a week](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) are merged from its own system, all reviewed by people (February 2026). Now you can.
 

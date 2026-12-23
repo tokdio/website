@@ -59,15 +59,17 @@ Your tests decide whether a change is good. An AI saying "this works" counts for
 
 Sindri runs on your own machines and answers to your own tests. Your code stays with you. An AI model reads the code it is working on, through the provider you choose.
 
-## It answered a sign-in error in 13 minutes
+## Five live errors fixed in one day, each in under 45 minutes
 
-We use Sindri on our own products. Leave Balance is our leave management product, and it had exactly the kind of error in the story above: a problem with sign-in.
+We use Sindri on our own products. Leave Balance is our leave management product, and a monitoring tool records the errors that happen in it.
 
-Sindri took the task and made the error happen again on the older version of the product. Then it proved that the current version was already fixed, ran 76 tests, and reported back. That took 13 minutes from the moment it started. No engineer opened their editor.
+On 9 December 2026 we handed Sindri a batch of those errors. It fixed five of them from start to finish with nobody stepping in. One was a page of employee bank accounts that failed to open. Another was a crash when a request arrived without a company account attached. For each one Sindri found the cause, wrote the fix, added a new test and merged the change once every automated check had passed. The quickest took 20 minutes and the longest 43.
 
-Look at what that answer was worth. A developer could have spent a morning chasing a bug that was already gone. Sindri settled the question with evidence.
+Sometimes the right answer is to change nothing. On 23 December Leave Balance had a problem with sign-in, like the one in the story above. Sindri took the task and made the error happen again on the older version of the product. Then it proved that the current version was already fixed, ran 76 tests, and reported back. That took 13 minutes from the moment it started. No engineer opened their editor.
 
-The same factory has delivered 301 merged changes since 1 December 2026. That is 23 days, across 12 codebases, all of them our own products and tools. It also works on RecapCRM, our customer relationship product, and PoloThemes, our online store product.
+A developer could have spent a morning chasing a bug that was already gone.
+
+The same factory has delivered more than 260 merged changes since 1 December 2026. That is 23 days, across 14 codebases, all of them our own products and tools, including Sindri itself. It also works on RecapCRM, our customer relationship product, and PoloThemes, our online store product.
 
 The largest companies already work this way. Stripe says [over 1,300 changes a week](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) are merged from its own system, all reviewed by people (February 2026). Now you can.
 
