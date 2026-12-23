@@ -15,7 +15,7 @@
 // The data files are served with the site: keep private links out of them.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { story as drawing } from "./stories.mjs";
+import { cup, story as drawing } from "./stories.mjs";
 
 const PAGES = ["software-founders", "solo-developers"];
 const FULL_UP_TO = 8;
@@ -122,6 +122,7 @@ function render(path, data, out) {
           `<p>${text(needs.note)}</p>`,
         ]
       : []),
+    ...(page.cup ? [`<p class="coffee">${cup()}${text(page.cup)}</p>`] : []),
   ].join("\n            ");
   const marks = {
     "<!-- opening -->": page.opening

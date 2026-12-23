@@ -65,6 +65,11 @@ scripts, or with reduced motion, the three beats stand as stills.
 
 ## Early access
 
+One story plays at a time, once, while it is in view; out of view it waits. When
+it is over, one thing in it still moves (`ambient`) until the button stops it.
+Beat lengths are in `LENGTHS`. `cup` in a landing page's data puts a steaming cup
+and that line beside its closing form.
+
 `sindri/index.html` is written by hand, except its header, footer and story. Its
 form is also the one on the landing pages; `sindri/waitlist.js` needs its ids.
 Every figure comes from a published post.
