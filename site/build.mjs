@@ -25,13 +25,14 @@ const LINKS = [
   ["solo-developers/", "Solo developers"],
   ["sindri/", "Early access"],
   ["blog/", "Blog"],
+  ["https://docs.tokdio.com/", "Docs"],
 ];
 const BUTTON = ["#mission-brief", "Book a readiness audit"];
 
 function shared(page) {
   const up = "../".repeat(page.split("/").length - 1);
   const folder = page.replace(/index\.html$/, "");
-  const href = (path) => `${up}${path}` || "./";
+  const href = (path) => (path.startsWith("https:") ? path : `${up}${path}` || "./");
   const link = ([path, name]) => {
     const inside = path && folder !== path && folder.startsWith(path);
     const current = folder === path ? ' aria-current="page"' : inside ? ' aria-current="true"' : "";
