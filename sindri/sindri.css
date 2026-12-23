@@ -119,3 +119,31 @@
 #joined strong {
   overflow-wrap: anywhere;
 }
+
+.proof {
+  display: grid;
+  gap: 1rem 2rem;
+  margin: 2.5rem 0 0;
+}
+
+@media (min-width: 40rem) {
+  .proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.proof div {
+  padding-top: 1rem;
+  border-top: 1px solid #c9b9a5;
+}
+
+.proof dt {
+  font: 400 clamp(1.75rem, 3vw, 2.25rem) / 1.1 var(--serif);
+}
+
+.proof dd {
+  margin: 0.5rem 0 0;
+  color: var(--paper-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}

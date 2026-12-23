@@ -49,7 +49,7 @@ form.addEventListener("submit", async (event) => {
 
   sending = true;
   button.setAttribute("aria-disabled", "true");
-  button.textContent = "Joining…";
+  button.textContent = "Sending…";
   try {
     const response = await fetch(ENDPOINT, {
       method: "POST",

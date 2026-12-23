@@ -7,16 +7,16 @@
     <meta name="theme-color" content="#171411" />
     <meta
       name="description"
-      content="Sindri is a self-hosted software factory: an issue goes in, a pull request comes out, and your own CI judges it. Join the list to hear when you can install it."
+      content="Bugs fixed, security updates applied, planned features built. Sindri takes the work from problem to finished change, and you approve it. Join the waiting list for early access."
     />
-    <title>Join the Sindri waiting list | Tokdio</title>
+    <title>Sindri: early access | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/sindri/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tokdio" />
-    <meta property="og:title" content="Join the Sindri waiting list" />
+    <meta property="og:title" content="Your software backlog, handled." />
     <meta
       property="og:description"
-      content="An issue goes in, a pull request comes out, on your own machines. Hear when you can install it."
+      content="Sindri takes the work from problem to finished change, and you approve it. Join the waiting list for early access."
     />
     <meta property="og:url" content="https://www.tokdio.com/sindri/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
@@ -51,17 +51,30 @@
       <section class="band" aria-labelledby="title">
         <div class="wrap waitlist">
           <div>
-            <p class="kicker">Sindri waiting list</p>
-            <h1 id="title">An issue goes in. A pull request comes out.</h1>
+            <p class="kicker">Sindri, the software factory by Tokdio</p>
+            <h1 id="title">Your software backlog, handled.</h1>
             <p class="lede">
-              Sindri is our software factory. It runs on your own machines, works from your issue
-              tracker, and lets your own CI judge the result. We use it every day, and it is not
-              open to download yet.
+              Bugs get fixed. Security updates get applied. Planned features get built. Sindri takes
+              each one from problem to finished change, your own tests judge the result, and you
+              approve what ships.
             </p>
+            <dl class="proof">
+              <div>
+                <dt>301</dt>
+                <dd>changes merged in 23 days, across 12 of our own codebases</dd>
+              </div>
+              <div>
+                <dt>Under 3 days</dt>
+                <dd>to build, test and merge 15 planned features in one product</dd>
+              </div>
+              <div>
+                <dt>16 minutes</dt>
+                <dd>from asking for a security check to a finished update</dd>
+              </div>
+            </dl>
             <p class="lede">
-              Read the <a href="../blog/welcome-to-sindri/">tour</a> or the
-              <a href="https://docs.tokdio.com/sindri/">documentation</a> first, if you like to know
-              what you are waiting for.
+              It runs on your own machines and answers to your own tests.
+              <a href="../blog/welcome-to-sindri/">See how it works</a>.
             </p>
           </div>
 
@@ -93,7 +106,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="first_job">What would you hand it first? <span>Optional</span></label>
+                <label for="first_job">Which problem do you want solved first? <span>Optional</span></label>
                 <select id="first_job" name="first_job">
                   <option value="">Choose one</option>
                   <option>Production errors</option>
@@ -108,11 +121,10 @@
                 <label for="_website">Leave this empty</label>
                 <input id="_website" name="_website" type="text" tabindex="-1" autocomplete="off" />
               </div>
-              <button type="submit">Join the waiting list</button>
+              <button type="submit">Get early access</button>
               <p class="form-status" id="form-status" role="status"></p>
               <p class="small">
-                We email you when you can install Sindri, and use your answers to decide what to
-                build first. To be taken off the list, write to
+                We email you when your place is ready, and nothing else. To leave the list, write to
                 <a href="mailto:mission@tokdio.com">mission@tokdio.com</a>.
               </p>
               <noscript>
@@ -122,11 +134,11 @@
               </noscript>
             </form>
             <div id="joined" tabindex="-1" hidden>
-              <h2>You are on the list.</h2>
+              <h2>You’re in line.</h2>
               <p>
-                We will write to <strong id="joined-email"></strong> when you can install Sindri.
+                We’ll write to <strong id="joined-email"></strong> when your place is ready.
               </p>
-              <p><a href="../blog/">Read what we are building and breaking</a></p>
+              <p><a href="../blog/">See what Sindri does for our own products</a></p>
             </div>
           </div>
         </div>

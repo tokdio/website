@@ -329,7 +329,7 @@ If you want something similar sooner, copy the rules, not the code. Make CI the 
 
 The documentation is live at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/): a quickstart, guides for setting up and using the factory, the concepts and vocabulary from this post, a reference and the roadmap. Like this post, it describes an example estate, not mine.
 
-Sindri is not open to download yet. If you want to hear when it is, [join the waiting list](/sindri/).
+Want Sindri working on your software? [Join the waiting list for early access](/sindri/).
 
 This blog is where I will write about what we build and what we learn.
 
