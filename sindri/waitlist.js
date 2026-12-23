@@ -1,9 +1,12 @@
-// The waiting list posts to a published RecapCRM form. The token is public by
-// design: it can only add a submission.
-const FORM_TOKEN = "eEEnJ1AYyK2v9th_txnJaAmPAp5RBoot";
-const ENDPOINT = `https://api.recapcrm.com/public/forms/${FORM_TOKEN}/submissions`;
+// The waiting list and the home page's enquiry each post to a published RecapCRM
+// form. The tokens are public by design: they can only add a submission.
+const TOKENS = {
+  waitlist: "eEEnJ1AYyK2v9th_txnJaAmPAp5RBoot",
+  brief: "", // the enquiry form is not in RecapCRM yet; see README.md
+};
 
-const form = document.getElementById("waitlist");
+const form = document.querySelector("#waitlist, #brief");
+const token = TOKENS[form.id];
 const email = document.getElementById("email");
 const emailError = document.getElementById("email-error");
 const status = document.getElementById("form-status");
@@ -42,17 +45,25 @@ form.addEventListener("submit", async (event) => {
   }
 
   // Empty answers are left out: the form accepts only values from its lists.
-  const answers = Object.fromEntries(
-    [...new FormData(form)].filter(([, value]) => String(value).trim() !== ""),
-  );
+  // A group of tick boxes becomes a list.
+  const answers = {};
+  for (const [name, value] of new FormData(form)) {
+    if (String(value).trim() === "") continue;
+    if (form.elements[name] instanceof RadioNodeList) (answers[name] ??= []).push(value);
+    else answers[name] = value;
+  }
   answers.email = address;
   Object.assign(answers, window.tokdioSource);
+
+  if (!token) {
+    return say("This form is not connected yet. Please write to mission@tokdio.com instead.", "error");
+  }
 
   sending = true;
   button.setAttribute("aria-disabled", "true");
   button.textContent = "Sending…";
   try {
-    const response = await fetch(ENDPOINT, {
+    const response = await fetch(`https://api.recapcrm.com/public/forms/${token}/submissions`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ form: answers }),
@@ -76,12 +87,12 @@ form.addEventListener("submit", async (event) => {
     say(
       response.status === 429
         ? "Too many tries in a short time. Wait a minute, then try again."
-        : "That did not go through, and you are not on the list yet. Try again, or write to mission@tokdio.com.",
+        : "That did not go through, and we have not received it. Try again, or write to mission@tokdio.com.",
       "error",
     );
   } catch {
     say(
-      "We could not confirm that. Check your connection and try again. Joining twice does no harm.",
+      "We could not confirm that. Check your connection and try again. Sending it twice does no harm.",
       "error",
     );
   } finally {

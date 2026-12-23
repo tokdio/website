@@ -1,0 +1,73 @@
+{
+  "form": {
+    "name": "Tokdio readiness audit enquiry",
+    "fields": [
+      {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "required": true,
+        "position": 0
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "label": "Name",
+        "map_to": "name",
+        "required": false,
+        "position": 1
+      },
+      {
+        "name": "business_jobs",
+        "type": "checkbox",
+        "label": "Running the business",
+        "options": [
+          "New enquiries",
+          "Late invoices",
+          "The same question, again",
+          "The Monday report",
+          "A new starter"
+        ],
+        "required": false,
+        "position": 2
+      },
+      {
+        "name": "software_jobs",
+        "type": "checkbox",
+        "label": "Building software",
+        "options": [
+          "Bugs and production errors",
+          "Security and dependency updates",
+          "Planned features waiting to be built",
+          "Flaky or weak tests",
+          "Automating our software delivery, start to finish"
+        ],
+        "required": false,
+        "position": 3
+      },
+      {
+        "name": "message",
+        "type": "textarea",
+        "label": "The job that annoys you most",
+        "required": false,
+        "position": 4
+      },
+      {
+        "name": "source_site",
+        "type": "hidden",
+        "label": "Referred by site",
+        "map_to_custom_field": true,
+        "required": false,
+        "position": 5
+      },
+      {
+        "name": "source_page",
+        "type": "hidden",
+        "label": "Referred by page",
+        "map_to_custom_field": true,
+        "required": false,
+        "position": 6
+      }
+    ]
+  }
+}

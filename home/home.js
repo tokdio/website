@@ -109,7 +109,7 @@ function whenSeen(element, run, threshold) {
   show(0, false);
 
   const picks = [...jobs.querySelectorAll("[data-pick]")];
-  const boxes = [...document.querySelectorAll("[data-job]")];
+  const boxes = [...$("brief").querySelectorAll("[type=checkbox]")];
   const sync = () => {
     for (const pick of picks) {
       const on = boxes.find((box) => box.dataset.job === pick.dataset.pick).checked;
@@ -139,82 +139,7 @@ for (const exhibit of document.querySelectorAll("[data-draw]")) {
   whenSeen(exhibit, () => (exhibit.dataset.draw = "drawn"), 0.4);
 }
 
-// One broken line, two tests.
-{
-  const lab = $("lab");
-  const set = (broken) => {
-    lab.dataset.broken = String(broken);
-    $("lab-state").textContent = broken
-      ? "The discount is gone. Customers pay too much."
-      : "The code is right. Both tests pass.";
-    $("break").textContent = broken ? "Put the discount back" : "Break the code";
-    $("weak").textContent = broken ? "Passes. Oh dear." : "Passes";
-    $("strong").textContent = broken ? "Fails, as it should" : "Passes";
-    $("strong").dataset.fails = String(broken);
-  };
-  $("break").addEventListener("click", () => set(lab.dataset.broken !== "true"));
-  set(false);
-}
-
-// The form writes an email. Nothing is sent from here.
-{
-  const form = $("brief");
-  const pain = $("pain");
-  const error = $("pain-error");
-  const ready = $("ready");
-  const message = $("message");
-  const state = $("copy-state");
-
-  const complain = (text) => {
-    error.textContent = text;
-    if (text) pain.setAttribute("aria-invalid", "true");
-    else pain.removeAttribute("aria-invalid");
-  };
-  pain.addEventListener("input", () => complain(""));
-  pain.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) form.requestSubmit();
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const words = pain.value.trim();
-    const jobs = new FormData(form).getAll("job");
-    if (!words && !jobs.length) {
-      complain("Tell us about one job, or tick one above.");
-      pain.focus();
-      return;
-    }
-    complain("");
-    message.value = [
-      "Hello Tokdio,",
-      "We would like to talk about a readiness audit.",
-      jobs.length ? `Please look at:\n${jobs.map((job) => `- ${job}`).join("\n")}` : "",
-      words ? `The job that annoys us most:\n${words}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-    $("open-email").href =
-      `mailto:mission@tokdio.com?subject=${encodeURIComponent("Readiness audit")}` +
-      `&body=${encodeURIComponent(message.value.replace(/\n/g, "\r\n"))}`;
-    state.textContent = "";
-    form.hidden = true;
-    ready.hidden = false;
-    ready.focus();
-  });
-
-  $("copy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(message.value);
-      state.textContent = "Copied. Send it to mission@tokdio.com.";
-    } catch {
-      message.focus();
-      message.select();
-      state.textContent = "Your browser would not copy it. The message is selected, so copy it by hand.";
-    }
-  });
-  $("edit").addEventListener("click", () => {
-    ready.hidden = true;
-    form.hidden = false;
-    pain.focus();
-  });
-}
+// Command or Control with Enter sends the form from the message box.
+$("message").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) event.target.form.requestSubmit();
+});
