@@ -46,20 +46,20 @@ function shared(page) {
         <a class="mark" href="${href("")}" aria-label="Tokdio home">
           <img src="${up}assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
         </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
         <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
 ${list("          ")}
         </ul>
         ${action}
-        <button type="button" class="menu" popovertarget="site-links">Menu</button>
       </nav>
     </header>`,
     footer: `    <footer class="site-footer">
       <nav class="wrap" aria-label="Footer">
-        <p><strong>tokdio</strong> Humans set direction. Crews keep it moving.</p>
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
         <ul>
 ${list("          ")}
-          <li><a href="${href(BUTTON[0])}">${BUTTON[1]}</a></li>
-          <li><a href="mailto:mission@tokdio.com">mission@tokdio.com</a></li>
         </ul>
       </nav>
     </footer>`,

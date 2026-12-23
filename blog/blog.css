@@ -107,10 +107,14 @@ a:hover {
   backdrop-filter: blur(16px);
 }
 
-.site-header nav {
+.site-header nav,
+.site-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2vw, 1.75rem);
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.site-header nav {
   height: 4.25rem;
 }
 
@@ -127,8 +131,6 @@ a:hover {
 
 .site-links {
   position: static;
-  display: flex;
-  gap: clamp(1rem, 2vw, 1.75rem);
   width: auto;
   height: auto;
   margin: 0;
@@ -139,7 +141,8 @@ a:hover {
   list-style: none;
 }
 
-.site-links a {
+.site-links a,
+.site-header .button {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -148,29 +151,17 @@ a:hover {
   text-decoration: none;
 }
 
-.site-links a:hover {
-  color: var(--strong);
-}
-
+.site-links a:hover,
 .site-links a[aria-current] {
   color: var(--strong);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.5em;
 }
 
 .site-header .button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
   padding-inline: 1rem;
   border-radius: 0.5rem;
   background: var(--accent);
   color: var(--ink);
-  font-size: 0.875rem;
   font-weight: 600;
-  text-decoration: none;
   white-space: nowrap;
 }
 
@@ -180,17 +171,18 @@ a:hover {
 
 .site-header .menu {
   display: none;
-  min-height: 2.75rem;
-  padding: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: -0.75rem;
+  padding: 0.75rem;
   border: 0;
   background: none;
-  color: var(--strong);
-  font: 600 0.875rem / 1.4 var(--sans);
+  color: var(--muted);
   cursor: pointer;
 }
 
 .site-header .menu:hover {
-  color: var(--accent);
+  color: var(--strong);
 }
 
 /* The same links, behind a button that needs no script */
@@ -203,6 +195,7 @@ a:hover {
     position: fixed;
     inset: 4.25rem 0 auto;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
     width: 100%;
     padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 1rem;
@@ -221,8 +214,8 @@ a:hover {
   }
 }
 
-/* Room for the button and the menu: the mascot alone stands for the name */
-@media (max-width: 24.5rem) {
+/* Narrower than most phones: the mascot alone stands for the name */
+@media (max-width: 23.75rem) {
   .site-header img {
     width: 42px;
     object-fit: cover;
@@ -241,17 +234,12 @@ a:hover {
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
-}
-
-.site-footer p {
-  margin: 0;
+  gap: 1rem;
 }
 
 .site-footer strong {
-  margin-right: 0.5rem;
+  margin-right: 0.75rem;
   color: var(--strong);
 }
 
@@ -271,8 +259,7 @@ a:hover {
   color: var(--muted);
 }
 
-.site-footer a:hover,
-.site-footer a[aria-current] {
+.site-footer a:hover {
   color: var(--strong);
 }
 
