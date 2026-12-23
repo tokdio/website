@@ -129,14 +129,14 @@ We are our own first customer, and not an easy one. These are the results on the
 | Job | Result |
 |---|---|
 | All work, 1 to 23 December 2026 | 280 merged changes across 15 of our own codebases |
-| Errors from the live Leave Balance product, our leave management software | Five fixed and merged on 9 December, each in under 45 minutes, each with a test to guard it |
+| Errors from the live Leave Balance product, our leave management software | Six fixed and merged on 9 December, five of them in under 45 minutes |
 | Aegis, our code quality product | 15 planned features built, tested and merged in under three days |
 | PoloThemes, our online store product | A security update ready for review 5 minutes and 51 seconds after we asked |
 | An error in Leave Balance that nobody had assigned | Picked up without being asked, and answered in under ten minutes |
 
 Of the 280 changes, 115 improved the factory itself, because we build it with its own help. Another 24 went into a product we had it build a second time, to measure it. The rest went into our other products and tools. Changes to the codebase we keep for testing the factory are not counted.
 
-The five Leave Balance errors came from the tool that watches the live product. We assigned them, and the factory found the cause of each, wrote the fix and a test, waited for every automated check to pass, and merged it. We had allowed it to merge there. Nobody stepped in between. [The full story of those five](/blog/your-customers-find-the-bugs-first/).
+The six Leave Balance errors came from the tool that watches the live product. We assigned them, and the factory found the cause of each, wrote the fix, waited for every automated check to pass, and merged it. We had allowed it to merge there. Nobody stepped in between. [The full story of those six](/blog/your-customers-find-the-bugs-first/).
 
 The Aegis result was a list of agreed features, worked through in order from the evening of 20 December to 11 in the morning on 23 December. [How a list moves like that](/blog/your-roadmap-is-stuck-behind-your-team/).
 
