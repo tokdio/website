@@ -1,6 +1,6 @@
 // The waiting list posts to a published RecapCRM form. The token is public by
 // design: it can only add a submission.
-const FORM_TOKEN = "";
+const FORM_TOKEN = "eEEnJ1AYyK2v9th_txnJaAmPAp5RBoot";
 const ENDPOINT = `https://api.recapcrm.com/public/forms/${FORM_TOKEN}/submissions`;
 
 const form = document.getElementById("waitlist");
