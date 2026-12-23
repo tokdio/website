@@ -622,11 +622,13 @@ html:not(.js) #brief,
   margin: 3rem 0 0;
 }
 
-/* People */
-.person-lead {
-  display: grid;
-  gap: 2rem clamp(2.5rem, 7vw, 7rem);
-  margin-top: clamp(2rem, 5vw, 3.5rem);
+/* People: the heading asks, the name answers */
+#people h2 {
+  max-width: none;
+  color: var(--muted);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 
 .home img {
@@ -634,35 +636,192 @@ html:not(.js) #brief,
   max-width: 100%;
 }
 
-.person-lead img {
-  height: auto;
-  border-radius: 0.25rem;
-}
-
-.person-lead img {
-  width: 100%;
+.person-lead {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 6rem);
+  margin-top: 0.5rem;
 }
 
 .person-lead h3 {
-  margin: 0 0 0.5rem;
+  margin: 0;
   color: var(--strong);
-  font: 400 clamp(2rem, 4vw, 3.25rem) / 1.05 var(--serif);
+  font: 400 clamp(3.5rem, 10.4vw, 9.75rem) / 0.92 var(--serif);
+  letter-spacing: -0.03em;
+}
+
+.person-lead h3 span {
+  display: inline-block;
+}
+
+.portrait {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 0.25rem;
+  background: var(--panel);
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: sepia(0.2) contrast(1.04) brightness(0.96);
 }
 
 .role {
   margin: 0 0 1.5rem;
   color: var(--accent);
+  font-size: 1.125rem;
 }
 
-.person-lead p {
-  max-width: 54ch;
+.person-opening {
+  max-width: 44ch;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
-.person-lead p a {
+.seats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seats li {
+  position: relative;
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.25rem;
+}
+
+.seats li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 0.22);
+  transform-origin: left;
+}
+
+.seats h4 {
+  margin: 0;
+  color: var(--strong);
+  font: 400 clamp(1.75rem, 2.6vw, 2.375rem) / 1.05 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.seats p {
+  max-width: 52ch;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.person-close {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+  color: var(--strong);
+  font: 400 clamp(1.5rem, 2.2vw, 1.875rem) / 1.2 var(--serif);
+}
+
+.person-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin: 2rem 0 0;
+}
+
+.person-links a:not(.primary) {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  margin-right: 1.5rem;
+}
+
+@media (min-width: 40rem) {
+  .seats li {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 60rem) {
+  .person-lead {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: end;
+  }
+
+  .person-lead h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The name, the portrait and the three seats arrive once, when seen */
+@media (prefers-reduced-motion: no-preference) {
+  .js #owner h3 span,
+  .js #owner .portrait img,
+  .js #owner .person-words > *,
+  .js #owner .seats li > * {
+    transition:
+      opacity 700ms var(--ease) var(--wait, 0ms),
+      transform 700ms var(--ease) var(--wait, 0ms);
+  }
+
+  .js #owner .seats li::before {
+    transition: transform 800ms var(--ease) var(--wait, 0ms);
+  }
+
+  .js #owner .portrait img {
+    transition-duration: 1200ms;
+  }
+
+  #owner h3 span:nth-child(2),
+  #owner .role {
+    --wait: 90ms;
+  }
+
+  #owner h3 span:nth-child(3),
+  #owner .person-opening {
+    --wait: 180ms;
+  }
+
+  #owner .seats li:nth-child(1) {
+    --wait: 280ms;
+  }
+
+  #owner .seats li:nth-child(2) {
+    --wait: 380ms;
+  }
+
+  #owner .seats li:nth-child(3) {
+    --wait: 480ms;
+  }
+
+  #owner .person-close,
+  #owner .person-links {
+    --wait: 580ms;
+  }
+
+  .js #owner[data-seen="waiting"] h3 span {
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
+
+  .js #owner[data-seen="waiting"] .portrait img {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+
+  .js #owner[data-seen="waiting"] .person-words > :not(.seats),
+  .js #owner[data-seen="waiting"] .seats li > * {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  .js #owner[data-seen="waiting"] .seats li::before {
+    transform: scaleX(0);
+  }
 }
 
 /* Questions */
@@ -869,11 +1028,6 @@ legend span {
 
   .exhibits {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .person-lead {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    align-items: end;
   }
 
   .answers {
