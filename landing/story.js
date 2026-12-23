@@ -18,6 +18,8 @@
       this.stage = story.querySelector("svg");
       this.toggle = story.querySelector(".toggle");
       this.again = story.querySelector(".again");
+      const result = story.closest(".result")?.querySelector(".figure[data-count]");
+      this.count = result && { on: result, words: result.textContent, ends: result.dataset.count.split(" ").map(Number) };
       this.lengths = story.dataset.lengths.split(" ").map(Number);
       this.seen = 0;
       this.state = "waiting"; // then playing, paused, done
@@ -52,6 +54,22 @@
       this.story.style.setProperty("--len", `${this.left}ms`);
       this.stage.dataset.beat = beat;
       this.story.dataset.now = beat;
+      if (beat === 3 && this.state === "playing") this.tally();
+    }
+
+    // Counts the large figure in; it is never left on a number that is not true
+    tally() {
+      if (!this.count) return;
+      const { on, words, ends } = this.count;
+      const started = performance.now();
+      const step = (now) => {
+        const part = Math.min(1, (now - started) / 1100);
+        const done = part === 1 || this.state !== "playing" || this.beat !== 3;
+        const value = Math.round(ends[0] + (ends[1] - ends[0]) * (1 - (1 - part) ** 2));
+        on.textContent = done ? words : words.replace(/\d+$/, value);
+        if (!done) requestAnimationFrame(step);
+      };
+      step(started);
     }
 
     run() {
@@ -95,6 +113,7 @@
     label() {
       const going = this.state === "playing" || (this.state === "done" && !this.held);
       this.toggle.textContent = going ? "Pause" : "Play";
+      this.story.classList.toggle("running", this.state === "playing");
     }
   }
 
@@ -117,12 +136,16 @@
       p.label();
     }
     cup?.parent.classList.toggle("resting", steaming);
+    if (reply?.seen && !playing && reply.on.classList.contains("unread")) {
+      reply.on.classList.replace("unread", "arriving");
+    }
   }
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (cup && entry.target === cup.parent) cup.seen = entry.isIntersecting;
+        else if (entry.target === reply?.on) reply.seen = entry.intersectionRatio >= 0.6;
         else players.find((p) => p.stage === entry.target).seen = entry.isIntersecting ? entry.intersectionRatio : 0;
       }
       settle();
@@ -149,9 +172,15 @@
     });
   }
 
+  // The closing headline, where it answers the messages in the opening
+  const headline = document.querySelector(".reply");
+  const reply = headline && { on: headline, seen: false };
+  reply?.on.classList.add("unread");
+
   for (const story of document.querySelectorAll(".story")) players.push(new Player(story));
   for (const player of players) observer.observe(player.stage);
   if (cup) observer.observe(cup.parent);
+  if (reply) observer.observe(reply.on);
 
   // Someone who turns motion off gets the stills, the first one included
   still.addEventListener("change", () => {

@@ -31,7 +31,17 @@
       "figure": "6",
       "result": "live errors in our own leave management product, fixed and merged on one day in December. Five of them took under 45 minutes each.",
       "post": "your-customers-find-the-bugs-first",
-      "link": "Why bugs wait for a customer to complain"
+      "link": "Why bugs wait for a customer to complain",
+      "scene": "bugs",
+      "beats": [
+        "Recorded.",
+        "Fixed. One of them took its time.",
+        "All six merged in one day."
+      ],
+      "count": [
+        0,
+        6
+      ]
     },
     {
       "id": "roadmap",
@@ -46,7 +56,13 @@
       "figure": "15",
       "result": "agreed features in our own code quality product, built, tested and merged between a Sunday evening and the following Wednesday morning.",
       "post": "your-roadmap-is-stuck-behind-your-team",
-      "link": "Where a roadmap spends its time"
+      "link": "Where a roadmap spends its time",
+      "scene": "roadmap",
+      "beats": [
+        "Sunday evening. The list is agreed.",
+        "One finishes. The next begins.",
+        "Wednesday morning. All 15 are merged."
+      ]
     },
     {
       "id": "buyer",
@@ -60,7 +76,13 @@
       "figure": "Under 6 min",
       "result": "from asking for a security check on our own online store product to an update ready for review. Its automated checks passed a few minutes later.",
       "post": "security-updates-that-do-not-wait",
-      "link": "What to say when a buyer asks"
+      "link": "What to say when a buyer asks",
+      "scene": "buyer",
+      "beats": [
+        "A buyer would like to know.",
+        "You ask. The factory gets on with it.",
+        "You asked. It changed. The tests ran."
+      ]
     },
     {
       "id": "flaw",
@@ -74,7 +96,17 @@
       "figure": "31 to 2",
       "result": "critical and high warnings in our own online store product, before and after one update. The last two needed a bigger upgrade, so it left them and told us.",
       "post": "ai-made-attackers-faster",
-      "link": "Why there is less time to patch"
+      "link": "Why there is less time to patch",
+      "scene": "flaw",
+      "beats": [
+        "The warnings, counted.",
+        "It updates what is safe to update.",
+        "Two needed a decision. It said so."
+      ],
+      "count": [
+        31,
+        2
+      ]
     },
     {
       "id": "control",
@@ -89,7 +121,25 @@
       "figure": "“May I?”",
       "result": "is as far as it goes in our own online store product, where a person merges everything. In our code quality product we let it merge. Same factory, two settings.",
       "post": "how-sindri-works",
-      "link": "How much it may do alone"
+      "link": "How much it may do alone",
+      "scene": "control",
+      "beats": [
+        "Same factory. Two settings.",
+        "The tests pass, and one gate opens by itself.",
+        "The other waits for a person."
+      ]
     }
-  ]
+  ],
+  "opening": {
+    "scene": "thread",
+    "beats": [
+      "You ask on Monday.",
+      "You ask again. Politely.",
+      "On Thursday, somebody starts typing."
+    ]
+  },
+  "asked": {
+    "when": "Thursday",
+    "message": "Any update?"
+  }
 }

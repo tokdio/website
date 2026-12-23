@@ -1,6 +1,6 @@
 // Renders the landing pages: each <page>/page.json, through page.template.html,
-// into <page>/index.html. The picture beside the headline is opening.html, or the
-// story named under "opening". Run site/build.mjs instead: it does this and then
+// into <page>/index.html. The picture beside the headline is the story named under
+// "opening". Run site/build.mjs instead: it does this and then
 // puts the shared header and footer in.
 //   node landing/build.mjs                         every page
 //   node landing/build.mjs page.json output.html   one page from other data
@@ -15,7 +15,7 @@
 // The data files are served with the site: keep private links out of them.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { cup, story as drawing } from "./stories.mjs";
+import { cup, story as drawing, typing } from "./stories.mjs";
 
 const PAGES = ["software-founders", "solo-developers"];
 const FULL_UP_TO = 8;
@@ -34,7 +34,6 @@ const text = (value) =>
 
 function render(path, data, out) {
   const page = JSON.parse(readFileSync(data, "utf8"));
-  const folder = new URL(`${path}/`, root);
   const { themes, concerns } = page;
 
   const ids = new Set();
@@ -55,6 +54,12 @@ function render(path, data, out) {
     if (c.post && !c.link) fail("a post needs link text");
   }
 
+  // The large figure settles when its story ends; "count" is where it counts from and to
+  const figure = (c) => {
+    if (c.count && !c.figure.endsWith(String(c.count[1]))) throw new Error(`concern "${c.id}": count must end at the figure`);
+    return `  <p class="figure"${c.count ? ` data-count="${c.count.join(" ")}"` : ""}>${text(c.figure)}</p>`;
+  };
+
   const story = (c, pad) =>
     [
       "<div>",
@@ -66,7 +71,7 @@ function render(path, data, out) {
       '<div class="result">',
       ...(c.scene ? [drawing(c)] : []),
       ...(c.status === "proven"
-        ? [`  <p class="figure">${text(c.figure)}</p>`, `  <p>${text(c.result)}</p>`]
+        ? [figure(c), `  <p>${text(c.result)}</p>`]
         : [`  <p>${UNPROVEN}</p>`]),
       "</div>",
     ]
@@ -125,11 +130,14 @@ function render(path, data, out) {
     ...(page.cup ? [`<p class="coffee">${cup()}${text(page.cup)}</p>`] : []),
   ].join("\n            ");
   const marks = {
-    "<!-- opening -->": page.opening
-      ? drawing(page.opening)
-      : readFileSync(new URL("opening.html", folder), "utf8").trim(),
+    "<!-- opening -->": drawing(page.opening),
     "<!-- concerns -->": html.trim(),
     "<!-- closing -->": closing,
+    // "asked" is the last message of the opening; the closing headline answers it
+    "<!-- question -->": page.asked
+      ? `<p class="asked"><span>${text(page.asked.when)}</span> ${text(page.asked.message)}</p>
+            <h2 class="reply" id="closing-title">${typing()}<span>${text(page.closing)}</span></h2>`
+      : `<h2 id="closing-title">${text(page.closing)}</h2>`,
   };
   const words = { ...page, path };
   const result = template
@@ -137,7 +145,7 @@ function render(path, data, out) {
       if (typeof words[key] !== "string") throw new Error(`${path}: "${key}" is missing`);
       return text(words[key]);
     })
-    .replace(/<!-- (opening|concerns|closing) -->/g, (mark) => marks[mark]);
+    .replace(/<!-- (opening|concerns|closing|question) -->/g, (mark) => marks[mark]);
   writeFileSync(out, result);
   const held = concerns.length - live.length;
   console.log(`${path}: ${featured.length} in full, ${rest.length} in the index, ${held} held back`);

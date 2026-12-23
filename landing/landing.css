@@ -53,42 +53,6 @@
   color: var(--paper);
 }
 
-/* Three messages and no answer */
-.thread {
-  margin: 0;
-}
-
-.thread ol {
-  display: grid;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.thread .when {
-  display: block;
-  margin-bottom: 0.5rem;
-  color: var(--paper-muted);
-  font: 500 0.8125rem / 1.5 var(--mono);
-}
-
-.thread li p {
-  width: fit-content;
-  margin: 0;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
-  background: var(--paper-ink);
-  color: var(--paper);
-  line-height: 1.45;
-}
-
-.thread .unanswered {
-  margin: 1.5rem 0 0;
-  color: var(--paper-accent);
-  font: 600 0.8125rem / 1.5 var(--mono);
-}
-
 .index {
   padding-block: clamp(3.5rem, 8vw, 6.5rem);
   scroll-margin-top: 4.25rem;
@@ -273,6 +237,52 @@
   font: 400 clamp(2.5rem, 6.4vw, 4.75rem) / 1 var(--serif);
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* The headline that answers the messages at the top of the page */
+.closing .asked {
+  width: fit-content;
+  margin: 0 0 1rem auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid #9b8874;
+  border-radius: 1rem 1rem 0.25rem;
+  line-height: 1.45;
+}
+
+.asked span {
+  margin-right: 0.5rem;
+  color: var(--paper-muted);
+}
+
+.closing .reply {
+  position: relative;
+  width: fit-content;
+  padding: 0.35em 0.5em 0.42em;
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+  background: var(--paper-ink);
+  color: var(--paper);
+  font-size: clamp(2.25rem, 5.6vw, 4.25rem);
+}
+
+.reply > span {
+  display: block;
+}
+
+.reply > .typing-reply {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.18em;
+  padding-left: 0.6em;
+  opacity: 0;
+}
+
+.typing-reply i {
+  width: 0.17em;
+  height: 0.17em;
+  border-radius: 50%;
+  background: currentcolor;
 }
 
 #joined h3 {

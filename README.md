@@ -69,6 +69,9 @@ One story plays at a time, once, while it is in view; out of view it waits. When
 it is over, one thing in it still moves (`ambient`) until the button stops it.
 Beat lengths are in `LENGTHS`. `cup` in a landing page's data puts a steaming cup
 and that line beside its closing form.
+`count` makes a problem's large figure count up or down when its story ends.
+`asked` shows the opening's last message above the closing headline, which then
+arrives as the reply.
 
 `sindri/index.html` is written by hand, except its header, footer and story. Its
 form is also the one on the landing pages; `sindri/waitlist.js` needs its ids.

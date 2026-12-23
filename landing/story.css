@@ -70,6 +70,14 @@
   color: var(--paper-accent);
 }
 
+/* Drawings with words in them need the width when they stand as stills */
+@media (max-width: 40rem) {
+  .frames li:has(text) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+}
+
 /* Where everything stands in each beat */
 [data-beat="1"] :is(.a, .k, .pen) {
   opacity: var(--o1);
@@ -123,6 +131,11 @@
   stroke-dashoffset: calc(var(--s3) * 1.02);
 }
 
+.frames text {
+  font-family: var(--sans);
+  font-weight: 500;
+}
+
 /* Things grow, turn and flip about their own middle */
 .pop,
 .middle,
@@ -153,7 +166,8 @@
     gap: 0.875rem 1rem;
   }
 
-  .js .frames li {
+  .js .frames li,
+  .js .frames li:has(text) {
     display: contents;
   }
 
@@ -233,6 +247,10 @@
 
   .playing .walk {
     transition-timing-function: linear;
+  }
+
+  .playing .even {
+    transition-timing-function: ease-in-out;
   }
 
   .playing .pen {
@@ -340,6 +358,58 @@
   .resting .float {
     animation: float 4.4s ease-in-out infinite;
   }
+
+  .resting .caret {
+    animation: caret 1.3s steps(1) infinite;
+  }
+
+  .resting .hang {
+    transform-origin: top;
+    animation: hang 4.8s ease-in-out infinite;
+  }
+
+  .playing [data-beat="3"] .typing {
+    animation: typing 900ms ease-in-out calc(var(--i) * 140ms) 5;
+  }
+
+  /* The large figure waits for its story, then lands with the last picture */
+  .story.running:not([data-now="3"]) ~ .figure {
+    opacity: 0;
+  }
+
+  .story.running[data-now="3"] ~ .figure {
+    animation: land 700ms cubic-bezier(0.34, 1.6, 0.64, 1);
+    transform-origin: left;
+  }
+
+  .unread.reply > span:last-child {
+    opacity: 0;
+  }
+
+  .reply.arriving {
+    animation: land 500ms cubic-bezier(0.34, 1.6, 0.64, 1);
+    transform-origin: left bottom;
+  }
+
+  .reply.arriving > .typing-reply {
+    animation: typed-out 1500ms linear;
+  }
+
+  .reply.arriving i {
+    animation: typing 500ms ease-in-out calc(var(--i, 0) * 1ms) 3;
+  }
+
+  .reply.arriving i:nth-child(2) {
+    --i: 120;
+  }
+
+  .reply.arriving i:nth-child(3) {
+    --i: 240;
+  }
+
+  .reply.arriving > span:last-child {
+    animation: appear-late 1750ms ease-out backwards;
+  }
 }
 
 /* The cup beside the form */
@@ -442,6 +512,48 @@ button.cup {
   100% {
     opacity: 0.2;
     transform: translateY(-6px);
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes hang {
+  25% {
+    transform: rotate(1.6deg);
+  }
+  75% {
+    transform: rotate(-1.6deg);
+  }
+}
+
+@keyframes typing {
+  35% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes typed-out {
+  0%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes appear-late {
+  0%,
+  84% {
+    opacity: 0;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
   }
 }
 
@@ -786,5 +898,80 @@ button.cup {
   26%,
   100% {
     transform: translate(84px, 76px);
+  }
+}
+
+/* Thursday: three dots, a long think, and nothing */
+@keyframes give-up {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  33%,
+  70% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The slow one sits on the engine until the others are done */
+@keyframes slow-slip {
+  0%,
+  33% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Sunday night, Monday night, Tuesday night */
+@keyframes nights {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  16% {
+    opacity: 1;
+  }
+  22%,
+  38% {
+    opacity: 0;
+  }
+  44%,
+  56% {
+    opacity: 1;
+  }
+  62%,
+  78% {
+    opacity: 0;
+  }
+  84%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes last-night {
+  0% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
   }
 }

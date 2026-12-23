@@ -5,7 +5,8 @@
 // Anything that changes is wrapped in one of these. Lists hold one value per beat.
 //   a(states, drawing)     moves from beat to beat: o opacity, t transform,
 //                          d delay and ms length in milliseconds, p distance
-//                          along `path`; ease "pop" overshoots, "walk" is even
+//                          along `path`; ease "pop" overshoots, "walk" is
+//                          steady, "even" keeps pace with a line being drawn
 //   pen(d, colour, width)  a line that draws itself on
 //   k(states, drawing)     o and t hold still in each beat; the keyframes named
 //                          in k (see story.css) carry it from one to the next
@@ -25,9 +26,17 @@ const DAWN = "#e6b47c";
 const INK = "#251b14";
 const RED = "#ef8a62";
 const DONE = "#934019";
+const MUTED = "#c3b4a4";
 
 // Milliseconds for each beat
-const LENGTHS = { evening: [3000, 4500, 3600], night: [2400, 5800, 3800] };
+const LENGTHS = {
+  evening: [3000, 4500, 3600],
+  night: [2400, 5800, 3800],
+  thread: [2200, 3800, 5000],
+  bugs: [2200, 6800, 3200],
+  roadmap: [2400, 6800, 3400],
+  buyer: [2600, 4600, 4200],
+};
 const LENGTH = [2600, 5600, 3400];
 
 const vars = (name, values, none) => [0, 1, 2].map((i) => `--${name}${i + 1}:${values?.[i] ?? none}`);
@@ -106,6 +115,11 @@ const stars = (points) => line(points.map(([x, y]) => `M${x} ${y}h.1`).join(""),
 const moon = (x, y) => `<path d="M${x} ${y}a26 26 0 1 1-28-36a21 21 0 0 0 28 36Z" fill="${CREAM}"/>`;
 const sun = (x, y) =>
   `${dot(x, y, 24, AMBER)}${line(`M${x} ${y - 36}v-10M${x + 26} ${y - 26}l7-7M${x - 26} ${y - 26}l-7-7M${x + 36} ${y}h10M${x - 36} ${y}h-10`, AMBER, 4)}`;
+
+// Words inside a drawing. The line under it has to make sense without them.
+const say = (x, y, words, size = 22, fill = CREAM, more = "") =>
+  `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${more}>${words}</text>`;
+const caret = (x, y, stroke) => ambient("caret", line(`M${x} ${y}v26`, stroke, 3));
 
 const svg = (h, inner, top = 0) =>
   `<svg viewBox="0 ${top} 560 ${h - top}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect y="${top}" width="560" height="${h - top}" fill="${ROOM}"/>${inner}</svg>`;
@@ -343,6 +357,156 @@ const scenes = {
       ${arrive([0, 0, 1], [0, 0, 1600], ambient("float", `${box(438, 84, 104, 46, CREAM, 8)}<path d="M484 128l10 14 10-14Z" fill="${CREAM}"/>${line("M458 107h22", BROWN, 6)}${pen(tickPath(514, 107), DONE, 6, { on: [0, 0, 1], d: [0, 0, 1800] })}`))}`,
       64,
     ),
+
+  // Four polite messages, and somebody who nearly replies
+  thread: () => {
+    const row = (y, day, words, width, beat, d) => {
+      const on = [0, 1, 2].map((i) => (i >= beat ? 1 : 0));
+      const delay = [0, 1, 2].map((i) => (i === beat ? d : 0));
+      return `${a({ o: on, d: delay, ms: 300 }, say(32, y + 34, day, 20, MUTED))}${arrive(on, delay, `<path d="M${168 + 16} ${y}h${width - 32}a16 16 0 0 1 16 16v20a16 16 0 0 1-16 16h${32 - width}a12 12 0 0 1-12-12v-24a16 16 0 0 1 12-16Z" fill="${CREAM}"/>${say(190, y + 34, words, 22, INK)}`)}`;
+    };
+    return svg(
+      460,
+      `${row(36, "Monday", "Any news on the sign-in bug?", 344, 0, 300)}
+      ${row(116, "Tuesday", "The customer is asking again.", 344, 1, 300)}
+      ${row(196, "Wednesday", "Just checking you saw this.", 330, 1, 2000)}
+      ${row(276, "Thursday", "Any update?", 164, 2, 300)}
+      ${arrive([0, 0, 1], [0, 0, 1300], box(168, 368, 136, 56, PANEL, 16, edge(BROWN, 3)))}
+      ${k({ o: [0, 0, 0], k: ["none", "none", "give-up"] }, [0, 1, 2].map((i) => `<g class="typing" style="--i:${i}">${dot(208 + i * 28, 396, 7, CREAM)}</g>`).join(""))}
+      ${a({ o: [0, 0, 1], d: [0, 0, 4300], ms: 200 }, caret(192, 383, AMBER))}`,
+    );
+  },
+
+  // Six recorded errors in, six ticked changes out; the fourth takes its time
+  bugs: () => {
+    const slip = `${box(0, 0, 62, 44, CREAM, 4)}<path d="M18 11l11 20H7Z" fill="${RED}"/>${line("M38 17h14M38 28h14", BROWN, 4)}`;
+    const start = (i) => 300 + i * 420;
+    const back = (i) => (i === 3 ? 5300 : start(i) + 1300);
+    const cell = (i) => [412 + (i % 2) * 70, 292 - Math.floor(i / 2) * 52];
+    const place = [0, 1, 2, 4, 5, 3];
+    return svg(
+      400,
+      `${line("M0 372H560", BROWN, 5)}
+      ${line("M24 340H172M40 340v30M156 340v30", CREAM, 6)}${line("M400 340H548M416 340v30M532 340v30", CREAM, 6)}
+      ${[0, 1, 2, 3, 4, 5]
+        .map((i) => {
+          const from = move(30 + (i % 2) * 70, 188 + Math.floor(i / 2) * 50);
+          return a(
+            { o: [1, 0, 0], t: [from, move(255, 262), move(255, 262)], d: [0, start(i), 0], ms: 700 },
+            slip,
+          );
+        })
+        .join("")}
+      ${line("M236 340H328M248 340v30M316 340v30", CREAM, 5)}${engine(236, 244)}
+      ${k({ o: [0, 0, 0], k: ["none", "slow-slip", "none"] }, at(251, 196, slip))}
+      ${place
+        .map((i, slot) => {
+          const [x, y] = cell(slot);
+          return a(
+            { o: [0, 1, 1], t: [move(262, 270), move(x, y), move(x, y)], d: [0, back(i), 0], ms: 620, ease: "pop" },
+            `${box(0, 0, 62, 44, CREAM, 4)}${pen(tickPath(19, 23, 0.8), DONE, 5, { d: [0, back(i) + 420, 0], ms: 260 })}${line("M38 17h14M38 28h14", BROWN, 4)}`,
+          );
+        })
+        .join("")}
+      ${arrive([0, 0, 1], [0, 0, 400], `${dot(282, 44, 5, BROWN)}${ambient("hang", `${line("M282 46L236 78M282 46l46 32", BROWN, 4)}${box(226, 76, 112, 118, CREAM, 6)}<path d="M226 82a6 6 0 0 1 6-6h100a6 6 0 0 1 6 6v24H226Z" fill="${RUST}"/>${say(282, 148, "9", 44, INK, 'text-anchor="middle"')}${say(282, 178, "December", 18, INK, 'text-anchor="middle"')}`)}`)}`,
+    );
+  },
+
+  // Three nights go by; the list fills and the chairs stay empty
+  roadmap: (id) => {
+    const days = ["Sun", "Mon", "Tue", "Wed"];
+    return svg(
+      400,
+      `<clipPath id="${id}"><rect x="34" y="40" width="196" height="146" rx="4"/></clipPath>
+      ${a({ o: [0, 0, 1], ms: 1600 }, `${box(0, 0, 560, 400, WARM, 0)}<path d="M34 186H230L380 372H184Z" fill="${DAWN}" opacity=".12"/>`)}
+      <g clip-path="url(#${id})">${box(34, 40, 196, 146, DAWN, 0)}
+      ${a({ o: [1, 0, 0], ms: 900 }, `${box(34, 40, 196, 146, DUSK, 0)}${dot(92, 172, 24, AMBER)}`)}
+      ${k({ o: [0, 1, 0], k: ["none", "nights", "last-night"] }, `${box(34, 40, 196, 146, NIGHT, 0)}${stars([[58, 66], [98, 98], [150, 60], [118, 156], [206, 140]])}${moon(196, 96)}`)}
+      ${a({ o: [0, 0, 1], t: [move(0, 80), move(0, 80), move(0)], ms: 1500 }, `${dot(182, 104, 24, "#fff6e6")}${ambient("breathe", line("M182 68v-10M208 78l7-7M156 78l-7-7M218 104h10M146 104h-10", "#fff6e6", 4))}`)}</g>
+      <rect x="34" y="40" width="196" height="146" rx="4" ${edge()}/>${line("M132 40V186", CREAM, 4)}
+      ${days.map((day, i) => say(52 + i * 53, 220, day, 20, MUTED, 'text-anchor="middle"')).join("")}
+      ${a({ t: [move(0), move(140), move(159)], ms: 6600, ease: "walk" }, line("M36 232h32", AMBER, 5))}
+      ${box(276, 40, 252, 162, PANEL, 8, edge(CREAM, 4))}
+      ${Array.from({ length: 15 }, (_, i) => {
+        const [x, y] = [292 + (i % 5) * 45, 56 + Math.floor(i / 5) * 45];
+        const last = i === 14;
+        const on = [0, last ? 0 : 1, 1];
+        const d = [0, last ? 0 : 200 + i * 450, last ? 900 : 0];
+        return `${box(x, y, 38, 38, ROOM, 4, edge(BROWN, 3))}${arrive(on, d, box(x, y, 38, 38, AMBER, 4), 300)}${pen(tickPath(x + 19, y + 19, 0.8), INK, 5, { on, d: d.map((n) => n + 120), ms: 220 })}`;
+      }).join("")}
+      ${line("M0 372H560", BROWN, 5)}
+      ${[0, 1, 2, 3].map((i) => `${box(118 + i * 88, 262, 60, 66, BROWN, 18)}${line(`M${148 + i * 88} 330v38`, BROWN, 6)}`).join("")}
+      ${line("M84 322H476M112 322v48M448 322v48", CREAM, 7)}`,
+    );
+  },
+
+  // An empty box on a buyer's form, and a record that can go in it
+  buyer: () =>
+    svg(
+      400,
+      `${line("M0 372H560", BROWN, 5)}
+      ${box(28, 36, 292, 300, CREAM, 8)}${line("M52 64h96", "#cdbfae", 7)}
+      ${say(52, 112, "How quickly do you patch?", 21, INK)}
+      ${box(50, 134, 248, 176, "#fffaf0", 6, edge("#9b8874", 3))}
+      ${a({ o: [1, 0.5, 0], ms: 300 }, say(174, 244, "?", 64, RUST, 'text-anchor="middle"'))}
+      ${a({ o: [0, 0, 1], d: [0, 0, 300], ms: 400 }, say(68, 170, "2 December 2026", 20, INK))}
+      ${["Asked", "Changed", "Tests ran"].map((words, i) => `${a({ o: [0, 0, 1], d: [0, 0, 900 + i * 750], ms: 300 }, say(100, 210 + i * 36, words, 20, INK))}${pen(tickPath(78, 203 + i * 36, 0.8), DONE, 5, { on: [0, 0, 1], d: [0, 0, 1050 + i * 750], ms: 260 })}`).join("")}
+      ${a({ o: [0, 0, 1], d: [0, 0, 2900], ms: 200 }, caret(196, 262, DONE))}
+      ${dot(444, 118, 66, PANEL, edge(CREAM, 5))}
+      ${pen("M444 86A32 32 0 0 1 462.4 91.8", AMBER, 64, { d: [0, 500, 0], ms: 3000 }).replace("<path ", '<path stroke-linecap="butt" ')}
+      ${line("M444 62v8M500 118h-8M444 174v-8M388 118h8", CREAM, 4)}
+      <g transform="translate(444 118)">${a({ t: ["rotate(0deg)", "rotate(35deg)", "rotate(35deg)"], d: [0, 500, 0], ms: 3000, ease: "even" }, line("M0 0V-46", CREAM, 5))}</g>${dot(444, 118, 6, CREAM)}
+      ${line("M342 342H546M356 342v28M532 342v28", CREAM, 5)}${engine(348, 246)}
+      ${a({ o: [0, 1, 1], t: [move(-60), move(0), move(0)], d: [0, 3300, 0], ms: 500, ease: "pop" }, at(452, 284, `${box(0, 0, 88, 54, CREAM, 5)}${line("M36 18h38M36 34h28", BROWN, 5)}<path d="M18 40V18M10 26l8-9 8 9" stroke="${DONE}" stroke-width="5"/>`))}`,
+    ),
+
+  // Thirty-one warnings; two of them are put in front of a person
+  flaw: () => {
+    const kept = [12, 21];
+    const spot = (i) => [58 + (i % 8) * 36, 92 + Math.floor(i / 8) * 46];
+    let turn = 0;
+    return svg(
+      400,
+      `${line("M0 372H560", BROWN, 5)}${box(26, 58, 316, 206, PANEL, 10)}
+      ${Array.from({ length: 31 }, (_, i) => {
+        if (kept.includes(i)) return "";
+        const [x, y] = spot(i);
+        const d = [0, 400 + turn++ * 150, 0];
+        return `${a({ o: [1, 0, 0], d, ms: 200 }, dot(x, y, 10, RED))}${ticked(x, y, AMBER, 0.85, 5, [0, 1, 1], d)}`;
+      }).join("")}
+      ${line("M126 338H244M140 338v32M230 338v32", CREAM, 5)}<g transform="translate(149 272) scale(.72)">${engine(0, 0)}</g>
+      ${arrive([0, 0, 1], [0, 0, 300], `${box(366, 58, 168, 112, CREAM, 8)}<path d="M438 168l12 16 12-16Z" fill="${CREAM}"/>${line("M414 92h96M414 134h76", BROWN, 6)}`)}
+      ${kept
+        .map((i, n) => {
+          const [x, y] = spot(i);
+          return a({ t: [move(x, y), move(x, y), move(392, 92 + n * 42)], d: [0, 0, 700 + n * 250], ms: 800 }, `${a({ o: [1, 1, 0], d: [0, 0, 700] }, dot(0, 0, 10, RED))}${a({ o: [0, 0, 1], d: [0, 0, 500] }, ambient("breathe", dot(0, 0, 11, RUST)))}`);
+        })
+        .join("")}
+      ${a({ t: [move(610, 370), move(610, 370), move(450, 370)], d: [0, 0, 100], ms: 1100, ease: "walk" }, walking({ steps: [0, 0, 4], d: [0, 0, 100], ms: [0, 0, 1100] }, person()))}`,
+    );
+  },
+
+  // The same engine at two gates: one opens on passed tests, one for a person
+  control: () => {
+    // A finished change rides to its gate, and through it when the gate is open
+    const lane = (y, through, d) =>
+      `${line(`M126 ${y}H548`, CREAM, 6)}${a({ t: through, d, ms: 1000 }, a({ o: [0, 1, 1], t: [move(140, y), move(270, y), move(270, y)], d: [0, 600, 0], ms: 900 }, change(0, -42, 0.52)))}`;
+    const gate = (y, turns, d) =>
+      `${line(`M352 ${y - 4}v-60`, CREAM, 8)}<g transform="translate(352 ${y - 58})">${a({ t: turns, d, ms: 600 }, `${box(-10, -7, 104, 14, AMBER, 3)}${line("M18-7l-8 14M42-7l-8 14M66-7l-8 14M88-7l-8 14", INK, 5)}`)}</g>`;
+    const tested = (y) =>
+      `${box(276, y - 112, 48, 40, PANEL, 8, edge(CREAM, 4))}${ticked(300, y - 92, AMBER, 0.9, 5, [0, 1, 1], [0, 1900, 0])}`;
+    const up = "rotate(-72deg)";
+    return svg(
+      400,
+      `${lane(176, ["none", "none", move(142)], [0, 0, 1900])}
+      ${lane(362, ["none", move(180), move(180)], [0, 3400, 0])}
+      ${line("M78 216V176H130M78 300V362H130", CREAM, 6)}${engine(32, 214)}
+      ${ambient("breathe", tested(176))}${tested(362)}
+      ${gate(176, ["none", "none", up], [0, 0, 1200])}
+      ${gate(362, ["none", up, up], [0, 2700, 0])}
+      ${a({ t: [move(620, 173), move(620, 173), move(508, 173)], d: [0, 0, 100], ms: 850, ease: "walk" }, walking({ steps: [0, 0, 3], d: [0, 0, 100], ms: [0, 0, 850] }, `<g transform="scale(.86)">${person()}${pen("M-22-72l-34-34", RUST, 14, { on: [0, 0, 1], d: [0, 0, 950], ms: 250 })}</g>`))}`,
+    );
+  },
 };
 
 // The cup from the first story, on its own
@@ -351,6 +515,9 @@ export const cup = () =>
 
 let count = 0;
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Someone answers at last: the message above the closing headline
+export const typing = () => `<span class="typing-reply" aria-hidden="true"><i></i><i></i><i></i></span>`;
 
 export function story({ scene, beats, caption }) {
   if (!scenes[scene]) throw new Error(`no scene called "${scene}"`);
