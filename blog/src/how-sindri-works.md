@@ -16,9 +16,11 @@ Sindri takes that job off the queue. You describe what you need, and it brings b
 
 Tokdio builds Sindri, and we call it a software factory because that is how it behaves. Work goes in at one end, passes through the same steps every time, and comes out finished at the other. This page shows you how it works and what stays in your hands.
 
-## Three jobs it takes off your hands
+## Four jobs it takes off your hands
 
 **Bugs.** An error in your product becomes a task with the details already in it. Sindri makes the error happen again, finds the cause and prepares the fix. Read more in [Your customers find the bugs before you do](/blog/your-customers-find-the-bugs-first/).
+
+**Broken builds.** When one change breaks the shared version of your product, everyone waits. Sindri notices, rules out a false alarm and prepares the repair. Read more in [One broken change, and your whole team is waiting](/blog/one-broken-change-stops-everyone/).
 
 **Security updates.** Sindri finds the parts of your product with published flaws, updates them and repairs whatever the update breaks. Read more in [Security updates should not wait for a quiet week](/blog/security-updates-that-do-not-wait/).
 
