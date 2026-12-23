@@ -30,23 +30,19 @@
     <link rel="stylesheet" href="../blog/blog.css" />
     <link rel="stylesheet" href="../sindri/sindri.css" />
     <link rel="stylesheet" href="../landing/landing.css" />
+    <link rel="stylesheet" href="../landing/story.css" />
+    <script>
+      // Everything reads without scripts. This class is taken off again if the
+      // stories cannot run, and the stills come back.
+      document.documentElement.classList.add("js");
+    </script>
   </head>
 
   <body class="landing">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="wrap" aria-label="Primary navigation">
-        <a href="../" aria-label="Tokdio home">
-          <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
-        </a>
-        <div class="nav-links">
-          <a class="home-link" href="../">Home</a>
-          <a href="../blog/">Blog</a>
-          <a class="button" href="#early-access">Get early access</a>
-        </div>
-      </nav>
-    </header>
+    <!-- site:header -->
+    <!-- /site:header -->
 
     <main id="main">
       <section class="band" aria-labelledby="title">
@@ -142,12 +138,12 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
-        <a href="../">Tokdio home</a>
-      </div>
-    </footer>
+    <!-- site:footer -->
+    <!-- /site:footer -->
+    <script
+      src="../landing/story.js"
+      onerror="document.documentElement.classList.remove('js')"
+    ></script>
     <script src="../source.js"></script>
     <script>
       // A sign-up here is credited to this page, wherever the visitor came from

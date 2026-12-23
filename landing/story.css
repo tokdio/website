@@ -1,0 +1,155 @@
+/* Stories: three stills in a column, or one drawing that plays through them.
+   The values come from landing/stories.mjs. */
+.story {
+  margin: 0;
+}
+
+.frames {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frames li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.frames svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.frames p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.story-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.story-end figcaption {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.story-end button {
+  display: none;
+  flex: none;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 0.9375rem / 1.4 var(--sans);
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.band .story-end button {
+  color: var(--paper-accent);
+}
+
+[data-beat="1"] .a {
+  opacity: var(--o1);
+  transform: var(--t1);
+  transition-delay: var(--d1);
+}
+
+[data-beat="2"] .a {
+  opacity: var(--o2);
+  transform: var(--t2);
+  transition-delay: var(--d2);
+}
+
+[data-beat="3"] .a {
+  opacity: var(--o3);
+  transform: var(--t3);
+  transition-delay: var(--d3);
+}
+
+[data-beat="1"] .along {
+  offset-distance: var(--p1);
+}
+
+[data-beat="2"] .along {
+  offset-distance: var(--p2);
+}
+
+[data-beat="3"] .along {
+  offset-distance: var(--p3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .frames {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.875rem 1rem;
+  }
+
+  .js .frames li {
+    display: contents;
+  }
+
+  .js .frames svg {
+    grid-column: 1 / -1;
+  }
+
+  .js .frames li + li svg {
+    display: none;
+  }
+
+  .js .frames p {
+    padding-top: 0.625rem;
+    border-top: 3px solid rgb(128 112 98 / 0.45);
+    transition: border-color 250ms ease-out;
+  }
+
+  .js .story[data-now="1"] li:nth-child(1) p,
+  .js .story[data-now="2"] li:nth-child(2) p,
+  .js .story[data-now="3"] li:nth-child(3) p {
+    border-top-color: var(--accent);
+  }
+
+  .js .band .story[data-now="1"] li:nth-child(1) p,
+  .js .band .story[data-now="2"] li:nth-child(2) p,
+  .js .band .story[data-now="3"] li:nth-child(3) p {
+    border-top-color: var(--paper-accent);
+  }
+
+  .js .story-end button {
+    display: block;
+  }
+
+  .js .playing .a {
+    transition-property: opacity, transform, offset-distance;
+    transition-duration: var(--ms);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .js .playing [data-beat="1"] .blink {
+    animation: blink 400ms steps(2, jump-none) 6 alternate;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.1;
+  }
+}

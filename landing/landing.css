@@ -143,33 +143,9 @@
   font-size: clamp(3.25rem, 7vw, 5.5rem);
 }
 
-/* A drawing above its result; the sides swap from one concern to the next */
-.art {
+/* A story above its result; the sides swap from one concern to the next */
+.featured .story {
   margin-bottom: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--panel);
-}
-
-.art svg,
-.scene svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.scene {
-  margin: 0;
-}
-
-.scene svg {
-  border-radius: 0.75rem;
-}
-
-.scene figcaption {
-  margin-top: 1rem;
-  color: var(--paper-muted);
-  font-size: 0.875rem;
 }
 
 .closing h3 {
@@ -376,12 +352,5 @@
 
   .detail {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  }
-}
-
-/* The longer button label needs the room on the narrowest phones */
-@media (max-width: 22.5rem) {
-  .landing .nav-links a:not(.button) {
-    display: none;
   }
 }

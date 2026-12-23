@@ -41,20 +41,24 @@
   <body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- site:header -->
     <header class="site-header">
-      <nav class="wrap" aria-label="Primary navigation">
-        <a href="#top" aria-label="Tokdio home">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="./" aria-label="Tokdio home">
           <img src="assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
         </a>
-        <div class="nav-links">
-          <a class="wide-only" href="#offers">What we do</a>
-          <a class="wide-only" href="#proof">Results</a>
-          <a class="wide-only" href="#people">Who we are</a>
-          <a class="blog-link" href="blog/">Blog</a>
-          <a class="button" href="#mission-brief">Book a readiness audit</a>
-        </div>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="software-founders/">Software founders</a></li>
+          <li><a href="solo-developers/">Solo developers</a></li>
+          <li><a href="sindri/">Early access</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+        <a class="button" href="#mission-brief">Book a readiness audit</a>
+        <button type="button" class="menu" popovertarget="site-links">Menu</button>
       </nav>
     </header>
+    <!-- /site:header -->
 
     <main id="main">
       <section class="band hero" id="top" aria-labelledby="title">
@@ -507,18 +511,22 @@ end</code></pre>
       </section>
     </main>
 
+    <!-- site:footer -->
     <footer class="site-footer">
-      <div class="wrap">
-        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
-        <div class="footer-links">
-          <a href="software-founders/">Software founders</a>
-          <a href="solo-developers/">Solo developers</a>
-          <a href="sindri/">Sindri early access</a>
-          <a href="blog/">Blog</a>
-          <a href="#top">Back to top</a>
-        </div>
-      </div>
+      <nav class="wrap" aria-label="Footer">
+        <p><strong>tokdio</strong> Humans set direction. Crews keep it moving.</p>
+        <ul>
+          <li><a href="./" aria-current="page">Home</a></li>
+          <li><a href="software-founders/">Software founders</a></li>
+          <li><a href="solo-developers/">Solo developers</a></li>
+          <li><a href="sindri/">Early access</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="#mission-brief">Book a readiness audit</a></li>
+          <li><a href="mailto:mission@tokdio.com">mission@tokdio.com</a></li>
+        </ul>
+      </nav>
     </footer>
+    <!-- /site:footer -->
     <script src="source.js"></script>
     <script src="home/home.js" onerror="document.documentElement.classList.remove('js')"></script>
   </body>

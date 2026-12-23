@@ -44,18 +44,24 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- site:header -->
     <header class="site-header">
-      <nav class="wrap" aria-label="Primary navigation">
-        <a href="../../" aria-label="Tokdio home">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
           <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
         </a>
-        <div class="nav-links">
-          <a class="home-link" href="../../">Home</a>
-          <a href="../" aria-current="page">Blog</a>
-          <a class="button" href="../../sindri/">Get early access</a>
-        </div>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+        <button type="button" class="menu" popovertarget="site-links">Menu</button>
       </nav>
     </header>
+    <!-- /site:header -->
 
     <main id="main">
       <header class="band">
@@ -258,12 +264,22 @@
       </article>
     </main>
 
+    <!-- site:footer -->
     <footer class="site-footer">
-      <div class="wrap">
-        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
-        <a href="../">All posts</a>
-      </div>
+      <nav class="wrap" aria-label="Footer">
+        <p><strong>tokdio</strong> Humans set direction. Crews keep it moving.</p>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="../../#mission-brief">Book a readiness audit</a></li>
+          <li><a href="mailto:mission@tokdio.com">mission@tokdio.com</a></li>
+        </ul>
+      </nav>
     </footer>
+    <!-- /site:footer -->
     <script src="../../source.js"></script>
   </body>
 </html>

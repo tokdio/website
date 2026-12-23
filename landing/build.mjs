@@ -1,18 +1,21 @@
 // Renders the landing pages: each <page>/page.json, through page.template.html,
-// into <page>/index.html. opening.html is the picture beside the headline.
+// into <page>/index.html. The picture beside the headline is opening.html, or the
+// story named under "opening". Run site/build.mjs instead: it does this and then
+// puts the shared header and footer in.
 //   node landing/build.mjs                         every page
 //   node landing/build.mjs page.json output.html   one page from other data
 // A new problem is one entry under "concerns". Its status decides what is said:
 //   proven    done on a real product; needs a figure and a result
 //   unproven  built and tested only; carries a line that says so, never a result
 //   idea      never rendered
-// "art" names a decorative drawing in the page's art folder.
+// "scene" names a story in stories.mjs, and "beats" are the three lines under it.
 // Up to FULL_UP_TO problems, every one is told in full. Beyond that, the ones
 // marked "featured" stay in full and the rest become an index by theme, one line
 // each. The gap keeps the index from ever appearing with only a few lines in it.
 // The data files are served with the site: keep private links out of them.
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { story as drawing } from "./stories.mjs";
 
 const PAGES = ["software-founders", "solo-developers"];
 const FULL_UP_TO = 8;
@@ -52,9 +55,6 @@ function render(path, data, out) {
     if (c.post && !c.link) fail("a post needs link text");
   }
 
-  const drawing = (name) =>
-    readFileSync(new URL(`art/${name}.svg`, folder), "utf8").trim().replace(/\n\s*/g, "");
-
   const story = (c, pad) =>
     [
       "<div>",
@@ -64,7 +64,7 @@ function render(path, data, out) {
         : []),
       "</div>",
       '<div class="result">',
-      ...(c.art ? [`  <div class="art" aria-hidden="true">${drawing(c.art)}</div>`] : []),
+      ...(c.scene ? [drawing(c)] : []),
       ...(c.status === "proven"
         ? [`  <p class="figure">${text(c.figure)}</p>`, `  <p>${text(c.result)}</p>`]
         : [`  <p>${UNPROVEN}</p>`]),
@@ -74,7 +74,7 @@ function render(path, data, out) {
       .join("\n");
 
   const full = (c) => `
-          <article class="featured${c.art ? " drawn" : ""}" id="${c.id}">
+          <article class="featured${c.scene ? " drawn" : ""}" id="${c.id}">
             <h3>${text(c.line)}</h3>
   ${story(c, "          ")}
           </article>`;
@@ -124,7 +124,9 @@ function render(path, data, out) {
       : []),
   ].join("\n            ");
   const marks = {
-    "<!-- opening -->": readFileSync(new URL("opening.html", folder), "utf8").trim(),
+    "<!-- opening -->": page.opening
+      ? drawing(page.opening)
+      : readFileSync(new URL("opening.html", folder), "utf8").trim(),
     "<!-- concerns -->": html.trim(),
     "<!-- closing -->": closing,
   };

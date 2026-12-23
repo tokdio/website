@@ -1,10 +1,10 @@
 {
   "h1": "You are one person. The backlog has not noticed.",
-  "description": "The tests, the updates, last night’s bug. Things developers mutter, and a factory for the work you should not be doing by hand.",
-  "summary": "Things developers mutter, and a factory for the work you should not be doing by hand.",
-  "lede": "The updates, the unreliable test, last night’s bug. We built a factory for the work a good developer shouldn’t be doing by hand. The interesting part stays yours.",
-  "more": "See what other developers mutter",
-  "heading": "Things developers mutter",
+  "description": "The updates, the unreliable test, last night’s bug. What your day could be if somebody else did the part you do by hand.",
+  "summary": "What your day could be if somebody else did the part you do by hand.",
+  "lede": "You do the updates, chase the unreliable test and fix last night’s bug. If any day is left, you write the thing you sat down to write. We built a factory for the first part.",
+  "more": "See what your night could look like",
+  "heading": "You will recognise this day",
   "also": "Also muttered",
   "closing": "What would you hand over first?",
   "invitation": [
@@ -31,79 +31,119 @@
       "theme": "Your evenings",
       "status": "proven",
       "featured": true,
-      "art": "night",
-      "line": "How do I keep working after I’ve gone to bed?",
+      "line": "It is past midnight and you are still at the desk.",
       "detail": [
-        "You don’t. You close the laptop. The work, on the other hand, has no bedtime.",
-        "Agree something properly in the evening and our factory can build it overnight, run your tests and leave you a finished change to read with your coffee. If it fails, it says so, which is more than most of us manage at that hour."
+        "You said “one more hour” at nine. The plan is clear, none of it is difficult, and it is all standing between you and your bed.",
+        "You could agree the plan, leave the desk and let the factory build it. It runs your tests and leaves you a finished change to read with your coffee. If it fails, it says so, which is more than most of us manage at that hour."
       ],
       "figure": "01:09 to 07:06",
-      "result": "one night in December, on a game of our own. An agreed plan became a finished change with every check passing. Nobody touched it in between."
+      "result": "one night in December, on a game of our own. An agreed plan became a finished change with every check passing. Nobody touched it in between.",
+      "beats": [
+        "You stay up to finish it.",
+        "Or you go to bed, and it gets built.",
+        "You read it with your coffee."
+      ],
+      "scene": "night"
     },
     {
       "id": "ten-times",
       "theme": "Your craft",
       "status": "proven",
       "featured": true,
-      "art": "chores",
-      "line": "How do I become a 10x engineer?",
+      "line": "You are good at the hard part. You spent today on the easy part.",
       "detail": [
-        "We wouldn’t know, and we are wary of anyone who gives you a number. We can only take away the work that was never going to make you better at yours.",
-        "The dependency bump. The small fix you have been stepping over since spring. Our factory takes each one from the request to a tested change, and you read it as you would a colleague’s."
+        "You bumped a dependency. You fixed the small thing you had been stepping over since spring. None of it made you better at your work, and all of it had to be done.",
+        "You could hand those over. The factory takes each one from the request to a tested change, and you read it as you would a colleague’s. It will not make you a 10x engineer. It might give you your afternoon back."
       ],
       "figure": "Under 6 min",
-      "result": "from asking for a security check on our own online store product to an update ready for review. Its automated checks passed a few minutes later."
+      "result": "from asking for a security check on our own online store product to an update ready for review. Its automated checks passed a few minutes later.",
+      "beats": [
+        "Small jobs stand between you and the idea.",
+        "The factory takes them, one at a time.",
+        "Now you have room to think."
+      ],
+      "scene": "chores"
     },
     {
       "id": "break",
       "theme": "Your evenings",
       "status": "proven",
-      "art": "break",
-      "line": "I took a break. The work waited for me, all of it.",
+      "line": "You took a week off. Your work took it off too.",
       "detail": [
-        "Take the break anyway. Work will happily break you if you let it, and it does not send flowers.",
-        "Leave our factory a list, in the order you want it done. When one item is finished and merged, it picks up the next. You are allowed to be out."
+        "You come back rested, open the laptop, and by eleven you need another week. Everything waited for you, in the same place and the same order.",
+        "You could leave a list instead, in the order you want it done. When one item is finished and merged, the factory picks up the next. You are allowed to be out."
       ],
       "figure": "8 min",
-      "result": "between one feature being merged in our own code quality product and work starting on the next. Nobody pressed anything."
+      "result": "between one feature being merged in our own code quality product and work starting on the next. Nobody pressed anything.",
+      "beats": [
+        "You leave a list.",
+        "You are out. One is done, the next begins.",
+        "You come back to finished work."
+      ],
+      "scene": "break"
     },
     {
       "id": "meetings",
       "theme": "Your day",
       "status": "proven",
-      "art": "meetings",
-      "line": "Four meetings today. I wrote eleven lines.",
+      "line": "You had four meetings today. You wrote eleven lines.",
       "detail": [
-        "It cannot attend for you. We did ask.",
-        "It can use the hour, though. Hand it an error on your way in. It works in its own copy of the code, so nothing on your machine is half-finished when you come out."
+        "The error arrived just before the second one. You thought about it all through the third, and nobody noticed.",
+        "You could hand it over on your way in. The factory works in its own copy of the code, so nothing on your machine is half-finished when you come out. It cannot attend for you. We did ask."
       ],
       "figure": "13 min",
-      "result": "from picking up a live error in our own leave management product to a full answer. The fix was already in, it had the tests to show it, and so it changed nothing."
+      "result": "from picking up a live error in our own leave management product to a full answer. The fix was already in, it had the tests to show it, and so it changed nothing.",
+      "beats": [
+        "An error arrives. So does your meeting.",
+        "You talk. The factory works on it.",
+        "You come out to an answer."
+      ],
+      "scene": "meetings"
     },
     {
       "id": "flaky",
       "theme": "Your craft",
       "status": "proven",
       "featured": true,
-      "art": "flaky",
-      "line": "The build is red. Run it again, it’ll be green.",
+      "line": "The build is red. You run it again. Now it is green.",
       "detail": [
-        "Most codebases have a test that everybody has learned to ignore. You know the one.",
-        "Ask our factory why. It goes looking for the cause, and its own opinion of the result counts for nothing. Your tests decide, as they would for anyone else."
+        "You know which test it is. You have known for months. Every time, you press the button again and think a little less of yourself.",
+        "The factory could go and find out why. It looks for the cause, and its own opinion of the result counts for nothing. Your tests decide, as they would for anyone else."
       ],
       "figure": "2",
-      "result": "unreliable tests in our own CRM product, both traced to a cause and fixed in about an hour. No check was skipped or loosened."
+      "result": "unreliable tests in our own CRM product, both traced to a cause and fixed in about an hour. No check was skipped or loosened.",
+      "beats": [
+        "You press the button and hope.",
+        "The factory looks for the cause.",
+        "Green means green again."
+      ],
+      "scene": "flaky"
     },
     {
       "id": "loops",
       "theme": "Your tools",
       "status": "unproven",
-      "art": "loops",
-      "line": "I automated it once. Now I maintain the automation.",
+      "line": "You automated it once. Now you look after the automation.",
       "detail": [
-        "Our factory runs on loops: what starts a job, what it reads, where it must stop and ask you. They are plain files in a repository you own, so you can write your own.",
+        "The script saved you an hour a week. Then it broke, and you have been its carer ever since.",
+        "You could write down three things instead: what starts the job, what it reads, and where it must stop and ask you. Our factory runs on loops like that. They are plain files in a repository you own.",
         "Within reason. Today a loop may build straight away, or write a plan and wait for your approval first. It refuses any other shape, and says which part it refused."
-      ]
+      ],
+      "beats": [
+        "You mend the thing that saves you time.",
+        "You write down where it starts and stops.",
+        "It runs, then stops and asks you."
+      ],
+      "scene": "loops"
     }
-  ]
+  ],
+  "opening": {
+    "scene": "evening",
+    "beats": [
+      "You agree the plan and get up.",
+      "The work carries on without you.",
+      "A finished change is waiting."
+    ],
+    "caption": "An empty chair, and rightly so. This is what your night could be."
+  }
 }

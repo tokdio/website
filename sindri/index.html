@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#171411" />
     <meta
       name="description"
-      content="Bugs fixed, security updates applied, planned features built. Sindri takes the work from problem to finished change, and you approve it. Join the waiting list for early access."
+      content="Bugs fixed, security updates applied, planned features built. A factory takes the work from request to tested change, and you decide what counts. Join the waiting list for early access."
     />
     <title>Sindri: early access | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/sindri/" />
@@ -29,55 +29,297 @@
     />
     <link rel="stylesheet" href="../blog/blog.css" />
     <link rel="stylesheet" href="sindri.css" />
+    <link rel="stylesheet" href="../landing/landing.css" />
+    <link rel="stylesheet" href="../landing/story.css" />
+    <script>
+      // Everything reads without scripts. This class is taken off again if the
+      // stories cannot run, and the stills come back.
+      document.documentElement.classList.add("js");
+    </script>
   </head>
 
-  <body>
+  <body class="landing">
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- site:header -->
     <header class="site-header">
-      <nav class="wrap" aria-label="Primary navigation">
-        <a href="../" aria-label="Tokdio home">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../" aria-label="Tokdio home">
           <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
         </a>
-        <div class="nav-links">
-          <a class="home-link" href="../">Home</a>
-          <a href="../blog/">Blog</a>
-          <a class="button" href="#waitlist">Get early access</a>
-        </div>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../">Home</a></li>
+          <li><a href="../software-founders/">Software founders</a></li>
+          <li><a href="../solo-developers/">Solo developers</a></li>
+          <li><a href="../sindri/" aria-current="page">Early access</a></li>
+          <li><a href="../blog/">Blog</a></li>
+        </ul>
+        <a class="button" href="../#mission-brief">Book a readiness audit</a>
+        <button type="button" class="menu" popovertarget="site-links">Menu</button>
       </nav>
     </header>
+    <!-- /site:header -->
 
     <main id="main">
       <section class="band" aria-labelledby="title">
-        <div class="wrap waitlist">
+        <div class="wrap opening">
           <div>
-            <p class="kicker">Sindri, the software factory by Tokdio</p>
             <h1 id="title">Your software backlog, handled.</h1>
             <p class="lede">
-              Bugs get fixed. Security updates get applied. Planned features get built. Sindri takes
-              each one from problem to finished change, your own tests judge the result, and you
-              approve what ships.
+              You ask for a fix, an update or a feature you have agreed. It comes back as a finished
+              change that has passed your own tests. You decide what happens next.
             </p>
-            <dl class="proof">
-              <div>
-                <dt>280</dt>
-                <dd>
-                  merged changes in 23 days, across 15 of our own codebases. 24 of them went into a
-                  product we had it build a second time, to measure it
-                </dd>
-              </div>
-              <div>
-                <dt>Under 3 days</dt>
-                <dd>to build, test and merge 15 planned features in one product</dd>
-              </div>
-              <div>
-                <dt>Under 6 minutes</dt>
-                <dd>from asking for a security check on our online store product to an update ready for review</dd>
-              </div>
-            </dl>
+            <div class="opening-actions">
+              <a class="ask" href="#early-access">Get early access</a>
+              <a href="#proof">See what it has done</a>
+            </div>
+          </div>
+          <!-- site:story {"scene": "job", "beats": ["You ask for one thing.", "It gets built. Your tests judge it.", "You read it and decide."], "caption": "One job, from your side of the desk."} -->
+<figure class="story">
+  <ol class="frames">
+  <li><svg data-beat="1" viewBox="0 64 560 336" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="400" fill="#201c18"/><path d="M0 372H560" stroke="#6b5747" stroke-width="5" /><path d="M178 330H424M196 330v40M406 330v40" stroke="#f6f0e5" stroke-width="6" /><g transform="translate(196 232)"><g transform="translate(0 0)"><rect x="0" y="0" width="92" height="92" rx="10" fill="#ffbb68" /><path d="M46 22v48M22 46h48M29 29l34 34M63 29l-34 34" stroke="#251b14" stroke-width="5" /><circle cx="46" cy="46" r="9" fill="#251b14" /></g></g><path d="M330 326V214a34 34 0 0 1 68 0V326" stroke="#f6f0e5" stroke-width="8" /><rect x="312" y="128" width="104" height="42" rx="8" fill="#2b241e" stroke="#f6f0e5" stroke-width="4"/><g class="a" style="--o1:0;--o2:1;--o3:0.5;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:2300ms;--d3:0ms;--ms:250ms"><path d="M335 142l14 14M349 142l-14 14" stroke="#ef8a62" stroke-width="6" /></g><g class="a" style="--o1:0;--o2:1;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:4100ms;--d3:0ms;--ms:250ms"><path d="M376.1 149l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#ffbb68" stroke-width="6" /></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:translate(0px,0px);--t2:translate(112px,44px);--t3:translate(112px,44px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><rect x="112" y="196" width="62" height="78" rx="4" fill="#f6f0e5" /><path d="M124 216h36M124 234h28M124 252h34" stroke="#6b5747" stroke-width="5" /></g><g class="a" style="--o1:0;--o2:1;--o3:0;--t1:translate(0px,0px);--t2:translate(92px,0px);--t3:translate(92px,0px);--d1:0ms;--d2:1300ms;--d3:0ms;--ms:900ms"><g transform="translate(222 286)"><g transform="scale(0.5)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:translate(-90px,0px);--t2:translate(-90px,0px);--t3:translate(0px,0px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><path d="M434 306H552M446 306v64M540 306v64" stroke="#f6f0e5" stroke-width="5" /><g transform="translate(442 238)"><g transform="scale(0.82)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:0ms;--ms:600ms"><path d="M51 324v46M73 324v46" stroke="#6b5747" stroke-width="11" /><circle cx="62" cy="240" r="20" fill="#f6f0e5" /><path d="M32 326V298a30 30 0 0 1 60 0v28Z" fill="#c8693a"/><path d="M86 304l34-22" stroke="#c8693a" stroke-width="14" /></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:700ms;--ms:600ms"><circle cx="492" cy="176" r="20" fill="#f6f0e5" /><path d="M462 234a30 30 0 0 1 60 0Z" fill="#c8693a"/><rect x="438" y="84" width="104" height="46" rx="8" fill="#f6f0e5" /><path d="M484 128l10 14 10-14Z" fill="#f6f0e5"/><path d="M458 107h22" stroke="#6b5747" stroke-width="6" /><path d="M505 107l6 7 12-14" stroke="#934019" stroke-width="6" /></g></svg><p>You ask for one thing.</p></li>
+  <li><svg data-beat="2" viewBox="0 64 560 336" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="400" fill="#201c18"/><path d="M0 372H560" stroke="#6b5747" stroke-width="5" /><path d="M178 330H424M196 330v40M406 330v40" stroke="#f6f0e5" stroke-width="6" /><g transform="translate(196 232)"><g transform="translate(0 0)"><rect x="0" y="0" width="92" height="92" rx="10" fill="#ffbb68" /><path d="M46 22v48M22 46h48M29 29l34 34M63 29l-34 34" stroke="#251b14" stroke-width="5" /><circle cx="46" cy="46" r="9" fill="#251b14" /></g></g><path d="M330 326V214a34 34 0 0 1 68 0V326" stroke="#f6f0e5" stroke-width="8" /><rect x="312" y="128" width="104" height="42" rx="8" fill="#2b241e" stroke="#f6f0e5" stroke-width="4"/><g class="a" style="--o1:0;--o2:1;--o3:0.5;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:2300ms;--d3:0ms;--ms:250ms"><path d="M335 142l14 14M349 142l-14 14" stroke="#ef8a62" stroke-width="6" /></g><g class="a" style="--o1:0;--o2:1;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:4100ms;--d3:0ms;--ms:250ms"><path d="M376.1 149l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#ffbb68" stroke-width="6" /></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:translate(0px,0px);--t2:translate(112px,44px);--t3:translate(112px,44px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><rect x="112" y="196" width="62" height="78" rx="4" fill="#f6f0e5" /><path d="M124 216h36M124 234h28M124 252h34" stroke="#6b5747" stroke-width="5" /></g><g class="a" style="--o1:0;--o2:1;--o3:0;--t1:translate(0px,0px);--t2:translate(92px,0px);--t3:translate(92px,0px);--d1:0ms;--d2:1300ms;--d3:0ms;--ms:900ms"><g transform="translate(222 286)"><g transform="scale(0.5)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:translate(-90px,0px);--t2:translate(-90px,0px);--t3:translate(0px,0px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><path d="M434 306H552M446 306v64M540 306v64" stroke="#f6f0e5" stroke-width="5" /><g transform="translate(442 238)"><g transform="scale(0.82)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:0ms;--ms:600ms"><path d="M51 324v46M73 324v46" stroke="#6b5747" stroke-width="11" /><circle cx="62" cy="240" r="20" fill="#f6f0e5" /><path d="M32 326V298a30 30 0 0 1 60 0v28Z" fill="#c8693a"/><path d="M86 304l34-22" stroke="#c8693a" stroke-width="14" /></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:700ms;--ms:600ms"><circle cx="492" cy="176" r="20" fill="#f6f0e5" /><path d="M462 234a30 30 0 0 1 60 0Z" fill="#c8693a"/><rect x="438" y="84" width="104" height="46" rx="8" fill="#f6f0e5" /><path d="M484 128l10 14 10-14Z" fill="#f6f0e5"/><path d="M458 107h22" stroke="#6b5747" stroke-width="6" /><path d="M505 107l6 7 12-14" stroke="#934019" stroke-width="6" /></g></svg><p>It gets built. Your tests judge it.</p></li>
+  <li><svg data-beat="3" viewBox="0 64 560 336" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="400" fill="#201c18"/><path d="M0 372H560" stroke="#6b5747" stroke-width="5" /><path d="M178 330H424M196 330v40M406 330v40" stroke="#f6f0e5" stroke-width="6" /><g transform="translate(196 232)"><g transform="translate(0 0)"><rect x="0" y="0" width="92" height="92" rx="10" fill="#ffbb68" /><path d="M46 22v48M22 46h48M29 29l34 34M63 29l-34 34" stroke="#251b14" stroke-width="5" /><circle cx="46" cy="46" r="9" fill="#251b14" /></g></g><path d="M330 326V214a34 34 0 0 1 68 0V326" stroke="#f6f0e5" stroke-width="8" /><rect x="312" y="128" width="104" height="42" rx="8" fill="#2b241e" stroke="#f6f0e5" stroke-width="4"/><g class="a" style="--o1:0;--o2:1;--o3:0.5;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:2300ms;--d3:0ms;--ms:250ms"><path d="M335 142l14 14M349 142l-14 14" stroke="#ef8a62" stroke-width="6" /></g><g class="a" style="--o1:0;--o2:1;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:4100ms;--d3:0ms;--ms:250ms"><path d="M376.1 149l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#ffbb68" stroke-width="6" /></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:translate(0px,0px);--t2:translate(112px,44px);--t3:translate(112px,44px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><rect x="112" y="196" width="62" height="78" rx="4" fill="#f6f0e5" /><path d="M124 216h36M124 234h28M124 252h34" stroke="#6b5747" stroke-width="5" /></g><g class="a" style="--o1:0;--o2:1;--o3:0;--t1:translate(0px,0px);--t2:translate(92px,0px);--t3:translate(92px,0px);--d1:0ms;--d2:1300ms;--d3:0ms;--ms:900ms"><g transform="translate(222 286)"><g transform="scale(0.5)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:translate(-90px,0px);--t2:translate(-90px,0px);--t3:translate(0px,0px);--d1:0ms;--d2:0ms;--d3:0ms;--ms:900ms"><path d="M434 306H552M446 306v64M540 306v64" stroke="#f6f0e5" stroke-width="5" /><g transform="translate(442 238)"><g transform="scale(0.82)"><rect x="0" y="0" width="118" height="72" rx="5" fill="#f6f0e5" /><path d="M46 20h54M46 36h40M46 52h48" stroke="#6b5747" stroke-width="5" /><path d="M14.1 36l6.6000000000000005 7.700000000000001 13.200000000000001-15.400000000000002" stroke="#934019" stroke-width="6" /></g></g></g><g class="a" style="--o1:1;--o2:0;--o3:0;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:0ms;--ms:600ms"><path d="M51 324v46M73 324v46" stroke="#6b5747" stroke-width="11" /><circle cx="62" cy="240" r="20" fill="#f6f0e5" /><path d="M32 326V298a30 30 0 0 1 60 0v28Z" fill="#c8693a"/><path d="M86 304l34-22" stroke="#c8693a" stroke-width="14" /></g><g class="a" style="--o1:0;--o2:0;--o3:1;--t1:none;--t2:none;--t3:none;--d1:0ms;--d2:0ms;--d3:700ms;--ms:600ms"><circle cx="492" cy="176" r="20" fill="#f6f0e5" /><path d="M462 234a30 30 0 0 1 60 0Z" fill="#c8693a"/><rect x="438" y="84" width="104" height="46" rx="8" fill="#f6f0e5" /><path d="M484 128l10 14 10-14Z" fill="#f6f0e5"/><path d="M458 107h22" stroke="#6b5747" stroke-width="6" /><path d="M505 107l6 7 12-14" stroke="#934019" stroke-width="6" /></g></svg><p>You read it and decide.</p></li>
+  </ol>
+  <div class="story-end"><figcaption>One job, from your side of the desk.</figcaption><button type="button">Pause</button></div>
+</figure>
+          <!-- /site:story -->
+        </div>
+      </section>
+
+      <section class="wrap index" aria-labelledby="pain-title">
+        <h2 id="pain-title">Nothing on your list is difficult</h2>
+        <ul class="waiting">
+          <li>
+            <p>The error was recorded on Tuesday.</p>
+            <span>Everybody has seen it. Everybody assumed that somebody else had it.</span>
+          </li>
+          <li>
+            <p>The update is one line.</p>
+            <span>It has waited a month, in case the one line turns out to be a week.</span>
+          </li>
+          <li>
+            <p>The feature was agreed in October.</p>
+            <span>Everybody still agrees. That has been the whole of the progress.</span>
+          </li>
+        </ul>
+        <p class="turn">
+          You have decided all of it already. It is only waiting for somebody with a free afternoon,
+          and you have not met one of those for some time.
+        </p>
+      </section>
+
+      <section class="wrap index" aria-labelledby="change-title">
+        <h2 id="change-title">What changes for you</h2>
+        <dl class="changes">
+          <div>
+            <dt>You stop asking where it is</dt>
+            <dd>
+              Every job has a record: what was asked, what happened at each step, how it ended. You
+              can read it at midnight without waking anybody.
+            </dd>
+          </div>
+          <div>
+            <dt>You read finished work</dt>
+            <dd>
+              What reaches you has already been through your tests. If they fail, it goes back for a
+              limited number of corrections. If it still fails, you are told so.
+            </dd>
+          </div>
+          <div>
+            <dt>You answer questions once</dt>
+            <dd>
+              When only you can decide something, it stops and asks in writing. It does not guess,
+              and it does not book a meeting.
+            </dd>
+          </div>
+          <div>
+            <dt>You get to the interesting part</dt>
+            <dd>
+              Somebody still has to work out what to build, and why. That was always the good bit,
+              and it stays with you.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="wrap index" id="control" aria-labelledby="control-title">
+        <h2 id="control-title">It does as much as you allow</h2>
+        <p class="turn">
+          You choose a level for each codebase. A prototype and a payroll system have not earned the
+          same trust.
+        </p>
+        <ol class="levels">
+          <li>
+            <h3>Only proposes</h3>
+            <p>It tells you what it would do, and changes nothing.</p>
+          </li>
+          <li>
+            <h3>Prepares</h3>
+            <p>It does the work, and you approve every change. Most main products belong here.</p>
+          </li>
+          <li>
+            <h3>Perseveres</h3>
+            <p>The same, and if an outside service fails in mid-job, it waits and carries on.</p>
+          </li>
+          <li>
+            <h3>Merges</h3>
+            <p>It merges a change itself once your tests pass on that exact change.</p>
+          </li>
+        </ol>
+        <ul class="limits">
+          <li><strong>It cannot promote itself.</strong> It can read the setting and cannot change it.</li>
+          <li>
+            <strong>Some doors stay shut.</strong> How your product is tested and released, and where
+            its passwords live: it never merges a change to those by itself. You can add to that list.
+          </li>
+          <li>
+            <strong>Work it starts by itself ends with a person.</strong> You can let live errors start
+            a job. Somebody still merges the result.
+          </li>
+        </ul>
+        <p class="more"><a href="../blog/how-sindri-works/">How it works, in full</a></p>
+      </section>
+
+      <section class="band" id="proof" aria-labelledby="proof-title">
+        <div class="wrap">
+          <h2 id="proof-title">We are our own first customer</h2>
+          <p class="lede">Every result here is from a product or tool of our own. We are not an easy client.</p>
+          <dl class="results">
+            <div>
+              <dt>280</dt>
+              <dd>
+                merged changes across 15 of our own codebases, from 1 to 23&nbsp;December 2026. Of
+                those, 115 improved the factory itself, and 24 went into a product we had it build a
+                second time, to measure it.
+                <a href="../blog/how-sindri-works/#what-it-has-done-for-our-own-products">The full account</a>
+              </dd>
+            </div>
+            <div>
+              <dt>15</dt>
+              <dd>
+                planned features in our code quality product, built, tested and merged in under three
+                days.
+                <a href="../blog/your-roadmap-is-stuck-behind-your-team/">How a list moves</a>
+              </dd>
+            </div>
+            <div>
+              <dt>6</dt>
+              <dd>
+                live errors in our leave management product, fixed and merged in one day. Five took
+                under 45 minutes. The sixth took 89.
+                <a href="../blog/your-customers-find-the-bugs-first/">The six errors</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Under 6&nbsp;min</dt>
+              <dd>
+                from asking for a security check on our online store product to an update ready for
+                review. A person merged it.
+                <a href="../blog/security-updates-that-do-not-wait/">What it found</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="wrap index" aria-labelledby="who-title">
+        <h2 id="who-title">Which of these is you?</h2>
+        <div class="doors">
+          <a href="../software-founders/">
+            <span class="quote">You asked on Monday. It is now Thursday.</span>
+            <span>For people who run a software company</span>
+          </a>
+          <a href="../solo-developers/">
+            <span class="quote">You are one person. The backlog has not noticed.</span>
+            <span>For developers who are the whole department</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap index asks" id="needs" aria-labelledby="needs-title">
+        <h2 id="needs-title">What it asks of you</h2>
+        <ul>
+          <li>
+            <strong>Tests that run on every change.</strong> They are the judge, so they need to be
+            worth listening to. If yours are not, start there.
+          </li>
+          <li>
+            <strong>A computer you can leave running.</strong> Ours are a few ordinary Macs. It also
+            needs Docker, or something that behaves like it.
+          </li>
+          <li>
+            <strong>Your own Git server.</strong> Today that means Forgejo. GitHub repositories can
+            sit beside it, and there a person always merges.
+          </li>
+          <li>
+            <strong>An account with an AI provider.</strong> Yours, not ours. You choose the model for
+            each codebase.
+          </li>
+          <li>
+            <strong>A clear decision.</strong> A sentence or two for a fix, a written plan for a
+            feature. It is good at building and no use at all at guessing.
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap index asks" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Fair questions</h2>
+        <div>
+          <details class="concern">
+            <summary><h3>Does our code leave the building?</h3></summary>
+            <p>
+              It runs on computers you control, and your code stays there. The AI model you pick reads
+              the code it is working on, through the provider you choose. If you run a model on your
+              own equipment, it can use that.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>What if the AI is wrong and very sure of itself?</h3></summary>
+            <p>
+              Its confidence carries no weight. The change has to pass the same automated tests your
+              own work has to pass, and it cannot skip or overrule them. Tests only check what
+              somebody thought to write down, so keep anything that touches money with a person.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>Can it break the live product?</h3></summary>
+            <p>
+              It does not run releases. Going live follows the process you already have. If merging a
+              change starts a release in your company, think about that before you let it merge.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>May I see the plan before it starts?</h3></summary>
+            <p>
+              Yes. You can ask for a written plan first, then approve it, send it back or stop. That
+              step is new: so far it has run from start to finish only on a test codebase of ours.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>Who else is using it?</h3></summary>
+            <p>
+              So far, us. Nobody else has set it up yet, which is why there is a list and not a
+              download button.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>What does it cost, and when will I hear?</h3></summary>
+            <p>
+              We have not published a price or a date, and we would rather say so than invent one.
+              Joining the list commits you to nothing.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="band closing" id="early-access" aria-labelledby="closing-title">
+        <div class="wrap waitlist">
+          <div>
+            <h2 id="closing-title">What has waited longest?</h2>
             <p class="lede">
-              It runs on your own machines and answers to your own tests.
-              <a href="../blog/how-sindri-works/">See how it works</a>.
+              Its name is Sindri, and it is not open to the public. There is, however, a list. Tell us
+              which problem you want solved first, and that decides where we begin with you.
             </p>
           </div>
 
@@ -137,7 +379,7 @@
               </noscript>
             </form>
             <div id="joined" tabindex="-1" hidden>
-              <h2>You’re in line.</h2>
+              <h3>You’re in line.</h3>
               <p>
                 We’ll write to <strong id="joined-email"></strong> when your place is ready.
               </p>
@@ -148,12 +390,26 @@
       </section>
     </main>
 
+    <!-- site:footer -->
     <footer class="site-footer">
-      <div class="wrap">
-        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
-        <a href="../">Tokdio home</a>
-      </div>
+      <nav class="wrap" aria-label="Footer">
+        <p><strong>tokdio</strong> Humans set direction. Crews keep it moving.</p>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../software-founders/">Software founders</a></li>
+          <li><a href="../solo-developers/">Solo developers</a></li>
+          <li><a href="../sindri/" aria-current="page">Early access</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../#mission-brief">Book a readiness audit</a></li>
+          <li><a href="mailto:mission@tokdio.com">mission@tokdio.com</a></li>
+        </ul>
+      </nav>
     </footer>
+    <!-- /site:footer -->
+    <script
+      src="../landing/story.js"
+      onerror="document.documentElement.classList.remove('js')"
+    ></script>
     <script src="../source.js"></script>
     <script src="waitlist.js"></script>
   </body>

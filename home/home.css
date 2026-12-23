@@ -2,31 +2,6 @@
    form fields from sindri/sindri.css. Everything is readable without scripts:
    rules under .js arrange the interactive version. */
 
-/* Stand-ins with the same proportions, so the page does not move when the real
-   fonts arrive */
-@font-face {
-  font-family: "Serif stand-in";
-  src: local("Times New Roman");
-  size-adjust: 83%;
-  ascent-override: 119%;
-  descent-override: 37%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: "Sans stand-in";
-  src: local("Arial");
-  size-adjust: 102%;
-  ascent-override: 95%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-}
-
-:root {
-  --serif: "Instrument Serif", "Serif stand-in", Georgia, serif;
-  --sans: "Instrument Sans", "Sans stand-in", system-ui, sans-serif;
-}
-
 .home {
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --slip: #fffaf1;
@@ -67,12 +42,6 @@ html:not(.js) #brief,
 
 .part + .part {
   padding-top: clamp(1rem, 3vw, 2.5rem);
-}
-
-.site-header nav > a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
 }
 
 /* Buttons */
@@ -659,45 +628,6 @@ html:not(.js) #brief,
   margin: 3rem 0 0;
 }
 
-.doors {
-  display: grid;
-  gap: 1rem;
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-
-.doors a {
-  display: grid;
-  align-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: 0.75rem;
-  background: var(--paper-ink);
-  color: var(--paper);
-  text-decoration: none;
-  transition: background-color 150ms ease-out;
-}
-
-.band .doors a,
-.band .doors a:hover {
-  color: var(--paper);
-}
-
-.doors a:hover {
-  background: var(--paper-accent);
-}
-
-.doors a > span:last-child {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-}
-
-.quote {
-  max-width: 16ch;
-  font: 400 clamp(2rem, 4vw, 3.25rem) / 1.02 var(--serif);
-  text-wrap: balance;
-}
-
 /* People */
 .person-lead {
   display: grid;
@@ -999,28 +929,12 @@ legend span {
   border: 2px solid #a11d12;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
-
 .home .site-footer {
   margin-top: 0;
 }
 
 @media (min-width: 40rem) {
   .checks {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .doors {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1110,18 +1024,6 @@ legend span {
 
   .closing > .wrap {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 52rem) {
-  .nav-links .wide-only {
-    display: none;
-  }
-}
-
-@media (max-width: 22.5rem) {
-  .nav-links .blog-link {
-    display: none;
   }
 }
 
