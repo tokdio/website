@@ -125,6 +125,6 @@ Pick one job that your team has agreed on and nobody has had time to do.
 
 That is the job we want to hear about. Early access opens through the waiting list, and what you tell us decides where we begin with you.
 
-For technical readers, the documentation is at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/), where these four levels are called L0 to L3. Sindri comes under the PolyForm Shield 1.0.0 licence: you may run it and change it, and you may not sell it or a service built on it. We share it through early access.
+For technical readers, the documentation is at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/), where these four levels are called L0 to L3. Sindri comes under the PolyForm Shield 1.0.0 licence: you may use it and change it, for yourself or in your company. You may not use it to offer a product that competes with it, or with a product we offer using it. We share it through early access.
 
 **[Join the waiting list for early access](/sindri/)**, and tell us which problem you want solved first.
