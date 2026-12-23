@@ -4,7 +4,7 @@ description: "CVE volume passed 72,000 in nine months of 2026 and mean time to e
 slug: "ai-made-attackers-faster"
 date: "2026-12-02"
 dateDisplay: "2 December 2026"
-lastUpdated: "2026-12-02"
+lastUpdated: "2026-12-24"
 readingTime: "13 min read"
 author: "Prakash Poudel"
 tags: ["vulnerability management", "software supply chain", "AI agents", "software factory", "DevSecOps"]
@@ -13,6 +13,8 @@ tags: ["vulnerability management", "software supply chain", "AI agents", "softwa
 In the first nine months of 2026, the CVE Program published 72,812 vulnerability records. The whole of 2025 produced 48,244. In 2005 the annual figure was 6,708. Meanwhile, the median time to fully resolve a known-exploited flaw is 43 days. Attackers don't wait 43 days. Some don't wait for the patch.
 
 This post is the plan we built for our own products, and a record of what broke when we tested it. You'll get the numbers, the architecture, the guardrails, and the part most teams skip: rollback.
+
+It is written for technical readers. If you run the company rather than the servers, start with [Security updates should not wait for a quiet week](/blog/security-updates-that-do-not-wait/).
 
 > **Key Takeaways**
 > - Vulnerability exploitation now starts 31% of breaches, the top entry point (Verizon, 2026 DBIR).
@@ -136,7 +138,7 @@ AI earns its place on the rest. The upgrade breaks a test. The only fix is a maj
 
 ### Automated merges, with rules in front of the AI
 
-Here's the pattern we designed. It isn't live yet. The AI doesn't merge. It casts a vote, as a commit status on one exact commit. Branch protection requires that vote plus green CI. The platform does the merge.
+Here's the pattern we designed for dependency updates. It isn't live on our application repositories yet. The AI doesn't merge. It casts a vote, as a commit status on one exact commit. Branch protection requires that vote plus green CI. The platform does the merge.
 
 Before any model is asked, deterministic rules run:
 
@@ -167,7 +169,7 @@ We learned that the direct way. Before trusting any of this, we had independent 
 
 We also found the scanner we rely on prints a valid, empty-looking result when its database is missing. The only clue is the exit code. And our own refresh job could re-stamp an old database as fresh. A two-month-old dataset reported "no matches" on a lockfile with 82 real findings.
 
-Fixes for every one of those are in progress. The idea survived the review. What changed is our order of work: test the guardrails as hard as an attacker would, then switch on the merge.
+We have since closed the wrong-approval paths in the reviewer's source. The idea survived the review. What changed is our order of work: test the guardrails as hard as an attacker would, then switch on the merge.
 
 ## Merge permission is not production access
 
@@ -175,7 +177,7 @@ Google's 2025 DORA report, ["State of AI-assisted Software Development"](https:/
 
 Humans are slow at exactly the wrong steps. Noticing an advisory, working out whether it applies, finding the fixed version, checking the changelog: each step waits on someone's attention, and the queue keeps growing. Give that work to machines. Hand people a finished analysis and a tested fix to review.
 
-And be precise about what "merge" grants. In the design we've built and reviewed as source, which isn't live yet:
+And be precise about what "merge" grants. In the design we've built and reviewed as source, which isn't live on our application repositories yet:
 
 - The reviewing agent would hold no server credentials.
 - It couldn't approve a change to CI, deploy or secrets configuration. Those go to a human.
@@ -251,17 +253,17 @@ The value of the factory framing is inspection. A crew that writes code quickly 
 
 That's how Tokdio is organised. Each mission moves through institutions that own outcomes. **Aegis** owns Build, Verify and Release. The vulnerability pipeline in this post is designed as Aegis work: a signal arrives, a fix is prepared, evidence is attached, and the decision is meant to be recorded where the operator can see it, in Olympus.
 
-Where are we today?
+Where are we today? As of 24 December 2026:
 
-- Built and reviewed as source: the offline advisory database, the multi-project scanner intake, and the pull-request reviewer with the five outcomes above.
-- In progress: fixes for every finding our independent review reproduced.
-- Not yet switched on: unattended merges on application repositories. Each one will start in report-only mode, where the reviewer records what it would have decided and a human still merges.
+- **In use:** our software factory prepares security updates when we ask for them, and brings them back tested. One was [ready for review in 5 minutes and 51 seconds](/blog/security-updates-that-do-not-wait/). On codebases where we allow it, the factory also merges its own changes once every required check has passed on that exact commit.
+- **Built:** the offline advisory database, the multi-project scanner intake, and the pull-request reviewer with the five outcomes above. The reviewer is set up for two infrastructure repositories, for routine version updates only.
+- **Not yet switched on:** advisory-driven dependency updates that merge unattended on application repositories. Each repository will start in report-only mode, where the reviewer records what it would have decided and a human still merges.
 
-We'd rather publish that status than a cleaner story. If the reviewer and the human agree for long enough, it earns the vote.
+If the reviewer and the human agree for long enough, it earns the vote.
 
 You can see how a mission moves through each institution on the [Tokdio home page](https://www.tokdio.com/).
 
-**Want this for your product?** [Build a mission brief](https://www.tokdio.com/#mission-brief) with the outcome you want, the evidence you have, and the decision that must stay human.
+**Want this for your product?** [Join the waiting list for early access](/sindri/), and tell us which problem you want solved first.
 
 ## Frequently Asked Questions
 

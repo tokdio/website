@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const src = join(dirname(fileURLToPath(import.meta.url)), "src");
 const C = { ink: "#171411", line: "#57504a", muted: "#b5aea8", strong: "#ffffff", accent: "#ffbb68", paper: "#f6f0e5" };
 const WHO = {
-  sindri: { fill: C.accent, ink: C.ink, stroke: C.accent, name: "Sindri" },
+  sindri: { fill: C.accent, ink: C.ink, stroke: C.accent, name: "The factory" },
   you: { fill: C.paper, ink: "#251b14", stroke: C.paper, name: "You" },
   tests: { fill: "none", ink: C.strong, stroke: C.strong, name: "Your own tests" },
   live: { fill: "none", ink: C.muted, stroke: C.line, name: "Your release process" },
@@ -74,13 +74,13 @@ function levels() {
 const say = (steps) => steps.map(([w, s], i) => `${i + 1}. ${s} (${WHO[w].name})`).join(". ");
 const drawn = (steps, ring) => loop(steps, `The loop. ${say(steps)}${ring ? ". Then it takes the next item" : ""}.`, ring);
 const DRAWINGS = {
-  "errors-loop": ["your-customers-find-the-bugs-first", drawn([["sindri", "Error becomes a task"], ["you", "Say go"], ["sindri", "Make it happen again"], ["sindri", "Find the cause"], ["sindri", "Write the fix and a test"], ["tests", "Check everything"], ["you", "Approve"], ["live", "Goes live"]]), "From an error to a fix that is ready to ship. You decide twice."],
-  "errors-proof": ["your-customers-find-the-bugs-first", bars([["Attendance emails", 19.6, "20 min"], ["Request without an account", 19.8, "20 min"], ["Cancellation comment", 43.1, "43 min"], ["Bank accounts page", 28.2, "28 min"], ["Unreadable web address", 22.2, "22 min"]], "Minutes from start to merged fix for five live Leave Balance errors on 9 December 2026: 20, 20, 43, 28 and 22."), "Five live errors in Leave Balance on 9 December 2026, from start to merged fix."],
+  "errors-loop": ["your-customers-find-the-bugs-first", drawn([["sindri", "Error becomes a task"], ["sindri", "Start, if you allow it"], ["sindri", "Make it happen again"], ["sindri", "Find the cause"], ["sindri", "Write the fix and a test"], ["tests", "Check everything"], ["you", "Approve"], ["live", "Goes live"]]), "From an error to a fix that is ready to ship. You decide whether it ships."],
+  "errors-proof": ["your-customers-find-the-bugs-first", bars([["Attendance emails", 19.6, "20 min"], ["Request without an account", 19.8, "20 min"], ["Cancellation comment", 43.1, "43 min"], ["Visits without a sign-in", 88.8, "89 min"], ["Bank accounts page", 28.2, "28 min"], ["Unreadable web address", 22.2, "22 min"]], "Minutes from start to merged fix for six live Leave Balance errors on 9 December 2026: 20, 20, 43, 89, 28 and 22."), "Six live errors in Leave Balance on 9 December 2026, from start to merged fix."],
   "security-loop": ["security-updates-that-do-not-wait", drawn([["you", "Ask for a check"], ["sindri", "Find affected parts"], ["sindri", "Update them"], ["sindri", "Repair what breaks"], ["tests", "Check everything"], ["you", "Approve"]]), "One job from the request to your approval, repairs included."],
   "roadmap-loop": ["your-roadmap-is-stuck-behind-your-team", drawn([["you", "Agree what to build"], ["you", "Put it in order"], ["sindri", "Build the next item"], ["tests", "Check it"], ["you", "Approve, or let it merge"], ["sindri", "Go back for the next one"]], true), "You agree the list once. Then the loop keeps turning."],
   "roadmap-proof": ["your-roadmap-is-stuck-behind-your-team", stairs(), "Aegis, 20 to 23 December 2026. Each dot is a feature built, tested and merged."],
   "job-loop": ["how-sindri-works", drawn([["you", "Describe the job"], ["sindri", "Open a record"], ["sindri", "Take a fresh copy"], ["sindri", "Do the work"], ["tests", "Check it"], ["sindri", "Correct what fails"], ["you", "Approve, or let it merge"]]), "Every job takes this path, in this order."],
-  "levels": ["how-sindri-works", levels(), "You choose a level for each codebase, and Sindri cannot change it."],
+  "levels": ["how-sindri-works", levels(), "You choose a level for each codebase, and the factory cannot change it."],
 };
 for (const [name, [post, [wide, phone], caption]] of Object.entries(DRAWINGS)) {
   const file = join(src, `${post}.md`), text = readFileSync(file, "utf8"), re = new RegExp(`<!-- drawing: ${name} -->[\\s\\S]*?<!-- /drawing -->`);
