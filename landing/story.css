@@ -585,17 +585,17 @@ button.cup {
 @keyframes leave {
   0%,
   20% {
-    transform: translate(132px, 506px) rotate(0deg);
+    transform: translate(132px, 506px);
     animation-timing-function: ease-in-out;
   }
   33%,
   47% {
-    transform: translate(132px, 446px) rotate(0deg);
+    transform: translate(132px, 446px);
     animation-timing-function: linear;
   }
   90%,
   100% {
-    transform: translate(-110px, 446px) rotate(0deg);
+    transform: translate(-110px, 446px);
   }
 }
 
@@ -607,38 +607,6 @@ button.cup {
   30%,
   100% {
     opacity: 1;
-  }
-}
-
-@keyframes arm-out {
-  0%,
-  20% {
-    transform: rotate(33deg);
-  }
-  36%,
-  42% {
-    transform: rotate(74deg);
-  }
-  47%,
-  100% {
-    transform: rotate(62deg);
-  }
-}
-
-@keyframes cup-out {
-  0%,
-  38% {
-    transform: translate(0, 0);
-    animation-timing-function: ease-in-out;
-  }
-  46%,
-  47% {
-    transform: translate(-14px, -50px);
-    animation-timing-function: linear;
-  }
-  90%,
-  100% {
-    transform: translate(-256px, -50px);
   }
 }
 
@@ -670,25 +638,138 @@ button.cup {
 }
 
 /* Morning: in with the cup, sit, set it down, one look closer */
+/* The arm, and whatever is in the hand kept level against it */
+@keyframes arm-out {
+  0%,
+  20% {
+    transform: rotate(33deg);
+  }
+  36%,
+  100% {
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes level-out {
+  0%,
+  20% {
+    transform: rotate(-33deg);
+  }
+  36%,
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+
+@keyframes arm-in {
+  0%,
+  47% {
+    transform: rotate(45deg);
+  }
+  58%,
+  100% {
+    transform: rotate(33deg);
+  }
+}
+
+@keyframes level-in {
+  0%,
+  47% {
+    transform: rotate(-45deg);
+  }
+  58%,
+  100% {
+    transform: rotate(-33deg);
+  }
+}
+
+@keyframes arm-up {
+  0% {
+    transform: rotate(80deg);
+  }
+  8%,
+  48% {
+    transform: rotate(45deg);
+  }
+  56%,
+  100% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes level-up {
+  0% {
+    transform: rotate(-80deg);
+  }
+  8%,
+  48% {
+    transform: rotate(-45deg);
+  }
+  56%,
+  100% {
+    transform: rotate(-20deg);
+  }
+}
+
+/* The arm swings across: the cup goes out in front, and comes in behind */
+@keyframes turn-round {
+  0%,
+  35% {
+    transform: none;
+  }
+  44%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes turn-back {
+  0%,
+  43% {
+    transform: scaleX(-1);
+  }
+  52%,
+  100% {
+    transform: none;
+  }
+}
+
 @keyframes return {
   0%,
   8% {
-    transform: translate(-110px, 446px) rotate(0deg);
+    transform: translate(-110px, 446px);
     animation-timing-function: linear;
   }
   45%,
   47% {
-    transform: translate(132px, 446px) rotate(0deg);
+    transform: translate(132px, 446px);
     animation-timing-function: ease-in-out;
   }
   58%,
+  100% {
+    transform: translate(132px, 506px);
+  }
+}
+
+@keyframes lean-in {
+  0%,
   78% {
-    transform: translate(132px, 506px) rotate(0deg);
-    animation-timing-function: ease-in-out;
+    transform: none;
   }
   90%,
   100% {
-    transform: translate(134px, 507px) rotate(2deg);
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes with-cup {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  18%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -700,34 +781,6 @@ button.cup {
   55%,
   100% {
     opacity: 0;
-  }
-}
-
-@keyframes arm-in {
-  0%,
-  47% {
-    transform: rotate(62deg);
-  }
-  60%,
-  100% {
-    transform: rotate(33deg);
-  }
-}
-
-@keyframes cup-in {
-  0%,
-  8% {
-    transform: translate(-256px, -50px);
-    animation-timing-function: linear;
-  }
-  45%,
-  47% {
-    transform: translate(-14px, -50px);
-    animation-timing-function: ease-in-out;
-  }
-  60%,
-  100% {
-    transform: translate(0, 0);
   }
 }
 
@@ -826,17 +879,6 @@ button.cup {
   7%,
   100% {
     transform: rotate(80deg);
-  }
-}
-
-@keyframes arm-up {
-  0%,
-  50% {
-    transform: rotate(80deg);
-  }
-  62%,
-  100% {
-    transform: rotate(20deg);
   }
 }
 

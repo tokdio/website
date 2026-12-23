@@ -36,13 +36,11 @@ of the links, and "Get early access" is the button inside the product pages.
 `index.html` is written by hand, with `home/home.css` and `home/home.js`. It
 reuses `blog/blog.css` for the colours, type and paper band and
 `sindri/sindri.css` for the form fields. The page reads in full without scripts.
-The enquiry form posts to RecapCRM through
-`sindri/waitlist.js`, the same script as the waiting list. ⚠️ Its form does not
-exist in RecapCRM yet, so sending shows an error with our address. To connect it,
-create and publish the form in `home/enquiry-form.json` in the Tokdio account and
-put its public token in `TOKENS.brief`. The tick box values must match the
-options in that file exactly, or RecapCRM refuses the enquiry. The booking button
-opens Prakash's Google booking page. Keep the `#mission-brief` id: every
+The enquiry form uses `sindri/waitlist.js`, the same script as the waiting list,
+and posts to "Tokdio readiness audit enquiry" (form 6) in RecapCRM's Tokdio
+account. `home/enquiry-form.json` is its definition and `TOKENS.brief` its public
+token. The tick box values must match the options in that file exactly, or
+RecapCRM refuses the enquiry. The booking button opens Prakash's Google booking page. Keep the `#mission-brief` id: every
 page's header and footer link to it. Every figure on the page comes from a
 published post; a new one needs the same.
 

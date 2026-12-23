@@ -2,7 +2,7 @@
 // form. The tokens are public by design: they can only add a submission.
 const TOKENS = {
   waitlist: "eEEnJ1AYyK2v9th_txnJaAmPAp5RBoot",
-  brief: "", // the enquiry form is not in RecapCRM yet; see README.md
+  brief: "0JhZJbzZb75Eoq1Em0F0QXmUmnuNz-6z",
 };
 
 const form = document.querySelector("#waitlist, #brief");

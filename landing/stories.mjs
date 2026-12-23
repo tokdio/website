@@ -93,8 +93,10 @@ const coat = (x, y, h) =>
 const bust = (x, y) => coat(x, y, 86);
 // Both stand on their own origin, the floor between the feet
 const person = () => `${legs(46, 11, 11)}${coat(0, -130, 86)}`;
-const sitter = (legStates, armStates) =>
-  `${k(legStates, legs(122, 13, 12))}${coat(0, -270, 152)}${at(26, -200, k(armStates, line("M0 0H44", RUST, 14)))}`;
+// What is held hangs on the hand: it takes every move of the body and the arm,
+// and "level" turns against the arm to keep it upright.
+const sitter = (legStates, armStates, { held = "", level = {}, lean = {}, turn = {} } = {}) =>
+  `${k(legStates, legs(122, 13, 12))}${k(lean, coat(0, -270, 152))}${k(turn, at(26, -200, k(armStates, `${line("M0 0H44", RUST, 14)}${held && at(44, 0, k(level, held))}`)))}`;
 
 const mugShape = (x, y) =>
   `<path d="M${x} ${y}h30v20a11 11 0 0 1-11 11h-8a11 11 0 0 1-11-11Z" fill="${CREAM}"/>${line(`M${x + 30} ${y + 6}h4a7 7 0 0 1 0 14h-4`, CREAM, 4)}`;
@@ -162,12 +164,16 @@ const scenes = {
         ) + a({ o: [0, 0, 1], t: ["scaleY(0)", "scaleY(0)", "none"], d: [0, 0, 2350], ms: 460, ease: "pop" }, change(268, 259)),
       )}
       ${k(
-        { t: ["translate(132px,506px) rotate(0deg)", "translate(-110px,446px) rotate(0deg)", "translate(134px,507px) rotate(2deg)"], k: ["leave", "none", "return"] },
-        walking(steps, sitter({ o: [0, 1, 0], k: ["legs-out", "none", "legs-in"] }, { t: ["rotate(33deg)", "rotate(62deg)", "rotate(33deg)"], k: ["arm-out", "none", "arm-in"] })),
-      )}
-      ${k(
-        { t: [move(0), move(-256, -50), move(0)], k: ["cup-out", "none", "cup-in"] },
-        walking(steps, `${mugShape(194, 324)}${k({ o: [0, 0, 1] }, steam(194, 324))}`),
+        { t: [move(132, 506), move(-110, 446), move(132, 506)], k: ["leave", "none", "return"] },
+        walking(
+          steps,
+            sitter({ o: [0, 1, 0], k: ["legs-out", "none", "legs-in"] }, { t: ["rotate(33deg)", "rotate(45deg)", "rotate(33deg)"], k: ["arm-out", "none", "arm-in"] }, {
+              held: `${mugShape(-1, -6)}${k({ o: [0, 0, 1] }, steam(-1, -6))}`,
+              level: { t: ["rotate(-33deg)", "rotate(-45deg)", "rotate(-33deg)"], k: ["level-out", "none", "level-in"] },
+              lean: { t: ["none", "none", "rotate(2deg)"], k: ["none", "none", "lean-in"] },
+              turn: { t: ["none", "scaleX(-1)", "none"], k: ["turn-round", "none", "turn-back"] },
+            }),
+        ),
       )}
       ${chair(132, 278, { t: ["none", "scaleX(.8)", "none"], k: ["swivel", "none", "swivel-back"] })}`,
     );
@@ -199,11 +205,13 @@ const scenes = {
           t: ["translate(150px,395px) rotate(0deg) scale(.45)", "translate(450px,188px) rotate(-90deg) scale(.45)", "translate(150px,395px) rotate(0deg) scale(.45)"],
           k: ["none", "to-bed", "from-bed"],
         },
-        walking({ steps: [0, 3, 3], d: [0, 406, 1064], ms: [0, 870, 760] }, sitter({ o: [0, 0, 0], k: ["none", "night-legs-out", "night-legs-in"] }, { t: ["rotate(33deg)", "rotate(80deg)", "rotate(20deg)"], k: ["none", "arm-down", "arm-up"] })),
+        walking({ steps: [0, 3, 3], d: [0, 406, 1064], ms: [0, 870, 760] }, sitter({ o: [0, 0, 0], k: ["none", "night-legs-out", "night-legs-in"] }, { t: ["rotate(33deg)", "rotate(80deg)", "rotate(20deg)"], k: ["none", "arm-down", "arm-up"] }, {
+          held: k({ o: [0, 0, 1], k: ["none", "none", "with-cup"] }, `${mugShape(-4, 11)}${steam(-4, 11)}`),
+          level: { t: ["none", "none", "rotate(-20deg)"], k: ["none", "none", "level-up"] },
+        })),
       )}
       ${k({ about: "from-right", t: ["scaleX(0)", "none", "scaleX(0)"], k: ["none", "blanket-on", "blanket-off"] }, `<path d="M348 208v-20a18 18 0 0 1 18-18h58a18 18 0 0 1 18 18v20Z" fill="#a95530"/>`)}
       ${pen("M360 146h14l-14 14h14", BROWN, 4, { on: [0, 1, 0], d: [0, 2900, 0] })}${pen("M384 118h18l-18 18h18", BROWN, 4, { on: [0, 1, 0], d: [0, 3300, 0] })}
-      ${arrive([0, 0, 1], [0, 0, 2200], at(178, 318, `<g transform="scale(.45)">${mugShape(0, 0)}${steam(0, 0)}</g>`))}
       <g transform="translate(150 243) scale(.45)">${chair(0, 0 + 80, {})}</g>
       ${[[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]
         .map(([c, r], i) =>
@@ -326,14 +334,14 @@ const scenes = {
     return svg(
       400,
       `${line("M0 372H560", BROWN, 5)}
-      ${a({ o: [1, 0, 0] }, `${dot(330, 212, 62, PANEL, `${edge(BROWN, 18)} stroke-dasharray="20 19"`)}${dot(330, 212, 46, PANEL)}${cross(330, 212, RED, 2, 9)}${line("M406 128l18-18M424 168h24M380 104l4-26", RED, 6)}<g class="wrench">${line("M190 262l66-34", CREAM, 9)}${dot(262, 224, 13, "none", `${edge(CREAM, 7)} stroke-dasharray="54 28"`)}</g>`)}
+      ${a({ o: [1, 0, 0] }, `${dot(330, 212, 62, PANEL, `${edge(BROWN, 18)} stroke-dasharray="20 19"`)}${dot(330, 212, 46, PANEL)}${cross(330, 212, RED, 2, 9)}${line("M406 128l18-18M424 168h24M380 104l4-26", RED, 6)}`)}
       ${pen(track, BROWN, 6, { d: [0, 500, 0], ms: 1600 })}
       ${arrive([0, 1, 1], [0, 1000, 0], `${dot(210, 96, 27, PANEL, edge(AMBER, 4))}<path d="M202 83l22 13-22 13Z" fill="${AMBER}"/>`)}
       ${arrive([0, 1, 1], [0, 2100, 0], `${box(296, 66, 56, 60, PANEL, 6, edge(CREAM, 4))}${pen("M310 84h28M310 96h28M310 108h18", CREAM, 4, { d: [0, 2300, 0] })}`)}
       ${arrive([0, 1, 1], [0, 3200, 0], `${line("M462 248v-52M522 248v-52", CREAM, 6)}${box(452, 176, 80, 22, AMBER, 3)}${line("M470 196l12-18M492 196l12-18M514 196l12-18", INK, 5)}`)}
       ${a({ o: [0, 0, 1], path: track, p: ["0%", "0%", "32%"], ms: 1700 }, ambient("breathe", dot(0, 0, 15, RUST, edge(CREAM, 4))))}
       ${arrive([0, 0, 1], [0, 0, 1900], `${box(156, 268, 104, 48, CREAM, 8)}<path d="M158 282l-14 10 14 10Z" fill="${CREAM}"/>${line("M176 292h26", BROWN, 6)}${pen(tickPath(232, 292), DONE, 6, { on: [0, 0, 1], d: [0, 0, 2100] })}`)}
-      ${a({ t: [move(158, 370), move(98, 370), move(98, 370)], ms: 700, ease: "walk" }, walking({ steps: [0, 2, 0], d: [], ms: [0, 700, 0] }, person()))}
+      ${a({ t: [move(158, 370), move(98, 370), move(98, 370)], ms: 700, ease: "walk" }, walking({ steps: [0, 2, 0], d: [], ms: [0, 700, 0] }, `${person()}${a({ o: [1, 0, 0], ms: 250 }, `<g class="wrench">${line("M32-108l66-34", CREAM, 9)}${dot(104, -146, 13, "none", `${edge(CREAM, 7)} stroke-dasharray="54 28"`)}</g>`)}`))}
       ${arrive([0, 1, 0], [0, 750, 0], `${box(130, 276, 60, 74, CREAM, 4)}${pen("M142 294h34M142 310h26M142 326h30", BROWN, 5, { d: [0, 1000, 0], ms: 2400 })}`)}`,
     );
   },
@@ -343,16 +351,16 @@ const scenes = {
     svg(
       400,
       `${line("M0 372H560", BROWN, 5)}${line("M178 330H424M196 330v40M406 330v40", CREAM, 6)}
+      ${a({ o: [1, 0, 0], t: [move(0), move(68), move(68)], ms: 800 }, `${box(134, 240, 62, 78, CREAM, 4)}${line("M146 260h36M146 278h28M146 296h34", BROWN, 5)}`)}
       ${engine(196, 232)}
       ${line("M330 326V214a34 34 0 0 1 68 0V326", CREAM, 8)}
       ${box(312, 128, 104, 42, PANEL, 8, edge(CREAM, 4))}
       ${arrive([0, 1, 0.5], [0, 2300, 0], cross(342, 149, RED, 1, 6))}
       ${ticked(386, 149, AMBER, 1.1, 6, [0, 1, 1], [0, 4100, 0])}
-      ${a({ o: [1, 0, 0], t: [move(0), move(112, 44), move(112, 44)], ms: 900 }, `${box(112, 196, 62, 78, CREAM, 4)}${line("M124 216h36M124 234h28M124 252h34", BROWN, 5)}`)}
       ${a({ o: [0, 1, 0], t: [move(0), move(92), move(92)], d: [0, 1300, 0], ms: 900 }, change(222, 286, 0.5))}
       ${line("M434 306H552M446 306v64M540 306v64", CREAM, 5)}
       ${arrive([0, 0, 1], [0, 0, 300], change(442, 238, 0.82))}
-      ${a({ t: [move(62, 370), move(-110, 370), move(-110, 370)], d: [0, 700, 0], ms: 900, ease: "walk" }, walking({ steps: [0, 3, 0], d: [0, 700, 0], ms: [0, 900, 0] }, `${person()}${line("M24-66l34-22", RUST, 14)}`))}
+      ${a({ t: [move(84, 370), move(-110, 370), move(-110, 370)], d: [0, 700, 0], ms: 900, ease: "walk" }, walking({ steps: [0, 3, 0], d: [0, 700, 0], ms: [0, 900, 0] }, `${person()}${line("M24-66l34-22", RUST, 14)}`))}
       ${a({ t: [move(110), move(110), move(0)], d: [0, 0, 500], ms: 900, ease: "walk" }, walking({ steps: [0, 0, 3], d: [0, 0, 500], ms: [0, 0, 900] }, `${dot(492, 176, 20, CREAM)}<path d="M462 234a30 30 0 0 1 60 0Z" fill="${RUST}"/>`))}
       ${arrive([0, 0, 1], [0, 0, 1600], ambient("float", `${box(438, 84, 104, 46, CREAM, 8)}<path d="M484 128l10 14 10-14Z" fill="${CREAM}"/>${line("M458 107h22", BROWN, 6)}${pen(tickPath(514, 107), DONE, 6, { on: [0, 0, 1], d: [0, 0, 1800] })}`))}`,
       64,
