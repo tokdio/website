@@ -2,7 +2,7 @@
 
 The public landing page for [Tokdio](https://tokdio.github.io/website/).
 
-Tokdio turns business outcomes into shipped, sold, and supported software while people retain authority over direction, budgets, approvals, and evidence.
+Tokdio is an AI automation consultancy. It finds the work agents can do, builds the system that does it, and leaves the decisions with people.
 
 ## Local preview
 
@@ -11,6 +11,16 @@ Serve the repository root with any static HTTP server, then open `index.html`.
 ```sh
 python3 -m http.server 4173
 ```
+
+## Home page
+
+`index.html` is written by hand, with `home/home.css` and `home/home.js`. It
+reuses `blog/blog.css` for the colours, type and paper band and
+`sindri/sindri.css` for the form fields. The page reads in full without scripts.
+The enquiry form only writes an email for the visitor to send; the booking
+button opens Prakash's Google booking page. Keep the `#mission-brief` id: the
+blog and the early access page link to it. Every figure on the page comes from a
+published post; a new one needs the same.
 
 ## Blog
 

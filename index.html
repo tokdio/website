@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
     <meta name="robots" content="noindex" />
     <meta
       name="description"
-      content="Give an AI crew a task, follow its work in Olympus, and decide what moves forward."
+      content="Tokdio finds the work in your business that AI agents can do, builds the system that does it, and leaves the decisions with your people. Start with a readiness audit."
     />
-    <title>Tokdio | AI crews for real work</title>
+    <title>AI automation consulting for businesses | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="You hired clever people. They are copying and pasting." />
+    <meta
+      property="og:description"
+      content="We find the work agents can do, build the system that does it, and leave the decisions with your people."
+    />
+    <meta property="og:url" content="https://www.tokdio.com/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,2723 +28,497 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
       rel="stylesheet"
     />
-    <style>
-      /* Critical pre-paint: keeps the flash dark while the Tailwind runtime compiles */
-      html {
-        background: #171411;
-        color: #cbd5e1;
-      }
-    </style>
-    <link rel="stylesheet" href="brand.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-      @theme {
-        --color-ink: #171411;
-        --color-panel: #201c18;
-        --color-panel-soft: #2b241e;
-        --color-blue: #d69b63;
-        --color-cyan: #ffbb68;
-        --color-pink: #e88d79;
-        --color-violet: #c3a6d4;
-        --color-lime: #a8c89a;
-        --font-sans: "Instrument Sans", sans-serif;
-        --font-mono: "IBM Plex Mono", monospace;
-      }
-
-      @layer base {
-        html {
-          color-scheme: dark;
-          scroll-padding-top: 5rem;
-        }
-
-        body {
-          @apply overflow-x-hidden bg-ink font-sans text-stone-300 antialiased;
-        }
-
-        h1,
-        h2,
-        h3 {
-          @apply font-sans font-semibold tracking-[-0.035em] text-white;
-          text-wrap: balance;
-        }
-
-        p {
-          @apply leading-relaxed;
-        }
-
-        button,
-        a {
-          -webkit-tap-highlight-color: transparent;
-        }
-
-        :focus-visible {
-          @apply outline-2 outline-offset-4 outline-cyan;
-        }
-
-        summary::-webkit-details-marker {
-          display: none;
-        }
-      }
-
-      @layer components {
-        .container-page {
-          @apply mx-auto w-full max-w-[90rem] px-5 md:px-8 lg:px-12;
-        }
-
-        .section-pad {
-          @apply py-16 md:py-24;
-        }
-
-        .eyebrow {
-          @apply font-mono text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-cyan md:text-xs;
-        }
-
-        .button-primary,
-        .button-secondary {
-          @apply relative inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-lg px-5 text-sm font-semibold transition duration-300 md:min-h-13 md:px-6 md:text-base;
-        }
-
-        .button-primary {
-          @apply bg-cyan text-ink hover:bg-[#ffd297] hover:-translate-y-0.5;
-        }
-
-        .button-secondary {
-          @apply border border-white/20 bg-white/[0.03] text-white backdrop-blur hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07];
-        }
-
-        .button-secondary.is-confirmed {
-          border-color: rgb(168 200 154 / 0.55);
-          color: #a8c89a;
-          transform: none;
-        }
-
-        .button-primary:disabled,
-        .button-secondary:disabled {
-          @apply cursor-not-allowed opacity-55 hover:translate-y-0;
-        }
-
-        .field-label {
-          @apply block font-mono text-xs font-semibold uppercase tracking-[0.12em] text-stone-400;
-        }
-
-        .field-input {
-          @apply mt-2 w-full rounded-xl border border-white/12 bg-ink/75 px-4 py-3 font-sans text-sm text-white outline-none transition placeholder:text-stone-400 focus:border-cyan/60 focus:ring-2 focus:ring-cyan/15;
-        }
-
-        .glass-panel {
-          @apply border border-white/10 bg-panel;
-        }
-
-        .mono-chip {
-          @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-stone-400;
-        }
-
-        .reveal {
-          transition:
-            opacity 0.52s cubic-bezier(0.2, 0.7, 0.2, 1),
-            transform 0.52s cubic-bezier(0.2, 0.7, 0.2, 1);
-          transition-delay: var(--delay, 0ms);
-        }
-
-        .reveal.reveal-pending {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-
-        .reveal.is-visible {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .hero-intro {
-        animation: hero-enter 0.58s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-
-      .nav-link {
-        position: relative;
-      }
-
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -0.45rem;
-        height: 1px;
-        background: #ffbb68;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.22s ease;
-      }
-
-      .nav-link[aria-current="location"] {
-        color: white;
-      }
-
-      .nav-link[aria-current="location"]::after {
-        transform: scaleX(1);
-      }
-
-      .mobile-menu-panel {
-        max-height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        opacity: 0;
-        transform: translateY(-6px);
-        transition:
-          max-height 0.24s ease,
-          opacity 0.18s ease,
-          transform 0.18s ease,
-          visibility 0s linear 0.24s,
-          padding-bottom 0.24s ease;
-      }
-
-      .mobile-menu-panel[data-open="true"] {
-        max-height: 14rem;
-        visibility: visible;
-        opacity: 1;
-        transform: translateY(0);
-        padding-bottom: 1rem;
-        transition-delay: 0s;
-      }
-
-      .mission-console {
-        transform: none;
-      }
-
-      .console-grid {
-        background-image:
-          linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-        background-size: 28px 28px;
-      }
-
-      .signal-line {
-        stroke-dasharray: 10 13;
-      }
-
-      .signal-packet {
-        opacity: 0;
-        filter: drop-shadow(0 0 8px currentColor);
-      }
-
-      .packet-one {
-        offset-path: path("M 8 105 C 110 20 210 20 320 105 S 515 190 620 105");
-      }
-
-      .packet-two {
-        offset-path: path("M 8 105 C 110 190 210 190 320 105 S 515 20 620 105");
-      }
-
-      .mission-console.is-stage-changing .signal-line {
-        animation: signal-shift 0.72s ease-out 1;
-      }
-
-      .mission-console.is-stage-changing .packet-one {
-        animation: packet-run 0.9s ease-out 1;
-      }
-
-      .mission-console.is-stage-changing .packet-two {
-        animation: packet-run 0.9s 0.14s ease-out 1;
-      }
-
-      .hero-stage {
-        transition:
-          color 0.35s ease,
-          border-color 0.35s ease,
-          background-color 0.35s ease,
-          transform 0.35s ease;
-      }
-
-      .hero-stage[data-active="true"] {
-        color: white;
-        border-color: rgb(255 187 104 / 0.7);
-        background: rgb(214 155 99 / 0.16);
-        transform: translateY(-4px);
-        box-shadow: 0 0 25px rgb(214 155 99 / 0.2);
-      }
-
-      .hero-stage[data-complete="true"]::before {
-        background: #a8c89a;
-        box-shadow: 0 0 9px rgb(168 200 154 / 0.8);
-      }
-
-      .flow-tab {
-        scroll-snap-align: center;
-        transition:
-          color 0.3s ease,
-          border-color 0.3s ease,
-          background-color 0.3s ease;
-      }
-
-      .flow-tab:focus-visible {
-        outline-offset: -4px;
-      }
-
-      .flow-rail {
-        scroll-snap-type: x mandatory;
-        overscroll-behavior-inline: contain;
-      }
-
-      .flow-tab[aria-selected="true"] {
-        color: white;
-        border-color: rgb(255 187 104 / 0.75);
-        background: linear-gradient(
-          135deg,
-          rgb(214 155 99 / 0.18),
-          rgb(195 166 212 / 0.12)
-        );
-      }
-
-      .flow-tab[aria-selected="true"] .flow-number {
-        color: #ffbb68;
-      }
-
-      .flow-progress::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        width: var(--flow-progress, 12.5%);
-        border-radius: inherit;
-        background: linear-gradient(90deg, #d69b63, #ffbb68, #e88d79);
-        transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-
-      .stage-panel.is-changing > * {
-        animation: panel-enter 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-
-      .stage-panel.is-changing > *:nth-child(2) {
-        animation-delay: 45ms;
-      }
-
-      .evidence-row {
-        transition:
-          opacity 0.35s ease,
-          transform 0.35s ease,
-          border-color 0.35s ease;
-      }
-
-      .stage-panel.is-changing .evidence-row {
-        animation: evidence-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        animation-delay: calc(var(--row) * 55ms);
-      }
-
-      .mission-option[aria-checked="true"] {
-        color: white;
-        border-color: rgb(255 255 255 / 0.26);
-        background: rgb(255 255 255 / 0.08);
-        box-shadow: inset 3px 0 #ffbb68;
-      }
-
-      .mission-option[aria-checked="true"] .option-icon {
-        transform: scale(1.04);
-        border-color: rgb(255 187 104 / 0.55);
-        background: rgb(214 155 99 / 0.16);
-      }
-
-      .brief-card.is-changing .brief-value {
-        animation: brief-swap 0.28s ease both;
-      }
-
-      .brief-result.is-ready {
-        animation: result-enter 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      }
-
-      .receipt-line {
-        transform-origin: left;
-      }
-
-      .receipt-proof.reveal-pending .receipt-line {
-        transform: scaleX(0.08);
-        opacity: 0.25;
-      }
-
-      .receipt-proof.is-visible .receipt-line {
-        animation: receipt-line 0.48s ease-out both;
-        animation-delay: calc(var(--receipt) * 90ms);
-      }
-
-      .budget-ring {
-        background: conic-gradient(
-          #ffbb68 0 72%,
-          rgb(255 255 255 / 0.08) 72% 100%
-        );
-      }
-
-      .output-card::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 2px;
-        transform: scaleX(1);
-        transform-origin: left;
-        background: linear-gradient(90deg, #d69b63, #ffbb68, #e88d79);
-        transition: transform 0.48s ease;
-      }
-
-      .output-card.reveal-pending::before {
-        transform: scaleX(0.12);
-      }
-
-      .output-card.is-visible::before {
-        transform: scaleX(1);
-      }
-
-      @keyframes hero-enter {
-        from {
-          opacity: 0;
-          transform: translateY(14px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes signal-shift {
-        from {
-          stroke-dashoffset: 0;
-        }
-        to {
-          stroke-dashoffset: -46;
-        }
-      }
-
-      @keyframes packet-run {
-        0% {
-          offset-distance: 0%;
-          opacity: 0;
-        }
-        8%,
-        88% {
-          opacity: 1;
-        }
-        100% {
-          offset-distance: 100%;
-          opacity: 0;
-        }
-      }
-
-      @keyframes panel-enter {
-        from {
-          opacity: 0;
-          transform: translateY(12px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes evidence-in {
-        from {
-          opacity: 0;
-          transform: translateX(16px);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
-      }
-
-      @keyframes brief-swap {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes result-enter {
-        from {
-          opacity: 0;
-          transform: translateY(8px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes receipt-line {
-        from {
-          transform: scaleX(0.08);
-          opacity: 0.25;
-        }
-        to {
-          transform: scaleX(1);
-          opacity: 1;
-        }
-      }
-
-      @media (max-width: 767px) {
-        .packet-one,
-        .packet-two {
-          offset-path: path("M 6 92 C 120 12 220 172 344 92");
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-        .reveal {
-          opacity: 1;
-          transform: none;
-        }
-        .reveal.reveal-pending {
-          opacity: 1;
-          transform: none;
-        }
-        .signal-packet,
-        .mission-console.is-stage-changing .signal-packet {
-          display: none;
-        }
-      }
-
-      @media (min-width: 1024px) {
-        .mobile-menu-panel {
-          display: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="blog/blog.css" />
+    <link rel="stylesheet" href="sindri/sindri.css" />
+    <link rel="stylesheet" href="home/home.css" />
+    <script>
+      // The page is complete without scripts. This class lets home.css arrange it
+      // for the interactive version, and is taken off again if home.js fails.
+      document.documentElement.classList.add("js");
+    </script>
   </head>
 
-  <body>
-    <a
-      href="#main"
-      class="sr-only fixed left-4 top-4 z-[100] rounded-lg bg-white px-4 py-2 font-semibold text-ink shadow-xl focus:not-sr-only"
-    >
-      Skip to content
-    </a>
+  <body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header
-      class="sticky top-0 z-50 border-b border-white/8 bg-ink/80 backdrop-blur-2xl"
-    >
-      <nav
-        class="container-page flex h-17 items-center justify-between"
-        aria-label="Primary navigation"
-      >
-        <a
-          href="#top"
-          class="group flex items-center gap-3"
-          aria-label="Tokdio home"
-        >
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="#top" aria-label="Tokdio home">
           <img src="assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
         </a>
-
-        <div class="hidden items-center gap-7 lg:flex">
-          <a
-            class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="#mission"
-            >Mission flow</a
-          >
-          <a
-            class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="#control"
-            >Human control</a
-          >
-          <a
-            class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="#institutions"
-            >Institutions</a
-          >
-          <a
-            class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="#answers"
-            >Answers</a
-          >
-          <a
-            class="nav-link text-sm text-stone-400 transition hover:text-white"
-            href="blog/"
-            >Blog</a
-          >
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            id="mobile-menu-toggle"
-            class="grid size-10 place-items-center rounded-lg border border-white/12 bg-white/[0.035] text-lg text-white lg:hidden"
-            type="button"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Open navigation"
-          >
-            <span id="mobile-menu-icon" aria-hidden="true">☰</span>
-          </button>
-          <a
-            class="button-primary min-h-10 px-3 text-xs sm:px-4 md:min-h-11 md:text-sm"
-            href="#mission-brief"
-          >
-            <span class="relative">Build a brief</span>
-          </a>
-        </div>
-      </nav>
-      <nav
-        id="mobile-menu"
-        class="mobile-menu-panel container-page lg:hidden"
-        aria-label="Mobile navigation"
-        aria-hidden="true"
-        data-open="false"
-      >
-        <div class="grid grid-cols-2 gap-2 border-t border-white/8 pt-4">
-          <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="#mission"
-            >Mission flow</a
-          >
-          <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="#control"
-            >Human control</a
-          >
-          <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="#institutions"
-            >Institutions</a
-          >
-          <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="#answers"
-            >Answers</a
-          >
-          <a
-            class="nav-link rounded-lg px-3 py-3 text-sm text-stone-300 hover:bg-white/[0.05] hover:text-white"
-            href="blog/"
-            >Blog</a
-          >
+        <div class="nav-links">
+          <a class="wide-only" href="#offers">What we do</a>
+          <a class="wide-only" href="#proof">Results</a>
+          <a class="wide-only" href="#people">Who we are</a>
+          <a class="blog-link" href="blog/">Blog</a>
+          <a class="button" href="#mission-brief">Book a readiness audit</a>
         </div>
       </nav>
     </header>
 
     <main id="main">
-      <section id="top" class="brand-hero">
-        <div class="container-page hero-layout">
-          <div class="hero-intro">
-            <h1>Give Tokdio a mission.<br /><em>Keep command.</em></h1>
-            <p>
-              Give an AI crew a task, follow its work in Olympus, and decide
-              what moves forward.
+      <section class="band hero" id="top" aria-labelledby="title">
+        <div class="wrap">
+          <div>
+            <h1 id="title">You hired clever people. They are copying and pasting.</h1>
+            <p class="lede">
+              Tokdio is an AI automation consultancy. We find the work agents can do, build the
+              system that does it, and leave the decisions with your people.
             </p>
-            <div class="hero-actions">
-              <a class="button-primary" href="#mission-brief">Build a mission brief</a>
-              <a class="hero-link" href="#mission">Explore the workflow</a>
+            <div class="actions">
+              <a class="primary" href="#mission-brief">Book a readiness audit</a>
+              <a class="plain" href="#desk">See what can be handed over</a>
             </div>
           </div>
 
-          <figure class="olympus-preview">
-            <figcaption>
-              <span class="preview-brand">Olympus</span>
-              <span class="preview-label">Illustrative preview</span>
-            </figcaption>
-            <div class="preview-content">
-              <p class="preview-label">Work / Engineering</p>
-              <h2>Fix a recurring checkout error</h2>
-              <dl class="preview-steps">
-                <div><dt>Reproduce the issue</dt><dd>Complete</dd></div>
-                <div><dt>Prepare a patch and run checks</dt><dd>Ready for review</dd></div>
-                <div><dt>Decide whether to ship</dt><dd>Human approval</dd></div>
-              </dl>
+          <figure class="pile" id="pile">
+            <div class="pile-status">
+              <p id="pile-status" role="status">One job is waiting, and it needs you.</p>
+              <button type="button" class="needs-js" id="pile-again" hidden>Start again</button>
             </div>
+            <ul>
+              <li class="slip" style="--i:0;--x:6cqw;--y:40%;--r:-11deg"><span>Copy the new leads into the CRM</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip sticky" style="--i:1;--x:-14cqw;--y:25%;--r:9deg"><span>Chase the late invoice</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip dark" style="--i:2;--x:20cqw;--y:-35%;--r:7deg"><span>Fix the crash on the sign-in page</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip" style="--i:3;--x:-6cqw;--y:45%;--r:-8deg"><span>Build the Monday report by hand</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip kraft" style="--i:4;--x:-1cqw;--y:30%;--r:13deg"><span>Match receipts to the bank</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip" style="--i:5;--x:-24cqw;--y:-45%;--r:-6deg"><span>Answer the same question again</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip sticky" style="--i:6;--x:11cqw;--y:-20%;--r:-14deg"><span>Apply the security update</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip kraft" style="--i:7;--x:-9cqw;--y:5%;--r:10deg"><span>Move form replies to the spreadsheet</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              <li class="slip yours" style="--i:8;--x:-2cqw;--y:-215%;--r:-4deg">
+                <span>Refund a customer in full?</span><svg class="tick" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <button type="button" class="needs-js" id="approve">Approve</button>
+              </li>
+            </ul>
+            <figcaption>An illustration. Your own pile is probably taller.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="border-b border-white/8 py-8" aria-labelledby="olympus-heading">
-        <div class="container-page flex items-center justify-between gap-6">
+      <section class="wrap part" id="desk" aria-labelledby="desk-title">
+        <h2 id="desk-title">What is sitting on somebody’s desk today?</h2>
+        <p class="intro">
+          Pick a job and follow it. Every route ends with a person, because somebody should still be
+          in charge.
+        </p>
+        <div class="jobs" id="jobs">
+          <article class="job" id="job-leads" aria-labelledby="job-leads-title">
+            <h3 id="job-leads-title">New enquiries</h3>
+            <p class="job-line">Somebody copies each new enquiry into the CRM, then forgets to answer one of them.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>An enquiry arrives by form or email.</p></li>
+              <li><h4>The workflow</h4><p>It lands in your CRM, matched to the company, with the duplicates removed.</p></li>
+              <li><h4>The agent</h4><p>It reads what they asked for and drafts a reply that answers it.</p></li>
+              <li class="person"><h4>You</h4><p>Send it, change it, or pick up the phone.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="leads" aria-pressed="false">Add to my audit</button>
+              
+            </div>
+          </article>
+          <article class="job" id="job-invoices" aria-labelledby="job-invoices-title">
+            <h3 id="job-invoices-title">Late invoices</h3>
+            <p class="job-line">Everybody agrees the invoice should be chased. Nobody would like to be the one.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>An invoice passes its due date.</p></li>
+              <li><h4>The workflow</h4><p>It checks the payment really is missing and collects the history.</p></li>
+              <li><h4>The agent</h4><p>It drafts a reminder with the right amount of politeness for this customer.</p></li>
+              <li class="person"><h4>You</h4><p>Nothing goes out until you say so. Some customers deserve a call.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="invoices" aria-pressed="false">Add to my audit</button>
+              
+            </div>
+          </article>
+          <article class="job" id="job-support" aria-labelledby="job-support-title">
+            <h3 id="job-support-title">The same question, again</h3>
+            <p class="job-line">Your most patient colleague has now explained it eleven times.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>A customer writes to you.</p></li>
+              <li><h4>The workflow</h4><p>It gathers the order, the account and the earlier messages.</p></li>
+              <li><h4>The agent</h4><p>It answers from your own documents, or admits that it does not know.</p></li>
+              <li class="person"><h4>You</h4><p>Refunds, complaints and anybody who is upset.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="support" aria-pressed="false">Add to my audit</button>
+              
+            </div>
+          </article>
+          <article class="job" id="job-report" aria-labelledby="job-report-title">
+            <h3 id="job-report-title">The Monday report</h3>
+            <p class="job-line">Two hours of building it. Four minutes of anybody reading it.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>The week closes.</p></li>
+              <li><h4>The workflow</h4><p>It collects the figures from each system you use.</p></li>
+              <li><h4>The agent</h4><p>It writes what changed, and marks the figures it cannot explain.</p></li>
+              <li class="person"><h4>You</h4><p>Read it, and ask the awkward question.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="report" aria-pressed="false">Add to my audit</button>
+              
+            </div>
+          </article>
+          <article class="job" id="job-starter" aria-labelledby="job-starter-title">
+            <h3 id="job-starter-title">A new starter</h3>
+            <p class="job-line">The laptop is ready. The accounts, the documents and the welcome are not.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>Somebody signs their contract.</p></li>
+              <li><h4>The workflow</h4><p>It opens the checklist and asks each person for their part.</p></li>
+              <li><h4>The agent</h4><p>It answers first-week questions from your own handbook.</p></li>
+              <li class="person"><h4>You</h4><p>Access to money, customer records or anything private.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="starter" aria-pressed="false">Add to my audit</button>
+              
+            </div>
+          </article>
+          <article class="job" id="job-bug" aria-labelledby="job-bug-title">
+            <h3 id="job-bug-title">The bug nobody has got to</h3>
+            <p class="job-line">It was recorded a fortnight ago. So was the one before it.</p>
+            <ol class="route">
+              <li><h4>It starts when</h4><p>Your software records an error.</p></li>
+              <li><h4>The factory</h4><p>It opens a task, with the evidence attached.</p></li>
+              <li><h4>Its agent</h4><p>It finds the cause, writes the fix and adds a test. Your own tests judge it.</p></li>
+              <li class="person"><h4>You</h4><p>Read the change and approve it, as you would a colleague’s.</p></li>
+            </ol>
+            <div class="job-end">
+              <button type="button" class="quiet needs-js" data-pick="bug" aria-pressed="false">Add to my audit</button>
+              <p>We run this one on our own products, and there it may merge by itself once the tests pass. <a href="blog/your-customers-find-the-bugs-first/">Five fixes from one day in December</a></p>
+            </div>
+          </article>
+        </div>
+        <p class="aside">
+          Example routes. Yours will follow the systems you already use.
+          <span id="picked" role="status"></span>
+        </p>
+      </section>
+
+      <section class="wrap part" id="offers" aria-labelledby="offers-title">
+        <h2 id="offers-title">Find out first. Then build.</h2>
+
+        <article class="audit">
           <div>
-            <h2 id="olympus-heading" class="text-xl md:text-2xl">Olympus is the operator dashboard.</h2>
-            <p class="mt-2 max-w-2xl text-stone-400">
-              Follow crew activity, review work waiting for a decision, and trace what happened in the audit view.
+            <h3>Agentic readiness audit</h3>
+            <p>
+              Before anybody builds anything, we find out where agents would help you and where they
+              would make a very fast mess.
             </p>
-          </div>
-          <img
-            class="size-16 shrink-0 rounded-2xl sm:size-20"
-            src="assets/tokdio-bite.webp"
-            width="320"
-            height="320"
-            alt=""
-          />
-        </div>
-      </section>
-
-      <section id="mission" class="section-pad border-t border-white/8">
-        <div class="container-page">
-          <div
-            class="reveal flex flex-col justify-between gap-8 md:flex-row md:items-end"
-          >
-            <div class="max-w-4xl">
-              <p class="eyebrow">One mission · complete loop</p>
-              <h2 class="mt-5 text-4xl leading-[1.02] md:text-6xl lg:text-7xl">
-                Explore every stage, owner, output, and human gate.
-              </h2>
-              <p class="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-stone-400">
-                Illustrative workflow · not live work
-              </p>
-            </div>
-            <div class="flex flex-col items-start gap-2 md:items-end">
-              <button
-                id="flow-toggle"
-                class="button-secondary min-h-10 px-4 text-xs"
-                type="button"
-                aria-pressed="false"
-                aria-describedby="flow-motion-note"
-              >
-                <span id="flow-toggle-icon" aria-hidden="true">▶</span
-                ><span id="flow-toggle-label">Start auto-advance</span>
-              </button>
-              <span
-                id="flow-motion-note"
-                class="max-w-xs text-left font-mono text-xs uppercase tracking-[0.06em] text-amber-200 md:text-right"
-                aria-live="polite"
-              ></span>
-            </div>
-          </div>
-
-          <details class="walkthrough-detail">
-            <summary>Open the illustrative mission console</summary>
-            <div class="relative min-w-0 lg:pt-2">
-              <div
-                id="hero-console"
-                class="mission-console glass-panel relative overflow-hidden rounded-2xl md:rounded-3xl"
-              >
-                <div
-                  class="flex items-center justify-between border-b border-white/8 px-4 py-3 md:px-6"
-                >
-                  <div class="flex items-center gap-2">
-                    <span class="size-2.5 rounded-full bg-pink/80"></span>
-                    <span class="size-2.5 rounded-full bg-amber-300/70"></span>
-                    <span class="size-2.5 rounded-full bg-lime/80"></span>
-                  </div>
-                  <p
-                    class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
-                  >
-                    Illustrative mission walkthrough · not live
-                  </p>
-                  <span
-                    class="hidden rounded-full border border-white/10 px-2 py-1 font-mono text-[0.65rem] uppercase text-stone-400 sm:inline-flex"
-                    >Example</span
-                  >
-                </div>
-
-                <div
-                  class="console-grid relative flex min-h-[35rem] flex-col overflow-hidden p-4 sm:p-6 md:min-h-[32rem] md:p-8"
-                >
-                  <svg
-                    class="absolute inset-x-0 top-20 h-56 w-full opacity-70"
-                    viewBox="0 0 640 210"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      class="signal-line"
-                      d="M8 105C110 20 210 20 320 105s195 85 312 0"
-                      stroke="url(#signalGradientA)"
-                      stroke-width="1.5"
-                    />
-                    <path
-                      class="signal-line"
-                      d="M8 105c102 85 202 85 312 0s195-85 312 0"
-                      stroke="url(#signalGradientB)"
-                      stroke-width="1.5"
-                    />
-                    <defs>
-                      <linearGradient
-                        id="signalGradientA"
-                        x1="0"
-                        y1="0"
-                        x2="640"
-                        y2="0"
-                      >
-                        <stop stop-color="#ffbb68" stop-opacity="0" />
-                        <stop offset=".45" stop-color="#d69b63" />
-                        <stop
-                          offset="1"
-                          stop-color="#e88d79"
-                          stop-opacity="0"
-                        />
-                      </linearGradient>
-                      <linearGradient
-                        id="signalGradientB"
-                        x1="640"
-                        y1="0"
-                        x2="0"
-                        y2="0"
-                      >
-                        <stop stop-color="#c3a6d4" stop-opacity="0" />
-                        <stop offset=".5" stop-color="#e88d79" />
-                        <stop
-                          offset="1"
-                          stop-color="#ffbb68"
-                          stop-opacity="0"
-                        />
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <span
-                    class="signal-packet packet-one absolute left-0 top-0 size-2.5 rounded-full bg-cyan text-cyan"
-                    aria-hidden="true"
-                  ></span>
-                  <span
-                    class="signal-packet packet-two absolute left-0 top-0 size-2.5 rounded-full bg-pink text-pink"
-                    aria-hidden="true"
-                  ></span>
-
-                  <div
-                    class="relative z-10 flex items-start justify-between gap-3"
-                  >
-                    <div>
-                      <p
-                        class="font-mono text-xs uppercase tracking-[0.12em] text-cyan"
-                      >
-                        Example mission · TKD-024
-                      </p>
-                      <p
-                        class="mt-2 max-w-xl text-balance text-xl font-semibold leading-tight tracking-[-0.035em] text-white md:text-3xl"
-                      >
-                        Reduce checkout abandonment before the seasonal launch.
-                      </p>
-                    </div>
-                    <span
-                      class="hidden rounded-full border border-lime/20 bg-lime/8 px-3 py-1.5 font-mono text-xs uppercase text-lime sm:inline-flex"
-                      >Example stage</span
-                    >
-                  </div>
-
-                  <div
-                    class="relative z-10 mt-8 grid grid-cols-4 gap-2 sm:grid-cols-8"
-                    aria-label="Mission lifecycle"
-                  >
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="0"
-                      data-active="true"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Discover</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="1"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Design</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="2"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Build</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="3"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Verify</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="4"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Release</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="5"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Launch</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="6"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Sell</span>
-                    </div>
-                    <div
-                      class="hero-stage rounded-lg border border-white/8 bg-ink/70 px-2 py-3 text-center"
-                      data-stage="7"
-                    >
-                      <span
-                        class="mx-auto mb-2 block size-1.5 rounded-full bg-current"
-                      ></span
-                      ><span class="font-mono text-xs uppercase">Support</span>
-                    </div>
-                  </div>
-
-                  <div
-                    class="relative z-10 mt-6 grid gap-3 sm:grid-cols-[1.15fr_.85fr]"
-                  >
-                    <article
-                      class="rounded-xl border border-white/10 bg-ink/85 p-4 shadow-2xl"
-                    >
-                      <div class="flex items-center justify-between gap-4">
-                        <span
-                          id="hero-owner"
-                          class="font-mono text-xs uppercase tracking-[0.1em] text-cyan"
-                          >Beacon owns Discover</span
-                        >
-                        <span
-                          id="hero-status"
-                          class="rounded-full bg-blue/12 px-2 py-1 font-mono text-xs uppercase text-cyan"
-                          >Example: reviewing scope</span
-                        >
-                      </div>
-                      <p
-                        id="hero-action"
-                        class="mt-4 text-sm font-semibold text-white md:text-base"
-                      >
-                        Reconciling customer evidence before proposing bounded
-                        work.
-                      </p>
-                      <div
-                        class="mt-5 h-1 overflow-hidden rounded-full bg-white/8"
-                      >
-                        <div
-                          id="hero-meter"
-                          class="h-full w-[18%] rounded-full bg-gradient-to-r from-blue to-cyan transition-all duration-700"
-                        ></div>
-                      </div>
-                    </article>
-
-                    <article
-                      class="rounded-xl border border-white/10 bg-white/[0.055] p-4 shadow-2xl"
-                    >
-                      <p
-                        class="font-mono text-xs uppercase tracking-[0.1em] text-stone-400"
-                      >
-                        Stage output
-                      </p>
-                      <p
-                        id="hero-output"
-                        class="mt-3 text-sm font-semibold text-white"
-                      >
-                        Problem brief + bounded work request
-                      </p>
-                      <p id="hero-evidence" class="mt-2 text-xs text-stone-400">
-                        Sources: analytics, support, customer context
-                      </p>
-                    </article>
-                  </div>
-
-                  <div class="relative z-10 mt-auto pt-4 sm:pt-6">
-                    <div
-                      class="flex items-center justify-between gap-3 rounded-xl border border-white/8 bg-ink/80 px-4 py-3 backdrop-blur"
-                    >
-                      <p
-                        class="font-mono text-xs uppercase tracking-[0.06em] text-stone-400"
-                      >
-                        Next gate
-                        <span id="hero-gate" class="text-white"
-                          >Confirm durable work request</span
-                        >
-                      </p>
-                      <span class="hidden font-mono text-xs text-lime sm:inline"
-                        >No consequential action auto-approved</span
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-
-          <div id="flow-experience" class="mt-12" data-autoplay="false">
-            <div
-              id="flow-rail"
-              class="flow-rail overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              <div
-                class="grid min-w-[62rem] grid-cols-8 gap-2"
-                role="tablist"
-                aria-label="Tokdio mission lifecycle"
-              >
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="stage-panel"
-                  tabindex="0"
-                  data-flow-tab="0"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >01</span
-                  ><span class="mt-2 block text-sm font-semibold">Discover</span
-                  ><span class="mt-1 block text-xs text-stone-400">Beacon</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="1"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >02</span
-                  ><span class="mt-2 block text-sm font-semibold">Design</span
-                  ><span class="mt-1 block text-xs text-stone-400">Craft</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="2"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >03</span
-                  ><span class="mt-2 block text-sm font-semibold">Build</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="3"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >04</span
-                  ><span class="mt-2 block text-sm font-semibold">Verify</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="4"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >05</span
-                  ><span class="mt-2 block text-sm font-semibold">Release</span
-                  ><span class="mt-1 block text-xs text-stone-400">Aegis</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="5"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >06</span
-                  ><span class="mt-2 block text-sm font-semibold">Launch</span
-                  ><span class="mt-1 block text-xs text-stone-400">Rally</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="6"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >07</span
-                  ><span class="mt-2 block text-sm font-semibold">Sell</span
-                  ><span class="mt-1 block text-xs text-stone-400">Bridge</span>
-                </button>
-                <button
-                  type="button"
-                  class="flow-tab rounded-xl border border-white/8 bg-white/[0.02] p-4 text-left"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="stage-panel"
-                  tabindex="-1"
-                  data-flow-tab="7"
-                >
-                  <span class="flow-number font-mono text-xs text-stone-400"
-                    >08</span
-                  ><span class="mt-2 block text-sm font-semibold">Support</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Resolve</span
-                  >
-                </button>
-              </div>
-            </div>
-
-            <div
-              class="mt-2 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.08em] text-stone-400"
-            >
-              <span id="flow-step">Stage 1 of 8 · Discover</span>
-              <span class="md:hidden">Select a stage to explore</span>
-              <span class="hidden md:inline">← → keys switch stages</span>
-            </div>
-
-            <div
-              class="flow-progress relative mt-3 h-1 overflow-hidden rounded-full bg-white/8"
-              aria-hidden="true"
-            ></div>
-
-            <div
-              id="stage-panel"
-              class="stage-panel glass-panel mt-6 grid overflow-hidden rounded-2xl lg:grid-cols-[0.9fr_1.1fr]"
-              role="tabpanel"
-              tabindex="0"
-            >
-              <div
-                class="relative overflow-hidden border-b border-white/8 p-6 md:p-9 lg:border-b-0 lg:border-r"
-              >
-                <div
-                  class="absolute -right-24 -top-24 size-64 rounded-full bg-blue/12 blur-3xl"
-                  aria-hidden="true"
-                ></div>
-                <p id="stage-owner" class="eyebrow">Beacon owns Discover</p>
-                <h3 id="stage-title" class="mt-5 text-3xl md:text-5xl">
-                  Turn signals into a decision worth funding.
-                </h3>
-                <p id="stage-story" class="mt-5 max-w-2xl text-stone-400">
-                  Research customer conversations, product analytics,
-                  operational evidence, market context, and business
-                  constraints.
-                </p>
-                <div class="mt-9 grid gap-3 sm:grid-cols-2">
-                  <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
-                    <p class="font-mono text-xs uppercase text-stone-400">
-                      Output
-                    </p>
-                    <p
-                      id="stage-output"
-                      class="mt-2 text-sm font-semibold text-white"
-                    >
-                      Problem brief + bounded work request
-                    </p>
-                  </div>
-                  <div class="rounded-xl border border-white/8 bg-ink/50 p-4">
-                    <p class="font-mono text-xs uppercase text-stone-400">
-                      Human gate
-                    </p>
-                    <p
-                      id="stage-gate"
-                      class="mt-2 text-sm font-semibold text-white"
-                    >
-                      Confirm problem framing and durable request
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-panel/70 p-6 md:p-9">
-                <div class="flex items-center justify-between gap-4">
-                  <div>
-                    <p
-                      class="font-mono text-xs uppercase tracking-[0.12em] text-stone-400"
-                    >
-                      Stage evidence
-                    </p>
-                    <p class="mt-2 text-sm text-stone-400">
-                      Nothing moves forward as invisible work.
-                    </p>
-                  </div>
-                  <span
-                    id="stage-state"
-                    class="rounded-full border border-cyan/20 bg-cyan/8 px-3 py-1 font-mono text-xs uppercase text-cyan"
-                    >In review</span
-                  >
-                </div>
-                <div class="mt-7 space-y-3">
-                  <div
-                    class="evidence-row rounded-xl border border-white/8 bg-white/[0.025] p-4 [--row:1]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span
-                        class="grid size-8 shrink-0 place-items-center rounded-lg bg-blue/10 text-blue"
-                        >↳</span
-                      >
-                      <div>
-                        <p
-                          id="evidence-one"
-                          class="text-sm font-semibold text-white"
-                        >
-                          Checkout analytics segmented
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Source linked · confidence visible
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="evidence-row rounded-xl border border-white/8 bg-white/[0.025] p-4 [--row:2]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span
-                        class="grid size-8 shrink-0 place-items-center rounded-lg bg-violet/10 text-violet"
-                        >↳</span
-                      >
-                      <div>
-                        <p
-                          id="evidence-two"
-                          class="text-sm font-semibold text-white"
-                        >
-                          Support themes reconciled
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Conflicts retained · no invented certainty
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="evidence-row rounded-xl border border-white/8 bg-white/[0.025] p-4 [--row:3]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span
-                        class="grid size-8 shrink-0 place-items-center rounded-lg bg-pink/10 text-pink"
-                        >✓</span
-                      >
-                      <div>
-                        <p
-                          id="evidence-three"
-                          class="text-sm font-semibold text-white"
-                        >
-                          Acceptance criteria drafted
-                        </p>
-                        <p class="mt-1 text-xs text-stone-400">
-                          Owner decision requested
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="mission-brief"
-        class="section-pad border-y border-white/8 bg-white/[0.015]"
-      >
-        <div
-          class="container-page grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-start"
-        >
-          <div class="reveal lg:sticky lg:top-28">
-            <p class="eyebrow">Build a mission brief</p>
-            <h2 class="mt-5 text-4xl md:text-6xl">
-              Make the work reviewable before it moves.
-            </h2>
-            <p class="mt-6 max-w-xl text-stone-400">
-              Start with one outcome, the evidence you already have, and the
-              decision that must stay human. Your inputs stay on this page until
-              you open an email draft.
+            <p>
+              We follow the work from the moment it arrives, through every system and spreadsheet it
+              visits. If you write software, we also read the code, its documentation and its tests,
+              to see how well an agent could work there.
             </p>
+            <a class="primary" href="#mission-brief">Book a readiness audit</a>
           </div>
-
-          <div class="grid gap-5 md:grid-cols-[0.78fr_1.22fr]">
-            <div
-              class="space-y-3"
-              role="radiogroup"
-              aria-label="Mission starting point"
-            >
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="true"
-                tabindex="0"
-                data-mission="signal"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-cyan transition"
-                  >◌</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Customer signal</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Something customers keep telling you</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="launch"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-pink transition"
-                  >↗</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Product launch</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >An idea that needs a complete route</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="risk"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-amber-300 transition"
-                  >△</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Operational risk</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >A failure that must become controlled</span
-                  ></span
-                >
-              </button>
-              <button
-                class="mission-option glass-panel flex w-full items-center gap-4 rounded-xl p-4 text-left"
-                type="button"
-                role="radio"
-                aria-checked="false"
-                tabindex="-1"
-                data-mission="growth"
-              >
-                <span
-                  class="option-icon grid size-11 shrink-0 place-items-center rounded-xl border border-white/8 bg-white/[0.03] text-lime transition"
-                  >⌁</span
-                ><span
-                  ><span class="block text-sm font-semibold text-white"
-                    >Growth bottleneck</span
-                  ><span class="mt-1 block text-xs text-stone-400"
-                    >Demand, conversion, or retention is stuck</span
-                  ></span
-                >
-              </button>
-            </div>
-
-            <form id="mission-brief-form" novalidate>
-              <article
-                id="brief-card"
-                class="brief-card glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
-              >
-                <div
-                  class="absolute -right-24 -top-24 size-56 rounded-full bg-cyan/10 blur-3xl"
-                  aria-hidden="true"
-                ></div>
-                <div class="relative flex items-center justify-between gap-4">
-                  <p
-                    class="font-mono text-xs uppercase tracking-[0.12em] text-cyan"
-                  >
-                    Reviewable mission brief
-                  </p>
-                  <span
-                    class="rounded-full border border-white/8 px-3 py-1 font-mono text-xs uppercase text-stone-400"
-                  >
-                    Local draft
-                  </span>
-                </div>
-                <h3
-                  id="brief-title"
-                  class="brief-value relative mt-5 text-2xl md:text-3xl"
-                >
-                  Customer signal → bounded work request
-                </h3>
-
-                <div class="relative mt-7 space-y-5">
-                  <label class="field-label" for="mission-outcome">
-                    Outcome to move
-                    <textarea
-                      id="mission-outcome"
-                      class="field-input min-h-28 resize-y normal-case tracking-normal"
-                      name="outcome"
-                      rows="3"
-                      maxlength="240"
-                      required
-                    >
-Find and fix the recurring checkout friction.</textarea
-                    >
-                  </label>
-                  <label class="field-label" for="mission-evidence">
-                    Evidence already available
-                    <input
-                      id="mission-evidence"
-                      class="field-input normal-case tracking-normal"
-                      name="evidence"
-                      type="text"
-                      maxlength="180"
-                      value="Customer conversations + product analytics"
-                    />
-                  </label>
-                  <label class="field-label" for="mission-gate">
-                    Decision that must stay human
-                    <input
-                      id="mission-gate"
-                      class="field-input normal-case tracking-normal"
-                      name="gate"
-                      type="text"
-                      maxlength="180"
-                      required
-                      value="Approve the problem and success measure"
-                    />
-                  </label>
-                </div>
-
-                <dl class="relative mt-7 grid gap-3 sm:grid-cols-2">
-                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-stone-400">
-                      Proposed crew
-                    </dt>
-                    <dd
-                      id="brief-crew"
-                      class="brief-value mt-2 text-sm font-semibold text-white"
-                    >
-                      Beacon → Craft → Aegis
-                    </dd>
-                  </div>
-                  <div class="rounded-xl border border-white/8 bg-ink/55 p-4">
-                    <dt class="font-mono text-xs uppercase text-stone-400">
-                      First action after approval
-                    </dt>
-                    <dd class="mt-2 text-sm text-stone-300">
-                      Create only after explicit confirmation
-                    </dd>
-                  </div>
-                </dl>
-
-                <button
-                  class="button-primary relative mt-7 w-full"
-                  type="submit"
-                >
-                  Generate local brief
-                </button>
-                <p class="mt-3 text-center text-xs text-stone-400">
-                  Your inputs stay on this page. Nothing is sent until you open
-                  an email draft.
-                </p>
-
-                <div
-                  id="brief-result"
-                  class="relative mt-6 hidden rounded-xl border border-lime/20 bg-lime/[0.055] p-5"
-                  role="status"
-                  aria-live="polite"
-                  tabindex="-1"
-                >
-                  <p
-                    class="font-mono text-xs uppercase tracking-[0.1em] text-lime"
-                  >
-                    Brief ready for review
-                  </p>
-                  <p
-                    id="brief-result-summary"
-                    class="mt-3 text-sm text-stone-300"
-                  ></p>
-                  <textarea
-                    id="brief-copy-source"
-                    class="sr-only"
-                    aria-hidden="true"
-                    tabindex="-1"
-                    readonly
-                  ></textarea>
-                  <div class="mt-5 flex flex-col gap-2 sm:flex-row">
-                    <button
-                      id="copy-brief"
-                      class="button-secondary flex-1"
-                      type="button"
-                    >
-                      Copy brief
-                    </button>
-                    <a
-                      id="brief-email"
-                      class="button-secondary flex-1"
-                      href="mailto:mission@tokdio.com"
-                      >Open email draft</a
-                    >
-                  </div>
-                </div>
-              </article>
-            </form>
+          <div class="verdicts">
+            <p>You come away knowing</p>
+            <dl>
+              <div><dt>Hand over</dt><dd>what agents can take on now</dd></div>
+              <div><dt>Repair first</dt><dd>what would trip them up today</dd></div>
+              <div><dt>Leave alone</dt><dd>what should stay with a person</dd></div>
+            </dl>
           </div>
-        </div>
-      </section>
+        </article>
 
-      <section id="control" class="section-pad">
-        <div class="container-page">
-          <div class="reveal mx-auto max-w-5xl text-center">
-            <p class="eyebrow">Olympus Mission Control</p>
-            <h2 class="mt-5 text-4xl md:text-6xl lg:text-7xl">
-              Move faster without losing accountability.
-            </h2>
-            <p class="mx-auto mt-6 max-w-3xl text-stone-400">
-              Your people set intent, authority, budgets, approvals, and proof.
-              Crews keep the bounded work moving.
-            </p>
-            <p
-              class="mx-auto mt-4 inline-flex rounded-full border border-amber-300/15 bg-amber-300/[0.06] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-amber-200"
-            >
-              Product demonstration · illustrative data
-            </p>
-          </div>
-
-          <div
-            class="mt-12 grid auto-rows-[minmax(15rem,auto)] gap-4 lg:grid-cols-2"
-          >
-            <article
-              class="glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
-            >
-              <p class="eyebrow">Human gate</p>
-              <h3 class="mt-4 text-2xl md:text-3xl">
-                Confirmation arrives before durable work.
-              </h3>
-              <p class="mt-3 max-w-xl text-sm text-stone-400">
-                The operator reviews the brief before a connected writable
-                workspace receives a work request.
-              </p>
-              <div
-                class="mt-7 rounded-xl border border-pink/20 bg-pink/[0.055] p-4"
-              >
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <p class="font-mono text-xs uppercase text-pink">
-                      Owner decision required
-                    </p>
-                    <p class="mt-2 text-sm font-semibold text-white">
-                      Create the checkout-recovery work request?
-                    </p>
-                  </div>
-                  <span
-                    class="rounded-full border border-pink/20 px-2 py-1 font-mono text-xs uppercase text-pink"
-                    >Waiting</span
-                  >
-                </div>
-                <div class="mt-4 flex gap-2">
-                  <span
-                    class="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-ink"
-                    >Review brief</span
-                  ><span
-                    class="rounded-lg border border-white/10 px-3 py-2 text-xs text-stone-400"
-                    >Work request not created</span
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="receipt-proof glass-panel reveal relative overflow-hidden rounded-2xl p-6 md:p-8 [--delay:120ms]"
-            >
-              <p class="eyebrow">Evidence chain</p>
-              <h3 class="mt-4 text-2xl md:text-3xl">
-                Every attempt leaves a receipt.
-              </h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Sources, decisions, tests, costs, verification, timeouts, and
-                outcome-unknown states travel with the work.
-              </p>
-              <div class="mt-7 space-y-3">
-                <div class="flex items-center gap-3">
-                  <span class="size-2 rounded-full bg-cyan"></span
-                  ><span
-                    class="receipt-line h-px flex-1 bg-gradient-to-r from-cyan to-transparent [--receipt:1]"
-                  ></span
-                  ><span class="font-mono text-xs uppercase text-stone-400"
-                    >Source linked</span
-                  >
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="size-2 rounded-full bg-blue"></span
-                  ><span
-                    class="receipt-line h-px flex-1 bg-gradient-to-r from-blue to-transparent [--receipt:2]"
-                  ></span
-                  ><span class="font-mono text-xs uppercase text-stone-400"
-                    >Change reviewed</span
-                  >
-                </div>
-                <div class="flex items-center gap-3">
-                  <span class="size-2 rounded-full bg-lime"></span
-                  ><span
-                    class="receipt-line h-px flex-1 bg-gradient-to-r from-lime to-transparent [--receipt:3]"
-                  ></span
-                  ><span class="font-mono text-xs uppercase text-stone-400"
-                    >Proof returned</span
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
-            >
-              <div class="flex items-start justify-between gap-6">
-                <div>
-                  <p class="eyebrow">Mission economics</p>
-                  <h3 class="mt-4 text-2xl md:text-3xl">
-                    Cost and usage stay visible.
-                  </h3>
-                  <p class="mt-3 max-w-md text-sm text-stone-400">
-                    Spend is evidence too. Unknown cost stays unknown instead of
-                    becoming a clean zero.
-                  </p>
-                </div>
-                <div
-                  class="budget-ring grid size-24 shrink-0 place-items-center rounded-full p-2"
-                  aria-label="Illustrative budget used: 72 percent"
-                >
-                  <div
-                    class="grid size-full place-items-center rounded-full bg-panel text-center"
-                  >
-                    <span>
-                      <span class="block font-mono text-sm text-white">72%</span>
-                      <span class="mt-1 block font-mono text-[0.55rem] uppercase tracking-[0.08em] text-stone-400"
-                        >Example used</span
-                      >
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-7 grid grid-cols-3 gap-3">
-                <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-stone-400">
-                    Boundary
-                  </p>
-                  <p class="mt-2 text-sm font-semibold text-white">
-                    Owner named
-                  </p>
-                </div>
-                <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-stone-400">Used</p>
-                  <p class="mt-2 text-sm font-semibold text-white">Visible</p>
-                </div>
-                <div class="rounded-lg bg-white/[0.035] p-3">
-                  <p class="font-mono text-xs uppercase text-stone-400">
-                    Unknown
-                  </p>
-                  <p class="mt-2 text-sm font-semibold text-amber-200">
-                    Flagged
-                  </p>
-                </div>
-              </div>
-            </article>
-
-            <article
-              class="glass-panel relative overflow-hidden rounded-2xl p-6 md:p-8"
-            >
-              <p class="eyebrow">Truthful failure</p>
-              <h3 class="mt-4 text-2xl md:text-3xl">
-                Unavailable is not success.
-              </h3>
-              <p class="mt-3 max-w-xl text-sm text-stone-400">
-                Missing sources, blocked authority, failed verification, and
-                unavailable systems remain visible.
-              </p>
-              <div class="mt-7 grid gap-3 sm:grid-cols-2">
-                <div
-                  class="rounded-xl border border-amber-300/15 bg-amber-300/[0.045] p-4"
-                >
-                  <p class="font-mono text-xs uppercase text-amber-200">
-                    Blocked
-                  </p>
-                  <p class="mt-2 text-sm font-semibold text-white">
-                    Customer lifecycle source unavailable
-                  </p>
-                  <p class="mt-2 text-xs text-stone-400">
-                    Missing data is not reported as zero
-                  </p>
-                </div>
-                <div
-                  class="rounded-xl border border-white/8 bg-white/[0.025] p-4"
-                >
-                  <p class="font-mono text-xs uppercase text-stone-400">
-                    Next safe action
-                  </p>
-                  <p class="mt-2 text-sm font-semibold text-white">
-                    Keep the last verified state
-                  </p>
-                  <p class="mt-2 text-xs text-stone-400">
-                    Request tenant-scoped evidence before continuing
-                  </p>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="institutions"
-        class="section-pad border-y border-white/8 bg-white/[0.015]"
-      >
-        <div class="container-page">
-          <div class="reveal max-w-5xl">
-            <p class="eyebrow">Accountable capability</p>
-            <h2 class="mt-5 text-4xl md:text-6xl lg:text-7xl">
-              One company. Six institutions that own outcomes.
-            </h2>
-            <p class="mt-6 max-w-3xl text-stone-400">
-              Each mission gets only the capabilities it needs, with one
-              accountable owner at every handoff.
-            </p>
-          </div>
-
-          <div class="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-cyan/20 bg-cyan/8 font-mono text-cyan"
-              >
-                Be
-              </div>
-              <p class="eyebrow mt-8">Discover · Decide</p>
-              <h3 class="mt-3 text-2xl">Beacon</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Turns customer, product, market, support, and sales signals into
-                requirements, priorities, and the next mission.
-              </p>
-            </article>
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-pink/20 bg-pink/8 font-mono text-pink"
-              >
-                Cr
-              </div>
-              <p class="eyebrow mt-8 !text-pink">Design · Create</p>
-              <h3 class="mt-3 text-2xl">Craft</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Shapes journeys, interfaces, prototypes, copy, image, audio, and
-                video into experiences ready to build or distribute.
-              </p>
-            </article>
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-blue/20 bg-blue/8 font-mono text-blue"
-              >
-                Ae
-              </div>
-              <p class="eyebrow mt-8 !text-blue">Build · Verify · Operate</p>
-              <h3 class="mt-3 text-2xl">Aegis</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Architects, builds, tests, secures, deploys, observes, repairs,
-                and maintains meaningful software with evidence.
-              </p>
-            </article>
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-violet/20 bg-violet/8 font-mono text-violet"
-              >
-                Ra
-              </div>
-              <p class="eyebrow mt-8 !text-violet">Launch · Grow</p>
-              <h3 class="mt-3 text-2xl">Rally</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Activates positioning through launches, content, SEO, campaigns,
-                creative, experiments, and market learning.
-              </p>
-            </article>
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-lime/20 bg-lime/8 font-mono text-lime"
-              >
-                Br
-              </div>
-              <p class="eyebrow mt-8 !text-lime">Sell · Retain</p>
-              <h3 class="mt-3 text-2xl">Bridge</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Keeps prospecting, conversations, proposals, pipeline,
-                onboarding, renewals, and expansion connected.
-              </p>
-            </article>
-            <article
-              class="institution-card glass-panel rounded-2xl p-6"
-            >
-              <div
-                class="institution-mark grid size-12 place-items-center rounded-xl border border-amber-300/20 bg-amber-300/[0.07] font-mono text-amber-200"
-              >
-                Re
-              </div>
-              <p class="eyebrow mt-8 !text-amber-200">Support · Learn</p>
-              <h3 class="mt-3 text-2xl">Resolve</h3>
-              <p class="relative z-10 mt-3 text-sm text-stone-400">
-                Answers conversations from verified knowledge, escalates
-                uncertainty, and turns recurring pain into product evidence.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-pad">
-        <div class="container-page">
-          <div
-            class="reveal grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end"
-          >
+        <div class="offer-rows">
+          <article>
+            <h3>Business workflow automation</h3>
             <div>
-              <p class="eyebrow">The return package</p>
-              <h2 class="mt-5 text-4xl md:text-6xl">
-                A completed mission returns more than an answer.
-              </h2>
+              <p>
+                Sales, finance, support, hiring, reporting. We connect the systems you already have
+                with n8n, and add Hermes agents where a job needs reading, judgement or a decent
+                first draft.
+              </p>
+              <p>The dull parts run by themselves. The delicate parts stop and ask.</p>
             </div>
-            <p class="max-w-2xl text-stone-400 lg:justify-self-end">
-              It returns reviewable outputs, operating evidence, preserved
-              context, explicit uncertainty, and the next product signal.
+          </article>
+          <article>
+            <h3>Agentic software development</h3>
+            <div>
+              <p>
+                We build your product or internal tool with coding agents doing much of the typing,
+                and engineers who answer for the result.
+              </p>
+              <p>You review working software. You need not learn a new vocabulary to do it.</p>
+            </div>
+          </article>
+          <article>
+            <h3>A software factory of your own</h3>
+            <div>
+              <p>
+                For teams who ship software: bugs, updates and agreed features go in, and tested
+                changes come out. It runs on your machines, your tests judge its work, and you decide
+                how much it may do alone.
+              </p>
+              <p>
+                Ours is called Sindri. We do not talk about it much, but it is
+                <a href="blog/how-sindri-works/">explained here</a>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band proof-band" id="proof" aria-labelledby="proof-title">
+        <div class="wrap">
+          <h2 id="proof-title">We tried it on ourselves first.</h2>
+          <p class="lede">
+            These are our own products, so if the factory had made a mess, we would have been the ones
+            clearing it up.
+          </p>
+
+          <div class="exhibits">
+            <figure class="exhibit" data-draw>
+              <h3>Five live errors, fixed in one day</h3>
+              <ul class="bars" aria-label="Minutes from start to merged fix, for each error">
+                <li style="--m:20;--i:0"><span class="bar"></span><span class="min">20&nbsp;min</span></li>
+                <li style="--m:20;--i:1"><span class="bar"></span><span class="min">20&nbsp;min</span></li>
+                <li style="--m:43;--i:2"><span class="bar"></span><span class="min">43&nbsp;min</span></li>
+                <li style="--m:28;--i:3"><span class="bar"></span><span class="min">28&nbsp;min</span></li>
+                <li style="--m:22;--i:4"><span class="bar"></span><span class="min">22&nbsp;min</span></li>
+              </ul>
+              <figcaption>
+                From start to merged fix in our leave management product, 9&nbsp;December 2026. Nobody
+                stepped in, and each fix came with a new test.
+                <a href="blog/your-customers-find-the-bugs-first/">Read how it went</a>
+              </figcaption>
+            </figure>
+
+            <figure class="exhibit" data-draw>
+              <h3>Fifteen planned features, finished by Wednesday</h3>
+              <ol class="days">
+                <li><span class="dots" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span><span><b>6</b> by Monday midnight</span></li>
+                <li><span class="dots" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i></span><span><b>13</b> by Tuesday midnight</span></li>
+                <li><span class="dots" aria-hidden="true"><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i class="past"></i><i style="--i:13"></i><i style="--i:14"></i></span><span><b>15</b> by eleven on Wednesday</span></li>
+              </ol>
+              <figcaption>
+                Built, tested and merged one after another in our code quality product. Work began on
+                the evening of Sunday, 20&nbsp;December 2026.
+                <a href="blog/your-roadmap-is-stuck-behind-your-team/">Read how it went</a>
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="honest">
+            Both results come from software work. We have not published figures for our business
+            workflows, so you will not find any here.
+          </p>
+
+          <div class="doors">
+            <a href="software-founders/">
+              <span class="quote">You asked on Monday. It is now Thursday.</span>
+              <span>For people who run a software company</span>
+            </a>
+            <a href="solo-developers/">
+              <span class="quote">You are one person. The backlog has not noticed.</span>
+              <span>For developers who are the whole department</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap part" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Who turns up</h2>
+
+        <article class="person-lead">
+          <img
+            src="assets/people/prakash-poudel-sharma.webp"
+            alt="Prakash Poudel Sharma, smiling, in a dark suit and tie"
+            width="880"
+            height="1100"
+            loading="lazy"
+          />
+          <div>
+            <h3>Prakash Poudel Sharma</h3>
+            <p class="role">Founder. Does the audit, and builds what it finds.</p>
+            <p>
+              Prakash is a product manager and software builder in Kathmandu, with more than a decade
+              of making software and eight years of running a product engineering studio.
+            </p>
+            <p>
+              That means the first conversation is with somebody who has written the code, planned
+              the product and run the company. It tends to keep the advice practical.
+            </p>
+            <p>
+              <a href="https://www.sharmaprakash.com.np/resume/">Prakash’s experience</a>
+              <a href="https://www.sharmaprakash.com.np/">Prakash’s writing</a>
             </p>
           </div>
-          <div class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6"
-            >
-              <span class="font-mono text-xs uppercase text-cyan"
-                >01 · Direction</span
-              >
-              <h3 class="mt-5 text-xl">A decision-ready brief</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Problem, business case, requirement, acceptance criteria, and
-                named owner.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:70ms]"
-            >
-              <span class="font-mono text-xs uppercase text-blue"
-                >02 · Production</span
-              >
-              <h3 class="mt-5 text-xl">Reviewable work</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Design, software, campaigns, relationship actions, or support
-                resolutions.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:140ms]"
-            >
-              <span class="font-mono text-xs uppercase text-pink"
-                >03 · Proof</span
-              >
-              <h3 class="mt-5 text-xl">Evidence and economics</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Sources, reviews, verification state, cost context, approvals,
-                and failures.
-              </p>
-            </article>
-            <article
-              class="output-card glass-panel reveal relative rounded-2xl p-6 [--delay:210ms]"
-            >
-              <span class="font-mono text-xs uppercase text-lime"
-                >04 · Learning</span
-              >
-              <h3 class="mt-5 text-xl">The next signal</h3>
-              <p class="mt-3 text-sm text-stone-400">
-                Production, market, sales, and support evidence returns to
-                Beacon.
-              </p>
-            </article>
+        </article>
+
+        <article class="person-tests">
+          <div class="prabin">
+            <img
+              src="assets/people/prabin-poudel.webp"
+              alt="Prabin Poudel, in a grey suit and bow tie"
+              width="520"
+              height="520"
+              loading="lazy"
+            />
+            <div>
+              <h3>Prabin Poudel</h3>
+              <p class="role">Makes sure the tests mean something.</p>
+            </div>
           </div>
+          <div class="tests-story">
+            <p class="big">An AI wrote the tests and they all pass. That is when Prabin gets suspicious.</p>
+            <p>
+              Agents write tests by the hundred. Some never touch the logic that matters, so they
+              stay cheerful while the product is wrong. Prabin finds those and replaces them with
+              tests that notice.
+            </p>
+            <p>
+              He is a Ruby on Rails consultant, the creator of
+              <a href="https://minitestrails.com/">Minitest Rails</a>, a free guide to testing, and of
+              <a href="https://coolprobn.gumroad.com/l/minitest-expert?layout=profile">minitest-expert</a>,
+              a skill that teaches coding agents to test properly. He is
+              <a href="https://x.com/coolprobn">@coolprobn</a> on X.
+            </p>
+          </div>
+          <figure class="lab" id="lab" data-broken="true">
+            <pre><code>def total
+  subtotal<span class="cut"> - discount</span>
+end</code></pre>
+            <div class="lab-control">
+              <p id="lab-state" role="status">The discount is gone. Customers pay too much.</p>
+              <button type="button" class="needs-js" id="break">Put the discount back</button>
+            </div>
+            <ul>
+              <li>
+                <span>The test an agent wrote</span>
+                <code>assert order.total</code>
+                <strong id="weak">Passes. Oh dear.</strong>
+              </li>
+              <li>
+                <span>The test Prabin wants</span>
+                <code>assert_equal 90, order.total</code>
+                <strong id="strong" data-fails="true">Fails, as it should</strong>
+              </li>
+            </ul>
+            <figcaption>A small example: a subtotal of 100 and a discount of 10.</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section class="wrap part answers" id="answers" aria-labelledby="answers-title">
+        <h2 id="answers-title">Fair questions</h2>
+        <div>
+          <details>
+            <summary><h3>Is this going to replace my team?</h3></summary>
+            <p>
+              That is your decision, and a poor reason to call us. We go after the work nobody was
+              hired to do and everybody ends up doing.
+            </p>
+          </details>
+          <details>
+            <summary><h3>Which decisions stay with us?</h3></summary>
+            <p>
+              Whichever you name. We would start with money, contracts, access to private records and
+              anything a customer reads. You can loosen it later, once you have watched it work.
+            </p>
+          </details>
+          <details>
+            <summary><h3>What happens when an agent gets it wrong?</h3></summary>
+            <p>
+              Sometimes one will, so we plan for it. A job has a place to stop, a person to ask and a
+              record of what happened. In software, your own tests judge the work, and a change that
+              fails them does not go through.
+            </p>
+          </details>
+          <details>
+            <summary><h3>Do we have to change the tools we use?</h3></summary>
+            <p>
+              Preferably not. n8n sits between the systems you already have and moves work from one to
+              the next. Hermes agents join in where something has to be read, weighed or written.
+            </p>
+          </details>
+          <details>
+            <summary><h3>We are not a software company. Is this for us?</h3></summary>
+            <p>
+              Yes. If work reaches you by email, waits in a spreadsheet and leaves as a document, we
+              have plenty to talk about.
+            </p>
+          </details>
         </div>
       </section>
 
-      <section
-        id="answers"
-        class="section-pad border-y border-white/8 bg-white/[0.015]"
-      >
-        <div class="container-page reveal grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+      <section class="band closing" id="mission-brief" aria-labelledby="book-title">
+        <div class="wrap">
           <div>
-            <p class="eyebrow">Questions worth answering</p>
-            <h2 class="mt-5 text-4xl md:text-5xl">
-              Before consequential work moves.
-            </h2>
-          </div>
-          <div class="divide-y divide-white/10 border-y border-white/10">
-            <details class="group py-6" open>
-              <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
-              >
-                What is Tokdio in practice?<span
-                  class="font-mono text-cyan transition group-open:rotate-45"
-                  >+</span
-                >
-              </summary>
-              <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Tokdio is a human-governed mission system—not a self-serve SaaS
-                seat or an autonomous agency. You bring a bounded outcome;
-                Tokdio assembles the crew and operating tools while your people
-                retain authority over consequential decisions.
-              </p>
-            </details>
-            <details class="group py-6">
-              <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
-              >
-                Do we need every institution?<span
-                  class="font-mono text-cyan transition group-open:rotate-45"
-                  >+</span
-                >
-              </summary>
-              <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                No. Tokdio assembles the smallest responsible institution set
-                for the mission. A narrow engineering repair may need only
-                Aegis; a launch may connect Beacon, Craft, Aegis, and Rally.
-              </p>
-            </details>
-            <details class="group py-6">
-              <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
-              >
-                What decisions stay human?<span
-                  class="font-mono text-cyan transition group-open:rotate-45"
-                  >+</span
-                >
-              </summary>
-              <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Authority is mission-specific. Sensitive publication, material
-                spend, production mutation, contractual commitments, and final
-                accountability remain inside explicit owner-defined gates.
-              </p>
-            </details>
-            <details class="group py-6">
-              <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
-              >
-                What happens when evidence is missing?<span
-                  class="font-mono text-cyan transition group-open:rotate-45"
-                  >+</span
-                >
-              </summary>
-              <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                The gap remains visible. Crews surface uncertainty, blocked
-                access, unavailable systems, and failed verification instead of
-                converting them into invented confidence.
-              </p>
-            </details>
-            <details class="group py-6">
-              <summary
-                class="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-white"
-              >
-                How do we start?<span
-                  class="font-mono text-cyan transition group-open:rotate-45"
-                  >+</span
-                >
-              </summary>
-              <p class="mt-4 max-w-3xl text-sm text-stone-400">
-                Build a local mission brief from a goal, backlog, risk, customer
-                signal, or operating mess. Review the outcome, evidence,
-                constraints, authority, budget, and first durable action before
-                choosing to send it.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="relative overflow-hidden py-24 md:py-36">
-        <div class="container-page reveal relative text-center">
-          <h2
-            class="mx-auto mt-6 max-w-6xl text-5xl leading-[0.96] md:text-7xl lg:text-8xl"
-          >
-            Make the mission reviewable before it moves.
-          </h2>
-          <p
-            class="mx-auto mt-7 max-w-2xl text-stone-400"
-          >
-            Turn the goal, backlog, signal, risk, or mess into a brief with a
-            bounded outcome, available evidence, proposed crew, and explicit
-            human gate.
-          </p>
-          <div
-            class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"
-          >
-            <a class="button-primary" href="#mission-brief"
-              ><span class="relative">Build a mission brief</span
-              ></a
-            ><a class="button-secondary" href="#mission"
-              >Explore the eight-stage flow</a
+            <h2 id="book-title">Show us the pile.</h2>
+            <p class="lede">
+              The audit begins with a 45-minute video call. Bring the job that annoys you most. You need not
+              tidy it up first.
+            </p>
+            <a
+              class="primary"
+              href="https://calendar.app.google/KMPNnkNsJUzBbBg66"
+              target="_blank"
+              rel="noopener"
+              >Choose a time</a
             >
+            <p class="small">Opens Prakash’s Google booking page in a new tab.</p>
+          </div>
+
+          <div class="signup">
+            <form id="brief" novalidate>
+              <h3>Rather write first?</h3>
+              <fieldset>
+                <legend>What should we look at? <span>Optional</span></legend>
+                <div class="checks">
+                  <label><input type="checkbox" name="job" value="New enquiries" data-job="leads" /> <span>New enquiries</span></label>
+                  <label><input type="checkbox" name="job" value="Late invoices" data-job="invoices" /> <span>Late invoices</span></label>
+                  <label><input type="checkbox" name="job" value="The same question, again" data-job="support" /> <span>The same question, again</span></label>
+                  <label><input type="checkbox" name="job" value="The Monday report" data-job="report" /> <span>The Monday report</span></label>
+                  <label><input type="checkbox" name="job" value="A new starter" data-job="starter" /> <span>A new starter</span></label>
+                  <label><input type="checkbox" name="job" value="The bug nobody has got to" data-job="bug" /> <span>The bug nobody has got to</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="pain">The job that annoys you most</label>
+                <textarea id="pain" name="pain" rows="4" aria-describedby="pain-error"></textarea>
+                <p class="field-error" id="pain-error"></p>
+              </div>
+              <button type="submit">Prepare my email</button>
+              <p class="small">
+                This writes an email for you to send. Nothing leaves this page until you send it.
+              </p>
+            </form>
+            <div id="ready" tabindex="-1" hidden>
+              <h3>Your email is ready to send</h3>
+              <p>It has not been sent yet. Open it in your email app, or copy it.</p>
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" rows="11" readonly></textarea>
+              </div>
+              <div class="actions">
+                <a class="primary" id="open-email" href="mailto:mission@tokdio.com">Open in my email app</a>
+                <button type="button" class="plain" id="copy">Copy the message</button>
+                <button type="button" class="plain" id="edit">Change it</button>
+              </div>
+              <p class="small" id="copy-state" role="status"></p>
+            </div>
+            <p class="small">
+              Our address is <a href="mailto:mission@tokdio.com">mission@tokdio.com</a>.
+            </p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="border-t border-white/8 py-8">
-      <div
-        class="container-page flex flex-col gap-5 text-sm text-stone-400 sm:flex-row sm:items-center sm:justify-between"
-      >
-        <div>
-          <span class="font-semibold text-white">tokdio</span
-          ><span class="ml-3">Humans set direction. Crews keep it moving.</span>
-        </div>
-        <div class="flex gap-6">
-          <a class="transition hover:text-white" href="blog/">Blog</a>
-          <a class="transition hover:text-white" href="#top"
-            >Back to top</a
-          >
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <div class="footer-links">
+          <a href="software-founders/">Software founders</a>
+          <a href="solo-developers/">Solo developers</a>
+          <a href="sindri/">Sindri early access</a>
+          <a href="blog/">Blog</a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        "use strict";
-
-        var reduceMotion = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        );
-        var compactMotion = window.matchMedia("(max-width: 767px)");
-        var stages = [
-          {
-            owner: "Beacon owns Discover",
-            title: "Turn signals into a decision worth funding.",
-            story:
-              "Research customer conversations, product analytics, operational evidence, market context, and business constraints.",
-            output: "Problem brief + bounded work request",
-            gate: "Confirm problem framing and durable request",
-            state: "In review",
-            action:
-              "Reconciling customer evidence before proposing bounded work.",
-            status: "Reviewing scope",
-            evidence: "Sources: analytics, support, customer context",
-            rows: [
-              "Checkout analytics segmented",
-              "Support themes reconciled",
-              "Acceptance criteria drafted",
-            ],
-          },
-          {
-            owner: "Craft owns Design",
-            title: "Give the decision a form people can use.",
-            story:
-              "Map the journey, prototype the flow, write interface copy, and create the experience and creative specification.",
-            output: "Build-ready experience spec",
-            gate: "Approve the experience",
-            state: "Prototyping",
-            action:
-              "Mapping the failure journey and testing three recovery concepts against the approved requirement.",
-            status: "Shaping",
-            evidence: "Evidence: prototype + decision log",
-            rows: [
-              "Journey friction mapped",
-              "Recovery variants prototyped",
-              "Experience decision recorded",
-            ],
-          },
-          {
-            owner: "Aegis owns Build",
-            title: "Turn the approved experience into reviewable change.",
-            story:
-              "Implement application, data, integrations, infrastructure, and migrations against the accepted requirement.",
-            output: "Reviewable implementation",
-            gate: "Approve consequential scope",
-            state: "Building",
-            action:
-              "Implementing the recovery path with scoped repository and data authority.",
-            status: "Building",
-            evidence: "Evidence: changes linked to requirement",
-            rows: [
-              "Implementation scoped",
-              "Changes linked to brief",
-              "Review context assembled",
-            ],
-          },
-          {
-            owner: "Aegis owns Verify",
-            title: "Prove the work before confidence travels.",
-            story:
-              "Run functional, integration, regression, accessibility, performance, quality, security, and independent verification.",
-            output: "Release verdict + test evidence",
-            gate: "Accept residual risk",
-            state: "Verifying",
-            action:
-              "Running critical-path, accessibility, security, and regression evidence against the release candidate.",
-            status: "Verifying",
-            evidence: "Evidence: passing and failing proof retained",
-            rows: [
-              "Critical path exercised",
-              "Quality findings resolved",
-              "Release verdict prepared",
-            ],
-          },
-          {
-            owner: "Aegis owns Release",
-            title: "Move the change while keeping a safe return path.",
-            story:
-              "Deploy, migrate, observe health and errors, and roll back or remediate when evidence requires it.",
-            output: "Release candidate + deploy plan",
-            gate: "Approve production mutation",
-            state: "Awaiting owner",
-            action:
-              "Release candidate is ready. Production remains unchanged until the owner gate clears.",
-            status: "Human gate",
-            evidence: "Evidence: deploy plan + rollback path",
-            rows: [
-              "Release candidate sealed",
-              "Rollback path verified",
-              "Production approval requested",
-            ],
-          },
-          {
-            owner: "Rally owns Launch",
-            title: "Bring the release and its market together.",
-            story:
-              "Activate positioning through content, SEO, email, social, creative, campaigns, ads, and measurable experiments.",
-            output: "Published launch + attribution",
-            gate: "Approve public claims",
-            state: "Activating",
-            action:
-              "Preparing the launch narrative, channel plan, creative package, and attribution contract.",
-            status: "Activating",
-            evidence: "Evidence: claims mapped to proof",
-            rows: [
-              "Positioning aligned",
-              "Creative package reviewed",
-              "Attribution activated",
-            ],
-          },
-          {
-            owner: "Bridge owns Sell",
-            title: "Turn demand into a relationship that remembers.",
-            story:
-              "Prospect, qualify, preserve CRM context, manage proposals, onboarding, renewal, and expansion.",
-            output: "Relationship record + next action",
-            gate: "Approve commercial commitment",
-            state: "Engaging",
-            action:
-              "Connecting qualified demand to relationship context, commitments, and accountable next actions.",
-            status: "Engaging",
-            evidence: "Evidence: commitments attributed",
-            rows: [
-              "Demand qualified",
-              "Context preserved",
-              "Next action owned",
-            ],
-          },
-          {
-            owner: "Resolve owns Support",
-            title: "Resolve the issue and return the learning.",
-            story:
-              "Answer from verified knowledge, triage conversations, escalate uncertainty, and detect recurring customer pain.",
-            output: "Resolution + next product signal",
-            gate: "Approve knowledge promotion",
-            state: "Learning",
-            action:
-              "Resolving customer conversations and routing recurring friction back into the next Beacon decision.",
-            status: "Closing loop",
-            evidence: "Evidence: resolution + recurring theme",
-            rows: [
-              "Resolution verified",
-              "Knowledge candidate drafted",
-              "Signal returned to Beacon",
-            ],
-          },
-        ];
-
-        var missions = {
-          signal: {
-            title: "Customer signal → bounded work request",
-            outcome: "Find and fix the recurring checkout friction.",
-            crew: "Beacon → Craft → Aegis",
-            evidence: "Customer conversations + product analytics",
-            gate: "Approve the problem and success measure",
-          },
-          launch: {
-            title: "Product launch → complete route to learning",
-            outcome: "Take the new product from concept to market learning.",
-            crew: "Beacon → Craft → Aegis → Rally",
-            evidence: "Market case + approved experience",
-            gate: "Approve scope, release, and public claims",
-          },
-          risk: {
-            title: "Operational risk → verified safe path",
-            outcome: "Contain the failure and build a verified safe path.",
-            crew: "Aegis → Resolve → Beacon",
-            evidence: "Logs + incidents + affected customer context",
-            gate: "Approve production mutation and residual risk",
-          },
-          growth: {
-            title: "Growth bottleneck → measurable experiment",
-            outcome: "Find where demand stops and restore the loop.",
-            crew: "Beacon → Rally → Bridge → Resolve",
-            evidence: "Attribution + pipeline + customer conversations",
-            gate: "Approve the experiment and spend boundary",
-          },
-        };
-
-        var HUMAN_GATE_INDEX = 4;
-        var currentStage = 0;
-        var storyPaused = true;
-        var storyStarted = false;
-        var storyInView = true;
-        var awaitingGate = false;
-        var gateAcknowledged = false;
-        var resumeAfterGate = false;
-        var flowTimer = null;
-        var flowExperience = document.getElementById("flow-experience");
-        var flowRail = document.getElementById("flow-rail");
-        var stagePanel = document.getElementById("stage-panel");
-        var heroConsole = document.getElementById("hero-console");
-        var flowTabs = Array.prototype.slice.call(
-          document.querySelectorAll("[data-flow-tab]"),
-        );
-        var heroStages = Array.prototype.slice.call(
-          document.querySelectorAll("[data-stage]"),
-        );
-        var missionOptions = Array.prototype.slice.call(
-          document.querySelectorAll("[data-mission]"),
-        );
-
-        function text(id, value) {
-          var node = document.getElementById(id);
-          if (node) node.textContent = value;
-        }
-
-        function setStage(index, userInitiated) {
-          var previousStage = currentStage;
-          var nextStage = (index + stages.length) % stages.length;
-          if (nextStage === 0 && previousStage !== 0) {
-            gateAcknowledged = false;
-          }
-          if (userInitiated && nextStage > HUMAN_GATE_INDEX) {
-            gateAcknowledged = true;
-            awaitingGate = false;
-          }
-          currentStage = nextStage;
-          var stage = stages[currentStage];
-          flowTabs.forEach(function (tab, tabIndex) {
-            var active = tabIndex === currentStage;
-            tab.id = "flow-tab-" + String(tabIndex);
-            tab.setAttribute("aria-selected", String(active));
-            tab.setAttribute("tabindex", active ? "0" : "-1");
-          });
-          heroStages.forEach(function (node, nodeIndex) {
-            node.setAttribute(
-              "data-active",
-              String(nodeIndex === currentStage),
-            );
-            node.setAttribute(
-              "data-complete",
-              String(nodeIndex < currentStage),
-            );
-          });
-          document.documentElement.style.setProperty(
-            "--flow-progress",
-            String((currentStage + 1) * 12.5) + "%",
-          );
-          text("stage-owner", stage.owner);
-          text("stage-title", stage.title);
-          text("stage-story", stage.story);
-          text("stage-output", stage.output);
-          text("stage-gate", stage.gate);
-          text("stage-state", stage.state);
-          text("evidence-one", stage.rows[0]);
-          text("evidence-two", stage.rows[1]);
-          text("evidence-three", stage.rows[2]);
-          text("hero-owner", stage.owner);
-          text("hero-status", "Example: " + stage.status.toLowerCase());
-          text("hero-action", stage.action);
-          text("hero-output", stage.output);
-          text("hero-evidence", stage.evidence);
-          text("hero-gate", stage.gate);
-          text(
-            "flow-step",
-            "Stage " +
-              String(currentStage + 1) +
-              " of " +
-              String(stages.length) +
-              " · " +
-              stage.owner.split(" owns ")[1],
-          );
-          var meter = document.getElementById("hero-meter");
-          if (meter)
-            meter.style.width = String((currentStage + 1) * 12.5) + "%";
-          if (stagePanel) {
-            stagePanel.setAttribute(
-              "aria-labelledby",
-              "flow-tab-" + String(currentStage),
-            );
-            stagePanel.classList.remove("is-changing");
-            void stagePanel.offsetWidth;
-            stagePanel.classList.add("is-changing");
-          }
-          if (heroConsole && !reduceMotion.matches) {
-            heroConsole.classList.remove("is-stage-changing");
-            void heroConsole.offsetWidth;
-            heroConsole.classList.add("is-stage-changing");
-          }
-          if (compactMotion.matches && flowRail) {
-            window.requestAnimationFrame(function () {
-              var activeTab = flowTabs[currentStage];
-              var targetLeft =
-                activeTab.offsetLeft -
-                (flowRail.clientWidth - activeTab.clientWidth) / 2;
-              flowRail.scrollTo({
-                left: Math.max(0, targetLeft),
-                behavior:
-                  userInitiated && !reduceMotion.matches ? "smooth" : "auto",
-              });
-            });
-          }
-          if (currentStage === HUMAN_GATE_INDEX && !gateAcknowledged) {
-            resumeAfterGate = !storyPaused;
-            awaitingGate = true;
-            stopStoryTimer();
-          } else if (currentStage !== HUMAN_GATE_INDEX) {
-            awaitingGate = false;
-          }
-          updateToggle();
-          if (userInitiated && !awaitingGate) restartStory();
-        }
-
-        function stopStoryTimer() {
-          window.clearInterval(flowTimer);
-          flowTimer = null;
-          if (flowExperience)
-            flowExperience.setAttribute("data-autoplay", "false");
-        }
-
-        function startStory() {
-          stopStoryTimer();
-          var canRun =
-            !storyPaused &&
-            !awaitingGate &&
-            storyInView &&
-            !reduceMotion.matches &&
-            !document.hidden;
-          if (flowExperience)
-            flowExperience.setAttribute("data-autoplay", String(canRun));
-          if (!canRun) return;
-          flowTimer = window.setInterval(function () {
-            setStage(currentStage + 1, false);
-          }, 6800);
-        }
-
-        function restartStory() {
-          stopStoryTimer();
-          if (!storyPaused && !awaitingGate) startStory();
-        }
-
-        function updateToggle() {
-          var button = document.getElementById("flow-toggle");
-          var note = document.getElementById("flow-motion-note");
-          if (!button) return;
-          if (reduceMotion.matches) {
-            button.disabled = true;
-            button.setAttribute("aria-pressed", "true");
-            text("flow-toggle-icon", "■");
-            text("flow-toggle-label", "Auto-advance off");
-            if (note)
-              note.textContent =
-                "Auto-advance is disabled by your reduced-motion system preference.";
-            return;
-          }
-          button.disabled = false;
-          button.setAttribute(
-            "aria-pressed",
-            String(storyPaused || awaitingGate),
-          );
-          if (awaitingGate) {
-            text("flow-toggle-icon", "→");
-            text("flow-toggle-label", "Continue example");
-            if (note)
-              note.textContent =
-                "Owner approval required. Example paused before production.";
-            return;
-          }
-          text("flow-toggle-icon", storyPaused ? "▶" : "Ⅱ");
-          text(
-            "flow-toggle-label",
-            storyPaused
-              ? storyStarted
-                ? "Resume auto-advance"
-                : "Start auto-advance"
-              : "Pause auto-advance",
-          );
-          if (note)
-            note.textContent =
-              compactMotion.matches && storyPaused
-                ? "The lifecycle is manual by default on small screens."
-                : "";
-        }
-
-        flowTabs.forEach(function (tab, index) {
-          tab.addEventListener("click", function () {
-            setStage(index, true);
-          });
-          tab.addEventListener("keydown", function (event) {
-            if (
-              event.key !== "ArrowRight" &&
-              event.key !== "ArrowLeft" &&
-              event.key !== "Home" &&
-              event.key !== "End"
-            )
-              return;
-            event.preventDefault();
-            var target =
-              event.key === "Home"
-                ? 0
-                : event.key === "End"
-                  ? stages.length - 1
-                  : currentStage + (event.key === "ArrowRight" ? 1 : -1);
-            setStage(target, true);
-            flowTabs[currentStage].focus();
-          });
-        });
-
-        var flowToggle = document.getElementById("flow-toggle");
-        if (flowToggle)
-          flowToggle.addEventListener("click", function () {
-            if (awaitingGate) {
-              gateAcknowledged = true;
-              awaitingGate = false;
-              storyPaused = !resumeAfterGate;
-              setStage(HUMAN_GATE_INDEX + 1, true);
-              return;
-            }
-            storyPaused = !storyPaused;
-            if (!storyPaused) storyStarted = true;
-            updateToggle();
-            startStory();
-          });
-        if (flowExperience) {
-          flowExperience.addEventListener("mouseenter", function () {
-            stopStoryTimer();
-          });
-          flowExperience.addEventListener("mouseleave", startStory);
-          flowExperience.addEventListener("focusin", function () {
-            stopStoryTimer();
-          });
-          flowExperience.addEventListener("focusout", function (event) {
-            if (!flowExperience.contains(event.relatedTarget)) startStory();
-          });
-        }
-
-        if (heroConsole) {
-          heroConsole.addEventListener("mouseenter", function () {
-            stopStoryTimer();
-          });
-          heroConsole.addEventListener("mouseleave", startStory);
-        }
-
-        if ("IntersectionObserver" in window) {
-          var storyVisibility = { top: false, mission: false };
-          var storyObserver = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                storyVisibility[entry.target.id] = entry.isIntersecting;
-              });
-              storyInView = storyVisibility.top || storyVisibility.mission;
-              if (storyInView) startStory();
-              else stopStoryTimer();
-            },
-            { threshold: 0.05 },
-          );
-          [document.getElementById("top"), document.getElementById("mission")]
-            .filter(Boolean)
-            .forEach(function (section) {
-              storyObserver.observe(section);
-            });
-        }
-
-        var outcomeField = document.getElementById("mission-outcome");
-        var evidenceField = document.getElementById("mission-evidence");
-        var gateField = document.getElementById("mission-gate");
-        var briefResult = document.getElementById("brief-result");
-        var briefText = "";
-
-        function selectMission(button, shouldFocus) {
-          var mission = missions[button.getAttribute("data-mission")];
-          missionOptions.forEach(function (item) {
-            var active = item === button;
-            item.setAttribute("aria-checked", String(active));
-            item.setAttribute("tabindex", active ? "0" : "-1");
-          });
-          var card = document.getElementById("brief-card");
-          if (card) {
-            card.classList.remove("is-changing");
-            void card.offsetWidth;
-            card.classList.add("is-changing");
-          }
-          text("brief-title", mission.title);
-          text("brief-crew", mission.crew);
-          if (outcomeField) outcomeField.value = mission.outcome;
-          if (evidenceField) evidenceField.value = mission.evidence;
-          if (gateField) gateField.value = mission.gate;
-          if (briefResult) {
-            briefResult.classList.add("hidden");
-            briefResult.classList.remove("is-ready");
-          }
-          if (shouldFocus) button.focus();
-        }
-
-        missionOptions.forEach(function (button, index) {
-          button.addEventListener("click", function () {
-            selectMission(button, false);
-          });
-          button.addEventListener("keydown", function (event) {
-            if (
-              event.key !== "ArrowRight" &&
-              event.key !== "ArrowLeft" &&
-              event.key !== "ArrowDown" &&
-              event.key !== "ArrowUp" &&
-              event.key !== "Home" &&
-              event.key !== "End"
-            )
-              return;
-            event.preventDefault();
-            var nextIndex =
-              event.key === "Home"
-                ? 0
-                : event.key === "End"
-                  ? missionOptions.length - 1
-                  : (index +
-                      (event.key === "ArrowRight" || event.key === "ArrowDown"
-                        ? 1
-                        : -1) +
-                      missionOptions.length) %
-                    missionOptions.length;
-            selectMission(missionOptions[nextIndex], true);
-          });
-        });
-
-        var briefForm = document.getElementById("mission-brief-form");
-        if (briefForm)
-          briefForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            var outcome = outcomeField ? outcomeField.value.trim() : "";
-            var evidence = evidenceField ? evidenceField.value.trim() : "";
-            var gate = gateField ? gateField.value.trim() : "";
-            if (outcomeField)
-              outcomeField.setCustomValidity(
-                outcome ? "" : "Name the outcome you want to move.",
-              );
-            if (gateField)
-              gateField.setCustomValidity(
-                gate ? "" : "Name the decision that must stay human.",
-              );
-            if (!briefForm.reportValidity()) return;
-
-            var selected = document.querySelector(
-              '[data-mission][aria-checked="true"]',
-            );
-            var mission = missions[selected.getAttribute("data-mission")];
-            briefText =
-              "TOKDIO MISSION BRIEF\n\n" +
-              "Outcome\n" +
-              outcome +
-              "\n\nEvidence already available\n" +
-              (evidence || "Not yet identified") +
-              "\n\nProposed crew\n" +
-              mission.crew +
-              "\n\nDecision that stays human\n" +
-              gate +
-              "\n\nFirst action after approval\nCreate work only after explicit confirmation.";
-
-            text(
-              "brief-result-summary",
-              "Outcome: " +
-                outcome +
-                " Proposed crew: " +
-                mission.crew +
-                ". Human gate: " +
-                gate +
-                ".",
-            );
-            var copySource = document.getElementById("brief-copy-source");
-            if (copySource) copySource.value = briefText;
-            var email = document.getElementById("brief-email");
-            if (email)
-              email.href =
-                "mailto:mission@tokdio.com?subject=" +
-                encodeURIComponent("Tokdio mission: " + outcome.slice(0, 72)) +
-                "&body=" +
-                encodeURIComponent(briefText);
-            if (briefResult) {
-              briefResult.classList.remove("hidden");
-              briefResult.classList.remove("is-ready");
-              void briefResult.offsetWidth;
-              briefResult.classList.add("is-ready");
-              briefResult.focus();
-            }
-          });
-
-        var copyBrief = document.getElementById("copy-brief");
-        if (copyBrief)
-          copyBrief.addEventListener("click", function () {
-            function copied() {
-              text("copy-brief", "Brief copied");
-              copyBrief.classList.add("is-confirmed");
-              window.setTimeout(function () {
-                text("copy-brief", "Copy brief");
-                copyBrief.classList.remove("is-confirmed");
-              }, 1800);
-            }
-            function fallbackCopy() {
-              var source = document.getElementById("brief-copy-source");
-              if (!source) return;
-              source.select();
-              if (document.execCommand("copy")) copied();
-            }
-            if (navigator.clipboard && window.isSecureContext)
-              navigator.clipboard
-                .writeText(briefText)
-                .then(copied, fallbackCopy);
-            else fallbackCopy();
-          });
-
-        var mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-        var mobileMenu = document.getElementById("mobile-menu");
-
-        function setMobileMenu(open) {
-          if (!mobileMenuToggle || !mobileMenu) return;
-          mobileMenu.setAttribute("data-open", String(open));
-          mobileMenu.setAttribute("aria-hidden", String(!open));
-          mobileMenuToggle.setAttribute("aria-expanded", String(open));
-          mobileMenuToggle.setAttribute(
-            "aria-label",
-            open ? "Close navigation" : "Open navigation",
-          );
-          text("mobile-menu-icon", open ? "×" : "☰");
-        }
-
-        if (mobileMenuToggle)
-          mobileMenuToggle.addEventListener("click", function () {
-            setMobileMenu(
-              mobileMenuToggle.getAttribute("aria-expanded") !== "true",
-            );
-          });
-        if (mobileMenu)
-          Array.prototype.slice
-            .call(mobileMenu.querySelectorAll("a"))
-            .forEach(function (link) {
-              link.addEventListener("click", function () {
-                setMobileMenu(false);
-              });
-            });
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape") setMobileMenu(false);
-        });
-
-        if ("IntersectionObserver" in window && !reduceMotion.matches) {
-          var observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.remove("reveal-pending");
-                  entry.target.classList.add("is-visible");
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.12 },
-          );
-          Array.prototype.slice
-            .call(document.querySelectorAll(".reveal:not(.is-visible)"))
-            .forEach(function (node) {
-              node.classList.add("reveal-pending");
-              observer.observe(node);
-            });
-        } else {
-          Array.prototype.slice
-            .call(document.querySelectorAll(".reveal"))
-            .forEach(function (node) {
-              node.classList.remove("reveal-pending");
-              node.classList.add("is-visible");
-            });
-        }
-
-        var sectionLinks = Array.prototype.slice.call(
-          document.querySelectorAll('.nav-link[href^="#"]'),
-        );
-        var trackedSections = Array.prototype.slice
-          .call(document.querySelectorAll("#mission, #control, #institutions, #answers"));
-        if ("IntersectionObserver" in window && sectionLinks.length) {
-          var navigationObserver = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
-                sectionLinks.forEach(function (link) {
-                  var active =
-                    link.getAttribute("href") === "#" + entry.target.id;
-                  if (active)
-                    link.setAttribute("aria-current", "location");
-                  else link.removeAttribute("aria-current");
-                });
-              });
-            },
-            { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
-          );
-          trackedSections.forEach(function (section) {
-            navigationObserver.observe(section);
-          });
-        }
-
-        document.addEventListener("visibilitychange", startStory);
-        reduceMotion.addEventListener("change", function (event) {
-          if (event.matches || compactMotion.matches) storyPaused = true;
-          if (event.matches) {
-            Array.prototype.slice
-              .call(document.querySelectorAll(".reveal"))
-              .forEach(function (node) {
-                node.classList.remove("reveal-pending");
-                node.classList.add("is-visible");
-              });
-          }
-          updateToggle();
-          startStory();
-        });
-        compactMotion.addEventListener("change", function (event) {
-          if (event.matches) storyPaused = true;
-          updateToggle();
-          startStory();
-        });
-        if (missionOptions[0]) selectMission(missionOptions[0], false);
-        setStage(0, false);
-        updateToggle();
-        startStory();
-      })();
-    </script>
     <script src="source.js"></script>
+    <script src="home/home.js" onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
