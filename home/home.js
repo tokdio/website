@@ -139,6 +139,15 @@ for (const exhibit of document.querySelectorAll("[data-draw]")) {
   whenSeen(exhibit, () => (exhibit.dataset.draw = "drawn"), 0.4);
 }
 
+// The owner arrives once: the name, the portrait, then the three seats.
+{
+  const owner = $("owner");
+  if (!still.matches && "IntersectionObserver" in window) {
+    owner.dataset.seen = "waiting";
+    whenSeen(owner, () => (owner.dataset.seen = "seen"), 0.15);
+  }
+}
+
 // Command or Control with Enter sends the form from the message box.
 $("message").addEventListener("keydown", (event) => {
   if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) event.target.form.requestSubmit();
