@@ -63,7 +63,7 @@ On 2 December 2026 we asked it to check for security problems. RecapCRM, our cus
 
 On 3 December it delivered the fix for a serious published flaw in the framework behind Leave Balance, our leave management product. A framework is the foundation a product is built on, so this is the kind of update teams dread. The fix came with a new test to keep it fixed.
 
-Those updates are part of a bigger number. Since 1 December, Sindri has delivered 301 merged changes in 23 days, across 12 codebases, all of them our own products and tools.
+Those updates are part of a bigger number. Since 1 December, Sindri has delivered more than 260 merged changes in 23 days, across 14 codebases, all of them our own products and tools, including Sindri itself.
 
 The largest companies already work this way. Stripe says [over 1,300 changes a week](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) are merged from its own system, all reviewed by people (February 2026). Now you can.
 

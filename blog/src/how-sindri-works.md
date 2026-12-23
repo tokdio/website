@@ -1,7 +1,7 @@
 ---
 title: "Welcome to Sindri"
 description: "Sindri is a software factory. You hand it a problem or an agreed plan, and it brings back a finished, tested change for you to approve. Here is how a job runs, what stays in your control, and what it has done for our own products."
-slug: "welcome-to-sindri"
+slug: "how-sindri-works"
 date: "2026-12-20"
 dateDisplay: "20 December 2026"
 lastUpdated: "2026-12-23"
@@ -24,8 +24,6 @@ Tokdio builds Sindri, and we call it a software factory because that is how it b
 
 **Your roadmap.** Give Sindri a list of agreed features in order. It builds the first one, then moves on to the next. Read more in [Your roadmap is not short of ideas. It is short of hands.](/blog/your-roadmap-is-stuck-behind-your-team/)
 
-All three have something in common. The decision is already made, and the work is waiting for someone to be free.
-
 ## How a job runs, step by step
 
 | Step | What happens | Who does it |
@@ -40,7 +38,7 @@ All three have something in common. The decision is already made, and the work i
 
 To merge a change is to make it part of your product's main version.
 
-Between steps 1 and 7, nobody has to sit and watch. If Sindri meets a question that only you can answer, it stops and asks you in writing. Your developers get their day back, and you get a finished piece of work to judge.
+Nobody has to sit and watch. If Sindri meets a question that only you can answer, it stops and asks you in writing.
 
 The best jobs start with a clear decision. Your team thinks through what should be built and writes it down, using whichever AI tools they already like. Then Sindri does the building. The thinking stays with the people who know your customers.
 
@@ -89,21 +87,26 @@ We use Sindri on the products and tools we build ourselves. These are the result
 
 | Job | Result |
 |---|---|
-| All work since 1 December 2026 | 301 merged changes in 23 days, across 12 of our own codebases |
+| All work since 1 December 2026 | More than 260 merged changes in 23 days, across 14 of our own codebases |
+| Errors from the live Leave Balance product, our leave management software | Five fixed and merged on 9 December, each in under 45 minutes, each with a new test |
 | Aegis, our code quality product | 15 planned features built, tested and merged in under three days |
 | Security updates | Two finished updates, 16 and 20 minutes after we asked |
-| A sign-in error in Leave Balance, our leave management product | Answered in 13 minutes, with 76 tests run |
+| A sign-in error in Leave Balance | Answered in 13 minutes, with 76 tests run |
 
-The last one is our favourite. Sindri's answer was that the error had already been fixed, and it had the tests to show it. It changed nothing, because nothing needed changing. You want that judgement in anyone who works on your product.
+About 100 of those changes improved Sindri itself, because we build it with the factory too. The rest went into our other products and tools.
 
-The Aegis result shows the other side. That was a list of agreed features, worked through in order from the evening of 20 December to 11 in the morning on 23 December. Each one was tested before it was merged.
+The five Leave Balance errors came from the tool that watches the live product. We assigned each one, and Sindri found the cause, wrote the fix and a test, waited for every automated check to pass, and merged it. Nobody stepped in between.
+
+The sign-in error went differently. Sindri's answer was that the error had already been fixed, and it had the tests to show it. It changed nothing, because nothing needed changing.
+
+The Aegis result was a list of agreed features, worked through in order from the evening of 20 December to 11 in the morning on 23 December. Each one was tested before it was merged.
 
 ## Where to start
 
-Pick one job that your team has agreed on and nobody has had time to do. Choose something small enough to judge in an afternoon and annoying enough that you will be glad to see it gone.
+Pick one job that your team has agreed on and nobody has had time to do.
 
 That is the job we want to hear about. Early access opens through the waiting list, and what you tell us decides where we begin with you.
 
-For technical readers, the documentation is at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/). Sindri is licensed under PolyForm Shield 1.0.0: anyone may run and change it, and nobody may sell it or a service built on it.
+For technical readers, the documentation is at [docs.tokdio.com/sindri](https://docs.tokdio.com/sindri/). Sindri comes under the PolyForm Shield 1.0.0 licence: you may run it and change it, and you may not sell it or a service built on it. We share it through early access.
 
 **[Join the waiting list for early access](/sindri/)**, and tell us which problem you want solved first.
