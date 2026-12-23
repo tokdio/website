@@ -46,6 +46,7 @@ form.addEventListener("submit", async (event) => {
     [...new FormData(form)].filter(([, value]) => String(value).trim() !== ""),
   );
   answers.email = address;
+  Object.assign(answers, window.tokdioSource);
 
   sending = true;
   button.setAttribute("aria-disabled", "true");
