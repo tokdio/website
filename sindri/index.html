@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta
+      name="description"
+      content="Sindri is a self-hosted software factory: an issue goes in, a pull request comes out, and your own CI judges it. Join the list to hear when you can install it."
+    />
+    <title>Join the Sindri waiting list | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/sindri/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Join the Sindri waiting list" />
+    <meta
+      property="og:description"
+      content="An issue goes in, a pull request comes out, on your own machines. Hear when you can install it."
+    />
+    <meta property="og:url" content="https://www.tokdio.com/sindri/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <link rel="stylesheet" href="sindri.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../" aria-label="Tokdio home">
+          <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../">Home</a>
+          <a href="../blog/">Blog</a>
+          <a class="button" href="../#mission-brief">Build a brief</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="band" aria-labelledby="title">
+        <div class="wrap waitlist">
+          <div>
+            <p class="kicker">Sindri waiting list</p>
+            <h1 id="title">An issue goes in. A pull request comes out.</h1>
+            <p class="lede">
+              Sindri is our software factory. It runs on your own machines, works from your issue
+              tracker, and lets your own CI judge the result. We use it every day, and it is not
+              open to download yet.
+            </p>
+            <p class="lede">
+              Read the <a href="../blog/welcome-to-sindri/">tour</a> or the
+              <a href="https://docs.tokdio.com/sindri/">documentation</a> first, if you like to know
+              what you are waiting for.
+            </p>
+          </div>
+
+          <div class="signup">
+            <form id="waitlist" method="post" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="none"
+                  required
+                  aria-describedby="email-error"
+                />
+                <p class="field-error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="forge">Where does your code live? <span>Optional</span></label>
+                <select id="forge" name="forge">
+                  <option value="">Choose one</option>
+                  <option>GitHub</option>
+                  <option>GitLab</option>
+                  <option>Forgejo or Gitea</option>
+                  <option>Somewhere else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="first_job">What would you hand it first? <span>Optional</span></label>
+                <select id="first_job" name="first_job">
+                  <option value="">Choose one</option>
+                  <option>Production errors</option>
+                  <option>Bugs from support</option>
+                  <option>Dependency updates</option>
+                  <option>Features we have already planned</option>
+                  <option>Migrations and clean-up</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="trap" aria-hidden="true">
+                <label for="_website">Leave this empty</label>
+                <input id="_website" name="_website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button type="submit">Join the waiting list</button>
+              <p class="form-status" id="form-status" role="status"></p>
+              <p class="small">
+                We email you when you can install Sindri, and use your answers to decide what to
+                build first. To be taken off the list, write to
+                <a href="mailto:mission@tokdio.com">mission@tokdio.com</a>.
+              </p>
+              <noscript>
+                <p class="small">
+                  This form needs JavaScript. You can write to mission@tokdio.com instead.
+                </p>
+              </noscript>
+            </form>
+            <div id="joined" tabindex="-1" hidden>
+              <h2>You are on the list.</h2>
+              <p>
+                We will write to <strong id="joined-email"></strong> when you can install Sindri.
+              </p>
+              <p><a href="../blog/">Read what we are building and breaking</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">Tokdio home</a>
+      </div>
+    </footer>
+    <script src="waitlist.js"></script>
+  </body>
+</html>
