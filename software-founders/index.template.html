@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta
+      name="description"
+      content="The bug, the security update, the feature you promised. Situations a software founder will recognise, and a factory for the work that waits."
+    />
+    <title>You asked on Monday. It is now Thursday. | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/software-founders/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="You asked on Monday. It is now Thursday." />
+    <meta
+      property="og:description"
+      content="Situations a software founder will recognise, and a factory for the work that waits."
+    />
+    <meta property="og:url" content="https://www.tokdio.com/software-founders/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <link rel="stylesheet" href="../sindri/sindri.css" />
+    <link rel="stylesheet" href="founders.css" />
+  </head>
+
+  <body class="founders">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="wrap" aria-label="Primary navigation">
+        <a href="../" aria-label="Tokdio home">
+          <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <div class="nav-links">
+          <a class="home-link" href="../">Home</a>
+          <a href="../blog/">Blog</a>
+          <a class="button" href="#early-access">Get early access</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="band" aria-labelledby="title">
+        <div class="wrap opening">
+          <div>
+            <h1 id="title">You asked on Monday. It is now Thursday.</h1>
+            <p class="lede">
+              The bug, the security update, the feature you promised a customer. Your team is good,
+              and your team is busy. We built a factory for the work that waits.
+            </p>
+            <div class="opening-actions">
+              <a class="ask" href="#early-access">Get early access</a>
+              <a href="#concerns">See if any of this sounds familiar</a>
+            </div>
+          </div>
+          <figure class="thread">
+            <ol>
+              <li>
+                <span class="when">Monday, 10:04</span>
+                <p>Any news on the sign-in bug?</p>
+              </li>
+              <li>
+                <span class="when">Tuesday, 16:31</span>
+                <p>The customer is asking again.</p>
+              </li>
+              <li>
+                <span class="when">Thursday, 09:12</span>
+                <p>Morning! Just checking you saw this.</p>
+              </li>
+            </ol>
+            <p class="unanswered">No reply yet</p>
+            <figcaption>An illustration. We suspect you have an original.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap index" id="concerns" aria-labelledby="concerns-title">
+        <h2 id="concerns-title">Things founders say quietly</h2>
+        <!-- concerns -->
+      </section>
+
+      <section class="band closing" id="early-access" aria-labelledby="closing-title">
+        <div class="wrap waitlist">
+          <div>
+            <h2 id="closing-title">Which one is yours?</h2>
+            <p class="lede">
+              The factory is called Sindri. It runs on your own machines and answers to your own
+              tests. We use it on our own products, and it is not open to the public.
+            </p>
+            <p class="lede">
+              There is, however, a list. Tell us which problem hurts most. “Something else” is a
+              perfectly respectable answer.
+            </p>
+          </div>
+
+          <div class="signup">
+            <form id="waitlist" method="post" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="none"
+                  required
+                  aria-describedby="email-error"
+                />
+                <p class="field-error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="forge">Where does your code live? <span>Optional</span></label>
+                <select id="forge" name="forge">
+                  <option value="">Choose one</option>
+                  <option>GitHub</option>
+                  <option>GitLab</option>
+                  <option>Forgejo or Gitea</option>
+                  <option>Somewhere else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="first_job">Which problem do you want solved first? <span>Optional</span></label>
+                <select id="first_job" name="first_job">
+                  <option value="">Choose one</option>
+                  <option>Production errors</option>
+                  <option>Bugs from support</option>
+                  <option>Dependency updates</option>
+                  <option>Features we have already planned</option>
+                  <option>Migrations and clean-up</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="trap" aria-hidden="true">
+                <label for="_website">Leave this empty</label>
+                <input id="_website" name="_website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button type="submit">Get early access</button>
+              <p class="form-status" id="form-status" role="status"></p>
+              <p class="small">
+                We email you when your place is ready, and nothing else. To leave the list, write to
+                <a href="mailto:mission@tokdio.com">mission@tokdio.com</a>.
+              </p>
+              <noscript>
+                <p class="small">
+                  This form needs JavaScript. You can write to mission@tokdio.com instead.
+                </p>
+              </noscript>
+            </form>
+            <div id="joined" tabindex="-1" hidden>
+              <h3>You’re in line.</h3>
+              <p>
+                We’ll write to <strong id="joined-email"></strong> when your place is ready.
+              </p>
+              <p><a href="../blog/">Something to read while you wait</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <a href="../">Tokdio home</a>
+      </div>
+    </footer>
+    <script src="../source.js"></script>
+    <script src="../sindri/waitlist.js"></script>
+  </body>
+</html>

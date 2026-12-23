@@ -1,0 +1,83 @@
+{
+  "themes": [
+    "Your customers",
+    "Your promises",
+    "Your risk",
+    "Your peace of mind"
+  ],
+  "concerns": [
+    {
+      "id": "bug",
+      "theme": "Your customers",
+      "status": "proven",
+      "featured": true,
+      "line": "A customer found the bug. A day later, engineering has no update.",
+      "detail": [
+        "Your software may well have recorded the error before the customer wrote. It has been sitting in a list since then, waiting for somebody to have a free afternoon.",
+        "Our factory reads that list, and it can start on a recorded error without being asked. It returns with a tested fix, or with evidence that the fix is already in. A person approves anything it starts by itself."
+      ],
+      "figure": "6",
+      "result": "live errors in our own leave management product, fixed and merged on one day in December. Five of them took under 45 minutes each.",
+      "post": "your-customers-find-the-bugs-first",
+      "link": "Why bugs wait for a customer to complain"
+    },
+    {
+      "id": "roadmap",
+      "theme": "Your promises",
+      "status": "proven",
+      "featured": true,
+      "line": "You promised it this quarter. You promised it last quarter, too.",
+      "detail": [
+        "Look closely at a late feature and you will find a surprising amount of waiting. One person finishes, and some days later another person notices.",
+        "Give our factory a list you have agreed. It builds the first item, has it tested, and moves on to the next. Nobody has to call a meeting about it."
+      ],
+      "figure": "15",
+      "result": "agreed features in our own code quality product, built, tested and merged between a Sunday evening and the following Wednesday morning.",
+      "post": "your-roadmap-is-stuck-behind-your-team",
+      "link": "Where a roadmap spends its time"
+    },
+    {
+      "id": "buyer",
+      "theme": "Your risk",
+      "status": "proven",
+      "line": "The buyer’s form asks how quickly you patch. The room goes quiet.",
+      "detail": [
+        "Security updates slip because nobody is waiting for them. Then one day a buyer is.",
+        "Ask our factory for a check and it updates the affected parts, runs your tests and writes down what it did. You keep the record: when you asked, what changed, how the tests went. Forms are rather fond of that sort of thing."
+      ],
+      "figure": "Under 6 min",
+      "result": "from asking for a security check on our own online store product to an update ready for review. Its automated checks passed a few minutes later.",
+      "post": "security-updates-that-do-not-wait",
+      "link": "What to say when a buyer asks"
+    },
+    {
+      "id": "flaw",
+      "theme": "Your risk",
+      "status": "proven",
+      "line": "The flaw is public. Your team is still finding out whether you use it.",
+      "detail": [
+        "Attackers read the same announcements you do, and they have fewer meetings.",
+        "Whether you are affected is a matter of fact, so our factory checks it against the published lists. It updates what can be updated safely. Anything that needs a larger decision comes back to you by name."
+      ],
+      "figure": "31 to 2",
+      "result": "critical and high warnings in our own online store product, before and after one update. The last two needed a bigger upgrade, so it left them and told us.",
+      "post": "ai-made-attackers-faster",
+      "link": "Why there is less time to patch"
+    },
+    {
+      "id": "control",
+      "theme": "Your peace of mind",
+      "status": "proven",
+      "featured": true,
+      "line": "You want AI to write the code. You would also like to sleep.",
+      "detail": [
+        "Quite right. Our factory is not allowed to mark its own work. Your tests do that. You decide, product by product, whether it may merge a change or must bring it to you, and it cannot promote itself.",
+        "Start by letting it prepare and nothing more. Keep anything that touches money with a person, however well the tests go."
+      ],
+      "figure": "14 of 15",
+      "result": "agreed features in our code quality product were merged by the factory itself, because we allow it there. In our store product we do not, so it asks.",
+      "post": "how-sindri-works",
+      "link": "How much it may do alone"
+    }
+  ]
+}

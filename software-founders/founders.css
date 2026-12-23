@@ -1,0 +1,308 @@
+/* The founders' page: the waiting list's paper band at both ends, the
+   concerns between, built from concerns.json by build.mjs. */
+.band > .wrap.opening {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.band > .wrap.opening > * {
+  max-width: none;
+}
+
+.opening h1 {
+  max-width: 12ch;
+  font-size: clamp(3rem, 7.4vw, 6.5rem);
+  line-height: 0.95;
+}
+
+.opening .lede {
+  max-width: 34rem;
+}
+
+.opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.opening-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--paper-ink);
+  font-weight: 600;
+}
+
+.opening-actions a:hover {
+  color: var(--paper-accent);
+}
+
+.opening-actions .ask {
+  padding-inline: 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--paper-ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.opening-actions .ask:hover {
+  background: var(--paper-accent);
+  color: var(--paper);
+}
+
+/* Three messages and no answer */
+.thread {
+  margin: 0;
+}
+
+.thread ol {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread .when {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--paper-muted);
+  font: 500 0.8125rem / 1.5 var(--mono);
+}
+
+.thread li p {
+  width: fit-content;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--paper-ink);
+  color: var(--paper);
+  line-height: 1.45;
+}
+
+.thread .unanswered {
+  margin: 1.5rem 0 0;
+  color: var(--paper-accent);
+  font: 600 0.8125rem / 1.5 var(--mono);
+}
+
+.thread figcaption {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #c9b9a5;
+  color: var(--paper-muted);
+  font-size: 0.875rem;
+}
+
+.index {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  scroll-margin-top: 4.25rem;
+}
+
+.index > h2 {
+  max-width: 18ch;
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+  color: var(--strong);
+  font: 400 clamp(2.25rem, 5vw, 3.75rem) / 1.04 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* A concern told in full */
+.featured {
+  display: grid;
+  gap: 0 clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 4.25rem;
+}
+
+.featured h3 {
+  max-width: 30ch;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--strong);
+  font: 400 clamp(2rem, 4.4vw, 3.5rem) / 1.05 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.featured p {
+  max-width: 58ch;
+  margin: 0 0 1.25rem;
+  text-wrap: pretty;
+}
+
+.featured .result {
+  margin-top: 1.75rem;
+}
+
+.featured .result .figure {
+  font-size: clamp(3.25rem, 7vw, 5.5rem);
+}
+
+/* The index: a theme beside its concerns, one line each, detail on demand */
+.index > .also {
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.theme {
+  display: grid;
+  gap: 0.75rem clamp(2rem, 5vw, 5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--accent);
+}
+
+.theme + .theme {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.theme > h3 {
+  margin: 0;
+  color: var(--accent);
+  font: 600 1rem / 1.5 var(--sans);
+}
+
+.concern {
+  border-bottom: 1px solid var(--line);
+}
+
+.concern summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 3rem;
+  padding-block: 0.875rem;
+  color: var(--strong);
+  cursor: pointer;
+  list-style: none;
+}
+
+.concern:first-child summary {
+  padding-top: 0;
+}
+
+.concern summary::-webkit-details-marker {
+  display: none;
+}
+
+.concern summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5rem;
+  color: var(--accent);
+  font: 400 1.5rem / 1 var(--sans);
+  text-align: center;
+}
+
+.concern[open] summary::after {
+  content: "\2212";
+}
+
+.concern summary:hover h4 {
+  color: var(--accent);
+}
+
+.concern h4 {
+  margin: 0;
+  font: 400 clamp(1.375rem, 2.4vw, 1.75rem) / 1.2 var(--serif);
+  text-wrap: pretty;
+}
+
+.detail {
+  display: grid;
+  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  padding: 0.5rem 0 2rem;
+}
+
+.detail p {
+  max-width: 58ch;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.detail .more,
+.featured .more {
+  margin: 0;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.result .figure {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font: 400 clamp(2.5rem, 4vw, 3.5rem) / 1 var(--serif);
+}
+
+.result p:last-child {
+  max-width: 34ch;
+  margin: 0;
+}
+
+.closing {
+  scroll-margin-top: 4.25rem;
+}
+
+.closing h2 {
+  margin: 0;
+  color: var(--paper-ink);
+  font: 400 clamp(2.5rem, 6.4vw, 4.75rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+#joined h3 {
+  margin: 0 0 1rem;
+  font: 400 clamp(1.75rem, 4vw, 2.5rem) / 1.08 var(--serif);
+}
+
+/* The band already closes the page */
+.founders .site-footer {
+  margin-top: 0;
+}
+
+@media (min-width: 60rem) {
+  .band > .wrap.opening {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+  }
+
+  .featured {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .featured h3 {
+    grid-column: 1 / -1;
+  }
+
+  .featured .result {
+    margin-top: 0;
+  }
+
+  .theme {
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .theme > h3 {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}
+
+/* The longer button label needs the room on the narrowest phones */
+@media (max-width: 22.5rem) {
+  .founders .nav-links a:not(.button) {
+    display: none;
+  }
+}
