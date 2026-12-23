@@ -178,12 +178,12 @@
             <ol class="route">
               <li><h4>It starts when</h4><p>Your software records an error.</p></li>
               <li><h4>The factory</h4><p>It opens a task, with the evidence attached.</p></li>
-              <li><h4>Its agent</h4><p>It finds the cause, writes the fix and adds a test. Your own tests judge it.</p></li>
+              <li><h4>Its agent</h4><p>It finds the cause and writes the fix. Your own tests judge it.</p></li>
               <li class="person"><h4>You</h4><p>Read the change and approve it, as you would a colleague’s.</p></li>
             </ol>
             <div class="job-end">
               <button type="button" class="quiet needs-js" data-pick="bug" aria-pressed="false">Add to my audit</button>
-              <p>We run this one on our own products, and there it may merge by itself once the tests pass. <a href="blog/your-customers-find-the-bugs-first/">Five fixes from one day in December</a></p>
+              <p>We run this one on our own products, and there it may merge by itself once the tests pass. <a href="blog/your-customers-find-the-bugs-first/">Six fixes from one day in December</a></p>
             </div>
           </article>
         </div>
@@ -269,17 +269,18 @@
 
           <div class="exhibits">
             <figure class="exhibit" data-draw>
-              <h3>Five live errors, fixed in one day</h3>
+              <h3>Six live errors, fixed in one day</h3>
               <ul class="bars" aria-label="Minutes from start to merged fix, for each error">
                 <li style="--m:20;--i:0"><span class="bar"></span><span class="min">20&nbsp;min</span></li>
                 <li style="--m:20;--i:1"><span class="bar"></span><span class="min">20&nbsp;min</span></li>
-                <li style="--m:43;--i:2"><span class="bar"></span><span class="min">43&nbsp;min</span></li>
-                <li style="--m:28;--i:3"><span class="bar"></span><span class="min">28&nbsp;min</span></li>
-                <li style="--m:22;--i:4"><span class="bar"></span><span class="min">22&nbsp;min</span></li>
+                <li style="--m:89;--i:2"><span class="bar"></span><span class="min">89&nbsp;min</span></li>
+                <li style="--m:43;--i:3"><span class="bar"></span><span class="min">43&nbsp;min</span></li>
+                <li style="--m:28;--i:4"><span class="bar"></span><span class="min">28&nbsp;min</span></li>
+                <li style="--m:22;--i:5"><span class="bar"></span><span class="min">22&nbsp;min</span></li>
               </ul>
               <figcaption>
                 From start to merged fix in our leave management product, 9&nbsp;December 2026. Nobody
-                stepped in, and each fix came with a new test.
+                stepped in. The slow one spent about an hour waiting for a single command.
                 <a href="blog/your-customers-find-the-bugs-first/">Read how it went</a>
               </figcaption>
             </figure>
