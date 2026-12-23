@@ -331,6 +331,27 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* Drawings made by draw.mjs: a wide and a phone version of each */
+.post figure.drawing svg {
+  min-width: 0;
+}
+
+.post figure.drawing svg.phone {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .post figure.drawing svg.wide {
+    display: none;
+  }
+
+  .post figure.drawing svg.phone {
+    display: block;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
 .post figcaption {
   margin-top: 1rem;
   padding-top: 0.875rem;
