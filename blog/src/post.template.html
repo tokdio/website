@@ -56,6 +56,9 @@
           <ul class="byline">
             <li>$author$</li>
             <li><time datetime="$date$">$dateDisplay$</time></li>
+$if(updatedDisplay)$
+            <li>Updated <time datetime="$lastUpdated$">$updatedDisplay$</time></li>
+$endif$
             <li>$readingTime$</li>
           </ul>
         </div>

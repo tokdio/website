@@ -4,6 +4,7 @@ description: "CVE volume passed 72,000 in nine months of 2026 and mean time to e
 slug: "ai-made-attackers-faster"
 date: "2026-12-02"
 dateDisplay: "2 December 2026"
+updatedDisplay: "24 December 2026"
 lastUpdated: "2026-12-24"
 readingTime: "13 min read"
 author: "Prakash Poudel"

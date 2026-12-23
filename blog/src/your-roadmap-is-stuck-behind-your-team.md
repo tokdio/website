@@ -4,6 +4,7 @@ description: "Our software factory built, tested and merged 15 planned features 
 slug: "your-roadmap-is-stuck-behind-your-team"
 date: "2026-12-23"
 dateDisplay: "23 December 2026"
+updatedDisplay: "24 December 2026"
 lastUpdated: "2026-12-24"
 readingTime: "4 min read"
 author: "Prakash Poudel"
