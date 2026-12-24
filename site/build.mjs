@@ -29,6 +29,11 @@ const LINKS = [
 ];
 const BUTTON = ["#mission-brief", "Book a readiness audit"];
 
+// Visits are counted by our own Umami: no cookies, and nobody who asks not to be
+// tracked. waitlist.js adds `enquiry_sent` when a form went through, with no answers.
+const COUNTER =
+  '<script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>';
+
 function shared(page) {
   const up = "../".repeat(page.split("/").length - 1);
   const folder = page.replace(/index\.html$/, "");
@@ -62,7 +67,8 @@ ${list("          ")}
 ${list("          ")}
         </ul>
       </nav>
-    </footer>`,
+    </footer>
+    ${COUNTER}`,
   };
 }
 

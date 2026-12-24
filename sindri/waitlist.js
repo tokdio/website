@@ -70,6 +70,7 @@ form.addEventListener("submit", async (event) => {
       signal: AbortSignal.timeout(20000),
     });
     if (response.status === 201) {
+      window.umami?.track("enquiry_sent");
       document.getElementById("joined-email").textContent = address;
       form.hidden = true;
       const joined = document.getElementById("joined");
