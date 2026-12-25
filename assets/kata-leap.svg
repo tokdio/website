@@ -70,7 +70,7 @@
 <path d='M34-9H58M34 9H58' fill='none' stroke='#ffbb68' stroke-width='4' stroke-linecap='round'/>
 <rect x='14' y='-36' width='34' height='18' rx='9' stroke='#ffbb68' stroke-width='4'/>
 </g>
-<g fill='none' stroke='#6b4a34' stroke-linecap='round' stroke-width='6'><path d='M545 330A20 20 0 0 1 556 321'/><path d='M536 325 498 332'/><path d='M600 492 642 511'/><path d='M669 535A17 17 0 0 1 678 529'/><path d='M437 521A17 17 0 0 1 446 515'/><path d='M536 481 478 506'/></g>
+<g fill='none' stroke='#6b4a34' stroke-linecap='round' stroke-width='6'><path d='M545 330A20 20 0 0 1 556 321'/><path d='M669 535A17 17 0 0 1 678 529'/><path d='M437 521A17 17 0 0 1 446 515'/></g>
 <!-- mascot head, apple and hand: real path data, masks prefixed kh- -->
 <g transform='translate(490 103) rotate(-5) scale(2.3)'>
 <mask id='kh-fruit' maskUnits='userSpaceOnUse' x='0' y='0' width='120' height='120'>
@@ -104,7 +104,6 @@
 </mask>
 <g transform='rotate(38 97 99)' mask='url(#kh-joints)'><rect x='87' y='83' width='21' height='9' rx='4'/><rect x='83' y='95' width='24' height='10' rx='4'/><rect x='86' y='108' width='18' height='8' rx='3.5'/></g>
 <path fill='none' stroke='currentColor' stroke-width='4.5' stroke-linecap='round' d='m96 34 5-7m1 15 8-5m-5 13 9-1'/>
-<path d='M26 38q3-6 10-7.500l16-2' fill='none' stroke='#6b4a34' stroke-width='2.600' stroke-linecap='round'/>
 </g>
 </g>
 </svg>
