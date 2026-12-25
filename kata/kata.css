@@ -90,8 +90,14 @@
 }
 
 .named h2 {
-  font: 400 clamp(2.25rem, 5vw, 3.75rem)/1.05 "Instrument Serif", Georgia, serif;
-  letter-spacing: -0.02em;
+  font: 600 1rem/1.5 "Instrument Sans", sans-serif;
+}
+
+/* Devanagari hangs from a line and stacks below it: it needs the height. */
+.nepali {
+  margin: 8px 0 24px;
+  color: #934019;
+  font: 400 clamp(3rem, 8vw, 6rem)/1.35 "Tiro Devanagari Hindi", "Kohinoor Devanagari", "Noto Serif Devanagari", serif;
 }
 
 .named .lede + .lede {
