@@ -112,6 +112,16 @@
   text-wrap: balance;
 }
 
+.bites {
+  margin: 24px 0 0;
+  color: #934019;
+  font: 400 clamp(1.625rem, 2.6vw, 2.125rem)/1.2 "Instrument Serif", Georgia, serif;
+}
+
+.bites + .lede {
+  margin-top: 8px;
+}
+
 .leap {
   width: 100%;
   height: auto;
