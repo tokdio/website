@@ -1,147 +1,545 @@
-/* Only what this page adds to blog.css, landing.css and sindri.css. */
+/* Only what this page adds to blog.css, landing.css and sindri.css.
+   Every drawing is written finished. kata.js arms a scene (.armed), which hides
+   its parts until their beat. Without the script, or with reduced motion,
+   nothing is armed and the finished drawing stands. */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Opening */
+
 .opening h1 span {
   display: block;
   text-wrap: balance;
 }
 
-.needs {
-  margin: 0;
-  color: #251b14;
-}
-
-.needs figcaption {
-  margin-bottom: 16px;
-  font: 400 1.625rem/1.2 "Instrument Serif", Georgia, serif;
-}
-
-.needs ul {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.needs li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  padding: 16px;
-  border-radius: 4px;
-  background: #fffaf1;
-  font-weight: 500;
-}
-
-.needs li b {
-  color: #934019;
-  font-weight: 600;
-}
-
-.needs li.done {
-  background: #ffd08f;
-}
-
-.needs li.done b {
-  color: #6f2f12;
-}
-
-.needs li.dark {
-  background: #251b14;
-  color: #fff;
-}
-
-.needs li.dark b {
-  color: #ffbb68;
-}
-
-.decide {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 8px;
-  padding: 24px;
-  border: 2px solid #934019;
-  border-radius: 4px;
-  background: #fffaf1;
-}
-
-.decide p {
-  margin: 0;
-  font: 400 1.5rem/1.2 "Instrument Serif", Georgia, serif;
-  text-wrap: balance;
-}
-
-.decide span {
-  flex: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  background: #934019;
-  color: #fff;
-  font-weight: 600;
-}
-
-.needs .small {
-  margin: 12px 0 0;
-  color: #625247;
-  font-size: 0.875rem;
-}
-
-.band > .wrap.named {
-  display: grid;
-  align-items: center;
-  gap: 48px;
-}
-
-.named h2 {
-  font: 600 1rem/1.5 "Instrument Sans", sans-serif;
-}
-
-/* Devanagari hangs from a line and stacks below it: it needs the height. */
-.nepali {
-  margin: 8px 0 24px;
-  color: #934019;
-  font: 400 clamp(3rem, 8vw, 6rem)/1.35 "Tiro Devanagari Hindi", "Kohinoor Devanagari", "Noto Serif Devanagari", serif;
-}
-
-.named h2.big {
-  margin-bottom: 24px;
-  font: 400 clamp(2.25rem, 5vw, 3.75rem)/1.05 "Instrument Serif", Georgia, serif;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
 .bites {
-  margin: 24px 0 0;
-  color: #934019;
-  font: 400 clamp(1.625rem, 2.6vw, 2.125rem)/1.2 "Instrument Serif", Georgia, serif;
+  margin: 1.5rem 0 0;
+  color: var(--paper-accent);
+  font: 400 clamp(1.625rem, 2.6vw, 2.125rem)/1.2 var(--serif);
 }
 
 .bites + .lede {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .leap {
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 0.75rem;
+}
+
+/* Two tales, each with a drawing */
+
+.tales {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 5rem);
+}
+
+.tale h3 {
+  margin: 0 0 1.25rem;
+  color: var(--strong);
+  font: 400 clamp(1.75rem, 3.4vw, 2.5rem)/1.08 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.scene {
+  margin: 0;
+}
+
+.scene svg.stage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.scene svg .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pen {
+  stroke-dasharray: 1.02 1.02;
+}
+
+.beats {
+  display: grid;
+  gap: 0.875rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.beats li {
+  position: relative;
+  padding-top: 0.8125rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.beats li::before,
+.beats li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: rgb(128 112 98 / 0.45);
+}
+
+.beats li::after {
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.scene-end {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 2.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.scene-button {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 0.9375rem/1.4 var(--sans);
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.scene-button:hover {
+  color: #ffd297;
+}
+
+/* The chat that goes round */
+
+.thread {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.25rem 3rem;
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.chat {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat li {
+  max-width: 90%;
+  padding: 0.625rem 0.875rem 0.75rem;
+  font: 400 clamp(1.25rem, 2.2vw, 1.5rem)/1.2 var(--serif);
+}
+
+.chat b {
+  display: block;
+  margin-bottom: 0.25rem;
+  font: 600 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chat .you {
+  justify-self: end;
+  border-radius: 1rem 1rem 0.25rem;
+  background: #3a2d21;
+  color: var(--strong);
+}
+
+.chat .you b {
+  color: var(--muted);
+}
+
+.chat .ai {
+  justify-self: start;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.chat .ai b {
+  color: var(--paper-muted);
+}
+
+.round {
+  position: absolute;
+  left: 1rem;
+  top: 2.5rem;
+  bottom: 2.5rem;
+  width: 1.25rem;
+  border: 4px solid #c8693a;
+  border-right: 0;
+  border-radius: 0.75rem 0 0 0.75rem;
+}
+
+.round::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: -9px;
+  border: 7px solid transparent;
+  border-left: 9px solid #c8693a;
+}
+
+/* Four more, in large words */
+
+.knocks {
+  display: grid;
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  margin: clamp(3rem, 7vw, 5.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.knocks li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.knocks p {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font: 400 clamp(1.625rem, 2.6vw, 2.125rem)/1.12 var(--serif);
+  text-wrap: balance;
+}
+
+.kind {
+  max-width: 22ch;
+  margin: clamp(3rem, 7vw, 5.5rem) 0 0;
+  color: var(--strong);
+  font: 400 clamp(2rem, 4.4vw, 3.5rem)/1.05 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* The old habits, as one checklist */
+
+.band h2.big {
+  margin: 0;
+  color: var(--paper-ink);
+  font: 400 clamp(2.5rem, 6vw, 4.75rem)/1 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.band > .wrap.habits {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.band > .wrap.habits > * {
+  max-width: none;
+}
+
+.checks {
+  color: var(--paper-ink);
+}
+
+.checks figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 400 1.625rem/1.15 var(--serif);
+}
+
+.checks figcaption img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.checks h3 {
+  margin: 1.25rem 0 0.5rem;
+  color: var(--paper-accent);
+  font: 600 0.75rem/1.4 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.checks h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-block: -0.75rem;
+  color: inherit;
+}
+
+.checks h3 a:hover {
+  color: var(--paper-ink);
+}
+
+.checks ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  background: #fffaf1;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.checks .today li {
+  background: #ffd08f;
+}
+
+.box {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--paper-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.planned .box {
+  stroke: #8a7667;
+}
+
+.today .box path {
+  stroke: var(--paper-accent);
+  stroke-width: 4;
+}
+
+/* One finding, through the four steps */
+
+.steps {
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 1.5rem;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--strong);
+  font: 400 clamp(1.5rem, 2.6vw, 2.125rem)/1.12 var(--serif);
+}
+
+.steps .yours strong {
+  color: var(--accent);
+}
+
+.sheet {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.scan {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.rows,
+.proof {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  background: #fffaf1;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rows b {
+  color: var(--paper-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The four labels share one place; the last is the one that stands */
+.states {
+  display: grid;
+  align-items: center;
+}
+
+.states b {
+  grid-area: 1 / 1;
+  justify-self: start;
+  opacity: 0;
+}
+
+.states .s4 {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--paper-ink);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.merged {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.merged svg,
+.proof svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--paper-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.decide {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-block: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--paper-accent);
+  border-radius: 0.25rem;
+  background: #fffaf1;
+}
+
+.decide p {
+  flex: 1 1 12rem;
+  margin: 0;
+  font: 400 1.375rem/1.2 var(--serif);
+  text-wrap: balance;
+}
+
+.press {
+  position: relative;
+  flex: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--paper-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.press svg {
+  position: absolute;
+  top: -0.625rem;
+  right: -0.625rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hand {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.25rem;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* Only ever seen in motion */
+.beam,
+.hand {
+  opacity: 0;
+}
+
+.proof {
+  gap: 0;
+  margin-top: 0.5rem;
+}
+
+.proof li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 1rem;
+  font-weight: 500;
+}
+
+/* The name */
+
+.band > .wrap.named {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+}
+
+.named h2 {
+  margin: 0;
+  font: 600 1rem/1.5 var(--sans);
+}
+
+/* Devanagari hangs from a line and stacks below it: it needs the height. */
+.nepali {
+  margin: 0.5rem 0 1.5rem;
+  color: var(--paper-accent);
+  font: 400 clamp(3rem, 8vw, 6rem)/1.35 "Tiro Devanagari Hindi", "Kohinoor Devanagari", "Noto Serif Devanagari", serif;
 }
 
 .named .lede + .lede {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .named img {
-  max-width: 200px;
+  max-width: 12.5rem;
   height: auto;
   border-radius: 50%;
+}
+
+@media (min-width: 40rem) {
+  .knocks {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .states b {
+    justify-self: end;
+  }
 }
 
 @media (min-width: 60rem) {
   .band > .wrap.opening {
     grid-template-columns: 0.8fr 1fr;
-    gap: 56px;
+    gap: 3.5rem;
   }
 
   .opening h1 {
@@ -150,12 +548,184 @@
     line-height: 1;
   }
 
+  .tales {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .knocks {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .band > .wrap.habits {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .loop {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 0 clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .loop .steps {
+    grid-row: 1 / span 2;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin: 0;
+  }
+
+  .loop .sheet,
+  .loop .scene-end {
+    grid-column: 2;
+  }
+
   .band > .wrap.named {
     grid-template-columns: 1fr minmax(auto, 26.5rem);
     justify-items: start;
   }
 
   .named img {
-    max-width: 260px;
+    max-width: 16.25rem;
+  }
+}
+
+/* Motion: only when the reader allows it, and only once kata.js has armed a scene */
+@media (prefers-reduced-motion: no-preference) {
+  .armed .b {
+    transition:
+      opacity 300ms ease-out var(--d, 0ms),
+      transform 450ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms);
+  }
+
+  .armed .b:not(.on) {
+    opacity: 0;
+  }
+
+  .armed .pop:not(.on) {
+    transform: scale(0.94);
+  }
+
+  .armed .pen {
+    transition:
+      opacity 1ms linear var(--d, 0ms),
+      stroke-dashoffset 500ms ease-in-out var(--d, 0ms);
+  }
+
+  .armed .pen:not(.on) {
+    stroke-dashoffset: 1.02;
+  }
+
+  /* The bill prints line by line, from behind its slot */
+  .armed .print {
+    transition: transform 2200ms steps(11, end) var(--d, 0ms);
+  }
+
+  .armed .print:not(.on) {
+    opacity: 1;
+    transform: translateY(-270px);
+  }
+
+  .armed .beats li:not(.done)::after {
+    transform: scaleX(0);
+  }
+
+  .armed .beats li.now::after {
+    animation: fill var(--len) linear forwards;
+  }
+
+  .armed .states b {
+    transition:
+      opacity 250ms ease-out,
+      transform 350ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .armed[data-beat] .states b {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  .armed[data-beat="1"] .states .s1,
+  .armed[data-beat="2"] .states .s2,
+  .armed[data-beat="3"] .states .s3,
+  .armed[data-beat="4"] .states .s4 {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Verified waits for both proofs */
+  .armed[data-beat="4"] .states .s3,
+  .armed[data-beat="4"] .states .s4 {
+    transition-delay: 1700ms;
+  }
+
+  .playing[data-beat="1"] .beam {
+    animation: sweep 1300ms linear 150ms both;
+  }
+
+  .playing[data-beat="2"] .hand {
+    animation: reach 1900ms cubic-bezier(0.23, 1, 0.32, 1) 300ms both;
+  }
+
+  .playing[data-beat="2"] .press {
+    animation: press 320ms ease-out 1650ms;
+  }
+
+  .armed.reset *,
+  .armed.reset *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  10%,
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(54px);
+  }
+}
+
+@keyframes reach {
+  0% {
+    opacity: 0;
+    transform: translate(3rem, 2.5rem);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  65%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes press {
+  50% {
+    transform: scale(0.95);
   }
 }
