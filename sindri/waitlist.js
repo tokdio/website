@@ -56,7 +56,7 @@ form.addEventListener("submit", async (event) => {
   Object.assign(answers, window.tokdioSource);
 
   if (!token) {
-    return say("This form is not connected yet. Please write to mission@tokdio.com instead.", "error");
+    return say("This form is not connected yet. Please write to hello@tokdio.com instead.", "error");
   }
 
   sending = true;
@@ -88,7 +88,7 @@ form.addEventListener("submit", async (event) => {
     say(
       response.status === 429
         ? "Too many tries in a short time. Wait a minute, then try again."
-        : "That did not go through, and we have not received it. Try again, or write to mission@tokdio.com.",
+        : "That did not go through, and we have not received it. Try again, or write to hello@tokdio.com.",
       "error",
     );
   } catch {
