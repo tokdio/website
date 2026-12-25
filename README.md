@@ -40,7 +40,9 @@ The enquiry form uses `sindri/waitlist.js`, the same script as the waiting list,
 and posts to "Tokdio readiness audit enquiry" (form 6) in RecapCRM's Tokdio
 account. `home/enquiry-form.json` is its definition and `TOKENS.brief` its public
 token. The tick box values must match the options in that file exactly, or
-RecapCRM refuses the enquiry. The booking button opens Prakash's Google booking page. Keep the `#mission-brief` id: every
+RecapCRM refuses the enquiry. The booking button opens the 45-minute
+consultation in RecapCRM's Tokdio workspace, and the link beside it the 30-minute
+intro call. Keep the `#mission-brief` id: every
 page's header and footer link to it. Every figure on the page comes from a
 published post; a new one needs the same.
 
