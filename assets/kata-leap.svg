@@ -38,6 +38,7 @@
 <!-- trailing leg (far side): thigh, then the boot: cuff, upper, toe-cap seam, sole with heel -->
 <path d="M579.1 428L476.7 490.3A23 23 0 0 0 498.3 530.8L607.2 480.9A30 30 0 1 0 579.1 428Z" fill="#251b14"/>
 <g transform="translate(488.7 509.9) rotate(84)">
+<path d="M-23-2L-26 21Q-26 25-22 25H22Q26 25 26 21L23-2Z" fill="#251b14"/>
 <rect x="-30" y="30" width="60" height="14" rx="7" fill="#251b14"/>
 <path d="M-26 55Q-26 49-20 49H20Q26 49 26 55L25 96Q26 108 40 108C62 104 90 110 92 132Q92 142 82 142H-28Q-33 142-32 134C-28 118-26 100-26 55Z" fill="#251b14"/>
 <path d="M60 107Q52 124 56 142" fill="none" stroke="#ffbb68" stroke-width="5"/>
@@ -67,6 +68,7 @@
 <path d="M606.3 499.7L725.3 513.5A30 30 0 0 0 735.7 454.5L619.1 426.9A37 37 0 1 0 606.3 499.7Z" fill="#ffbb68"/>
 <path d="M607.1 492.7L726.1 506.5A23 23 0 0 0 734.1 461.3L617.5 433.7A30 30 0 1 0 607.1 492.7Z" fill="#251b14"/>
 <g transform="translate(728.8 483.7) rotate(-66)">
+<path d="M-23-2L-26 21Q-26 25-22 25H22Q26 25 26 21L23-2Z" fill="#251b14"/>
 <rect x="-30" y="30" width="60" height="14" rx="7" fill="#251b14"/>
 <path d="M-26 55Q-26 49-20 49H20Q26 49 26 55L25 96Q26 108 40 108C62 104 90 110 92 132Q92 142 82 142H-28Q-33 142-32 134C-28 118-26 100-26 55Z" fill="#251b14"/>
 <path d="M60 107Q52 124 56 142" fill="none" stroke="#ffbb68" stroke-width="5"/>
