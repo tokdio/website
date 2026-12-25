@@ -10,7 +10,7 @@ const token = TOKENS[form.id];
 const email = document.getElementById("email");
 const emailError = document.getElementById("email-error");
 const status = document.getElementById("form-status");
-const button = form.querySelector("button");
+const button = form.querySelector('button[type="submit"]');
 const label = button.textContent;
 let sending = false;
 
