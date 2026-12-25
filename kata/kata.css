@@ -1,4 +1,9 @@
 /* Only what this page adds to blog.css, landing.css and sindri.css. */
+.opening h1 span {
+  display: block;
+  text-wrap: balance;
+}
+
 .needs {
   margin: 0;
   color: #251b14;
