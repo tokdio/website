@@ -1,0 +1,110 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'>
+<rect width='1200' height='900' fill='#ffbb68'/>
+<mask id='kh-bezel' maskUnits='userSpaceOnUse' x='0' y='0' width='1200' height='900'><rect width='1200' height='900' fill='#fff'/><circle cx='897' cy='372' r='44' fill='#000'/><circle cx='887.3' cy='445.8' r='44' fill='#000'/><circle cx='858.8' cy='514.5' r='44' fill='#000'/></mask>
+<circle cx='612' cy='372' r='285' fill='none' stroke='#fffaf1' stroke-width='40' opacity='.6' mask='url(#kh-bezel)'/>
+<path d='M0 704H214C254 704 258 750 316 758H884C942 750 946 704 986 704H1200V900H0Z' fill='#251b14'/>
+<clipPath id='kh-pool'><path d='M250 734C332 710 472 742 600 724S868 708 950 734C946 830 870 886 600 886S254 830 250 734Z'/></clipPath>
+<path d='M250 734C332 710 472 742 600 724S868 708 950 734C946 830 870 886 600 886S254 830 250 734Z' fill='#7a4a2b'/>
+<g clip-path='url(#kh-pool)'>
+<ellipse cx='640' cy='729' rx='170' ry='11' fill='#251b14' opacity='.25'/>
+<circle cx='505' cy='742' r='9' fill='#fffaf1' opacity='.2'/><circle cx='527' cy='750' r='5' fill='#fffaf1' opacity='.2'/>
+<g font-family='ui-monospace,Menlo,Consolas,monospace' font-weight='700' fill='#fffaf1'>
+<text x='292' y='780' font-size='30' transform='rotate(-5 292 780)'>catch (e) {}</text>
+<text x='552' y='768' font-size='25' transform='rotate(4 552 768)'>// should work now</text>
+<text x='322' y='816' font-size='25' transform='rotate(3 322 816)'>expect(true).toBe(true)</text>
+<text x='716' y='830' font-size='30' transform='rotate(-7 716 830)'>as any</text>
+<text x='436' y='872' font-size='21' opacity='.6' transform='rotate(-2 436 872)'>// You're absolutely right!</text>
+<text x='822' y='752' font-size='24' opacity='.8' transform='rotate(12 822 752)'>it.skip(</text>
+</g></g>
+<g fill='#7a4a2b'><circle cx='268' cy='668' r='9'/><circle cx='302' cy='634' r='12'/><circle cx='340' cy='610' r='7'/><circle cx='244' cy='688' r='6'/><path d='M236 708q-8-30 6-44 14 18 6 44ZM268 714q2-24 14-30 5 18-2 32Z'/></g>
+<!-- the two banks: where the app is, and where it wants to go -->
+<g font-family='ui-monospace,Menlo,Consolas,monospace' font-weight='700' text-anchor='middle'>
+<g transform='rotate(-3 118 706)'><path d='M118 708V600' stroke='#251b14' stroke-width='12' stroke-linecap='round'/><rect x='24' y='560' width='188' height='58' rx='9' fill='#251b14'/><text x='118' y='598' font-size='28' fill='#fffaf1'>localhost</text></g>
+<g transform='rotate(3 1086 706)'><path d='M1086 708V600' stroke='#251b14' stroke-width='12' stroke-linecap='round'/><path d='M1036 560H1118Q1126 560 1131 566L1152 583Q1158 589 1152 595L1131 612Q1126 618 1118 618H1036Q1027 618 1027 609V569Q1027 560 1036 560Z' fill='#934019'/><text x='1084' y='598' font-size='30' fill='#fffaf1'>live</text></g>
+</g>
+<g transform='translate(-43 -58) scale(1.12)' fill='#251b14' color='#251b14'>
+<!-- trailing leg -->
+<path d='M555 488 452 532' fill='none' stroke='#251b14' stroke-width='50' stroke-linecap='round'/><g transform='translate(452 532) rotate(-140)'><path d='M0 -20L84.5 -24Q96.5 -24 96.5 -12V12Q96.5 24 84.5 24L0 20Z'/><path d='M27 -8H57.9' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/></g><circle cx='452' cy='532' r='31' fill='#ffbb68'/><circle cx='452' cy='532' r='25'/><circle cx='452' cy='532' r='6.8' fill='#ffbb68'/>
+<g transform='translate(378,470) rotate(-230)'><g transform='scale(1.3)'><path d='M-17-34H18' fill='none' stroke='#ffbb68' stroke-width='4.5'/>
+<path d='M-20-30H16Q21-30 21-25L22-10C46-12 72-6 78 12 80 19 78 24 74 24H-28V-25Q-28-30-20-30Z'/>
+<path d='M-27-9H22M52-6Q59 9 56 24' fill='none' stroke='#ffbb68' stroke-width='3.6' stroke-linecap='round'/>
+<rect x='-31' y='24' width='113' height='14' rx='7' fill='#934019'/><rect x='-31' y='24' width='36' height='21' rx='7' fill='#934019'/>
+<path d='M-31 24H82' fill='none' stroke='#ffbb68' stroke-width='3.6'/></g></g>
+<!-- apple arm -->
+<path d='M660 380 730 462' fill='none' stroke='#251b14' stroke-width='40' stroke-linecap='round'/><g transform='translate(730 462) rotate(-96)'><path d='M0 -18L97 -24Q117 -23 115 -8L112 8Q109 23 94 23L0 18Z'/><path d='M30 -7.2H72' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/><path d='M84 -25V25' fill='none' stroke='#ffbb68' stroke-width='4.5'/></g><circle cx='730' cy='462' r='26' fill='#ffbb68'/><circle cx='730' cy='462' r='20'/><circle cx='730' cy='462' r='5.4' fill='#ffbb68'/>
+<!-- neck -->
+<path d='M629 292 618 334' fill='none' stroke='#251b14' stroke-width='30' stroke-linecap='round'/>
+<path d='M607.5 309.5 638.5 317.5' fill='none' stroke='#ffbb68' stroke-width='4.5'/>
+<!-- torso: collar, chest, hips, belt, chest dial -->
+<g transform='translate(594 398) rotate(20)'>
+<rect x='-30' y='-86' width='60' height='22' rx='11' stroke='#ffbb68' stroke-width='10'/><rect x='-30' y='-86' width='60' height='22' rx='11'/>
+<path d='M-74-22A48 48 0 0 1-26-70H26A48 48 0 0 1 74-22V10Q74 50 44 50H-44Q-74 50-74 10Z' stroke='#ffbb68' stroke-width='11'/>
+<path d='M-74-22A48 48 0 0 1-26-70H26A48 48 0 0 1 74-22V10Q74 50 44 50H-44Q-74 50-74 10Z'/>
+<rect x='-44' y='30' width='88' height='60'/><rect x='-50' y='66' width='100' height='50' rx='24'/>
+<rect x='-50' y='45' width='82' height='22' rx='11' fill='#934019' stroke='#ffbb68' stroke-width='9'/><rect x='-50' y='45' width='82' height='22' rx='11' fill='#934019'/>
+<rect x='-10' y='-50' width='70' height='64' rx='18' fill='#fffaf1'/>
+<mask id='kh-chest' maskUnits='userSpaceOnUse' x='-10' y='-50' width='70' height='64'><rect x='-10' y='-50' width='70' height='64' fill='#fff'/><circle cx='42.5' cy='-18' r='7.5' fill='#000'/></mask>
+<circle cx='25' cy='-18' r='17.5' fill='none' stroke='#251b14' stroke-width='7' mask='url(#kh-chest)'/><circle cx='25' cy='-18' r='5' fill='#934019'/>
+<path d='M-56 4H-36M-56 15H-36M-54 26H-38' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/>
+</g>
+<g transform='translate(594 398) rotate(20)' fill='none' stroke='#6b4a34' stroke-linecap='round' stroke-width='7'><path d='M-60-24A36 36 0 0 1-30-56'/></g>
+<!-- belt tails -->
+<g fill='#934019'><path d='M520 420C500 404 480 402 462 408S436 412 420 394L428 410 410 416C430 430 448 428 466 424S500 428 518 440Z'/>
+<path d='M520 430C502 440 484 448 466 446S442 440 428 448L440 457 424 468C442 470 454 464 468 465S502 460 520 444Z'/>
+<circle cx='519' cy='432' r='14'/></g>
+<!-- leading leg -->
+<path d='M565 490 684 546' fill='none' stroke='#251b14' stroke-width='52' stroke-linecap='round'/><path d='M601 500 648 522' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/><g transform='translate(684 546) rotate(-18.2)'><path d='M0 -20L116.4 -24Q128.4 -24 128.4 -12V12Q128.4 24 116.4 24L0 20Z'/><path d='M36 -8H77' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/></g><circle cx='565' cy='490' r='28' fill='#ffbb68'/><circle cx='565' cy='490' r='22'/><circle cx='565' cy='490' r='5.9' fill='#ffbb68'/><circle cx='684' cy='546' r='32' fill='#ffbb68'/><circle cx='684' cy='546' r='26'/><circle cx='684' cy='546' r='7' fill='#ffbb68'/>
+<g transform='translate(806,506) rotate(-108.2)'><g transform='scale(1.3)'><path d='M-17-34H18' fill='none' stroke='#ffbb68' stroke-width='4.5'/>
+<path d='M-20-30H16Q21-30 21-25L22-10C46-12 72-6 78 12 80 19 78 24 74 24H-28V-25Q-28-30-20-30Z'/>
+<path d='M-27-9H22M52-6Q59 9 56 24' fill='none' stroke='#ffbb68' stroke-width='3.6' stroke-linecap='round'/>
+<rect x='-31' y='24' width='113' height='14' rx='7' fill='#934019'/><rect x='-31' y='24' width='36' height='21' rx='7' fill='#934019'/>
+<path d='M-31 24H82' fill='none' stroke='#ffbb68' stroke-width='3.6'/></g></g>
+<!-- back-swing arm and fist -->
+<circle cx='562' cy='340' r='36' fill='#ffbb68'/>
+<path d='M562,340 470,356' fill='none' stroke='#ffbb68' stroke-width='52' stroke-linecap='round'/>
+<path d='M562 340 470 356' fill='none' stroke='#251b14' stroke-width='40' stroke-linecap='round'/><g transform='translate(470 356) rotate(-142.1)'><path d='M0 -18L79.2 -23Q91.2 -23 91.2 -11V11Q91.2 23 79.2 23L0 18Z'/><path d='M25.5 -7.2H54.7' fill='none' stroke='#ffbb68' stroke-width='4.5' stroke-linecap='round'/><path d='M67.2 -25V25' fill='none' stroke='#ffbb68' stroke-width='4.5'/></g>
+<circle cx='562' cy='340' r='30'/><circle cx='562' cy='340' r='8' fill='#ffbb68'/>
+<circle cx='470' cy='356' r='26' fill='#ffbb68'/><circle cx='470' cy='356' r='20'/><circle cx='470' cy='356' r='5.4' fill='#ffbb68'/>
+<g transform='translate(406,305) rotate(-142.1)'>
+<rect x='6' y='-27' width='54' height='54' rx='21'/>
+<path d='M34-9H58M34 9H58' fill='none' stroke='#ffbb68' stroke-width='4' stroke-linecap='round'/>
+<rect x='14' y='-36' width='34' height='18' rx='9' stroke='#ffbb68' stroke-width='4'/>
+</g>
+<g fill='none' stroke='#6b4a34' stroke-linecap='round' stroke-width='6'><path d='M545 330A20 20 0 0 1 556 321'/><path d='M536 325 498 332'/><path d='M600 492 642 511'/><path d='M669 535A17 17 0 0 1 678 529'/><path d='M437 521A17 17 0 0 1 446 515'/><path d='M536 481 478 506'/></g>
+<!-- mascot head, apple and hand: real path data, masks prefixed kh- -->
+<g transform='translate(490 103) rotate(-5) scale(2.3)'>
+<mask id='kh-fruit' maskUnits='userSpaceOnUse' x='0' y='0' width='120' height='120'>
+<rect width='120' height='120' fill='#fff'/>
+<path fill='#000' stroke='#000' stroke-width='8' stroke-linejoin='round' d='M90 73c9-5 17-1 19 8 3 11-6 23-12 24-4 1-6-2-9-2-4 1-8 4-12-1-6-7-9-15-7-21 3-9 13-13 21-8ZM91 68q3-10 14-11-1 10-14 11Z'/>
+<path fill='none' stroke='#000' stroke-width='11' stroke-linecap='round' d='M90 75q-3-10 3-15'/>
+</mask>
+<mask id='kh-hand' maskUnits='userSpaceOnUse' x='0' y='0' width='120' height='120'>
+<rect width='120' height='120' fill='#fff'/>
+<path fill='#000' stroke='#000' stroke-width='2.8' stroke-linejoin='round' d='M102 87q10-2 13 6 4 10-12 18l-10 5-5-5 16-12Z'/>
+<g transform='rotate(38 97 99)' fill='#000' stroke='#000' stroke-width='2.8'><rect x='87' y='83' width='21' height='9' rx='4'/><rect x='83' y='95' width='24' height='10' rx='4'/><rect x='86' y='108' width='18' height='8' rx='3.5'/></g>
+</mask>
+<mask id='kh-palm' maskUnits='userSpaceOnUse' x='0' y='0' width='120' height='120'>
+<rect width='120' height='120' fill='#fff'/>
+<g transform='rotate(38 97 99)' fill='#000' stroke='#000' stroke-width='2.8'><rect x='87' y='83' width='21' height='9' rx='4'/><rect x='83' y='95' width='24' height='10' rx='4'/><rect x='86' y='108' width='18' height='8' rx='3.5'/></g>
+</mask>
+<g mask='url(#kh-fruit)'>
+<path fill='#fffaf1' d='M28 44 30 38 36 35.5 74 32 82 33.5 85 41 87 69 85 78 77 81 42 83.5 33 81 28.5 73Z'/>
+<path fill-rule='evenodd' d='M45 5a7 7 0 1 0-2 13.7l3.6 8.8c-8.1 1.1-15.6 2.3-20.5 4.5-6.3 2.7-9.8 7.5-10.9 14.7C7.8 47.7 4 53.2 4 63c0 11 5.5 17 14 17 2 0 3.8-.3 5.4-1 4.2 8.3 10.7 10.9 21.4 10.6l28.8-1c13-.5 18.8-7.5 18.1-20.4L90 45c-.8-12.7-7.9-19.4-20.7-19.1l-15.1.3-4.3-10.5A7 7 0 0 0 45 5ZM30.2 47.8c-.4-5.6 2.9-9 8.6-9.6l33.6-3.1c5.7-.6 9 2.2 9.4 8l2.1 24.5c.5 6.2-2.4 9.8-8.6 10.3l-32 2.5c-6.6.5-10.9-2.4-11.6-8.9l-1.5-23.7ZM11.1 63c0-5.9 2.3-9.7 5.7-9.7 3.6 0 6.4 3.8 6.4 9.7 0 6-2.2 9.8-5.7 9.8-3.7 0-6.4-3.8-6.4-9.8Z'/>
+<ellipse cx='46' cy='55' rx='5.3' ry='8.2' transform='rotate(-7 46 55)'/>
+<path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='4.6' d='m73 47-9 6 10 2'/>
+<path fill-rule='evenodd' d='M50 67c4 3 9 5 13 2 2.6-1.7 2.4-5.8 4.8-7.8 2.5-2.1 5.8-.8 6 2.4.5 4.5-4.4 9.1-10.2 10.4-5.5 1.2-11.5-.8-15.1-4.7-1.1-1.2.2-3.4 1.5-2.3ZM66 70.4c2.5-1.7 4-4.2 4.2-6.2 1.1 2.6-.8 5.6-4.2 6.2Z'/>
+</g>
+<path mask='url(#kh-hand)' d='M90 73c9-5 17-1 19 8 3 11-6 23-12 24-4 1-6-2-9-2-4 1-8 4-12-1-6-7-9-15-7-21 4 2 8-1 8-4 4 0 7-3 6-6 2 0 5 1 7 2ZM91 68q3-10 14-11-1 10-14 11Z'/>
+<path d='M72 74.5q2-.8 2.3 1.1.2 1.4-2.2 2.6-1.8.6-2.1-.7-.4-1.5 2-3Z'/>
+<path fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round' d='M90 75q-3-10 3-15'/>
+<path mask='url(#kh-palm)' d='M102 87q10-2 13 6 4 10-12 18l-10 5-5-5 16-12Z'/>
+<mask id='kh-joints' maskUnits='userSpaceOnUse' x='80' y='80' width='31' height='38'>
+<rect x='80' y='80' width='31' height='38' fill='#fff'/>
+<path fill='none' stroke='#000' stroke-width='1.6' d='M99 82q-2.6 6.3-.5 11m-.5 1q-3.4 6.1-.8 12m.1 1q-2.8 4.8-.6 10'/>
+</mask>
+<g transform='rotate(38 97 99)' mask='url(#kh-joints)'><rect x='87' y='83' width='21' height='9' rx='4'/><rect x='83' y='95' width='24' height='10' rx='4'/><rect x='86' y='108' width='18' height='8' rx='3.5'/></g>
+<path fill='none' stroke='currentColor' stroke-width='4.5' stroke-linecap='round' d='m96 34 5-7m1 15 8-5m-5 13 9-1'/>
+<path d='M26 38q3-6 10-7.500l16-2' fill='none' stroke='#6b4a34' stroke-width='2.600' stroke-linecap='round'/>
+</g>
+</g>
+</svg>

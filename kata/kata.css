@@ -105,6 +105,19 @@
   font: 400 clamp(3rem, 8vw, 6rem)/1.35 "Tiro Devanagari Hindi", "Kohinoor Devanagari", "Noto Serif Devanagari", serif;
 }
 
+.named h2.big {
+  margin-bottom: 24px;
+  font: 400 clamp(2.25rem, 5vw, 3.75rem)/1.05 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.leap {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
 .named .lede + .lede {
   margin-top: 16px;
 }
@@ -112,11 +125,24 @@
 .named img {
   max-width: 200px;
   height: auto;
+  border-radius: 50%;
 }
 
 @media (min-width: 60rem) {
+  .band > .wrap.opening {
+    grid-template-columns: 0.8fr 1fr;
+    gap: 56px;
+  }
+
+  .opening h1 {
+    max-width: none;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1;
+  }
+
   .band > .wrap.named {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr minmax(auto, 26.5rem);
+    justify-items: start;
   }
 
   .named img {
