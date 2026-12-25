@@ -339,6 +339,7 @@
           </div>
 
           <div class="signup">
+            <p class="invited" id="invited" hidden>A friend sent you. When you confirm your place, it counts for them.</p>
             <form id="waitlist" method="post" novalidate>
               <div class="field">
                 <label for="email">Email</label>
@@ -357,7 +358,7 @@
               </div>
               <div class="field">
                 <label for="forge">Where does your code live? <span>Optional</span></label>
-                <select id="forge" name="forge">
+                <select id="forge" name="code_lives">
                   <option value="">Choose one</option>
                   <option>GitHub</option>
                   <option>GitLab</option>
@@ -372,8 +373,8 @@
               <button type="submit">Get early access</button>
               <p class="form-status" id="form-status" role="status"></p>
               <p class="small">
-                We email you when your place is ready, and nothing else. To leave the list, write to
-                <a href="mailto:hello@tokdio.com">hello@tokdio.com</a>.
+                You get a link to confirm, three short emails, and a word when your place is ready.
+                You can leave at any time.
               </p>
               <noscript>
                 <p class="small">
@@ -382,11 +383,14 @@
               </noscript>
             </form>
             <div id="joined" tabindex="-1" hidden>
-              <h3>You’re in line.</h3>
-              <p>
-                We’ll write to <strong id="joined-email"></strong> when your place is ready.
+              <h3 id="joined-title">One more step</h3>
+              <p id="joined-text">
+                We sent a link to <strong id="joined-email"></strong>. Open it to confirm your place.
               </p>
-              <p><a href="../blog/security-updates-that-do-not-wait/">Read about a hole we closed in our own shop</a></p>
+              <p class="small" id="joined-more">
+                Nothing there after a few minutes? Look in your spam folder, or
+                <a href="https://kata.tokdio.com/waiting">ask for the link again</a>.
+              </p>
             </div>
           </div>
         </div>
@@ -411,7 +415,7 @@
     <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
     <!-- /site:footer -->
     <script src="../source.js"></script>
-    <script src="../sindri/waitlist.js"></script>
+    <script src="waitlist.js"></script>
     <script src="../parts/select.js"></script>
     <script src="kata.js"></script>
   </body>

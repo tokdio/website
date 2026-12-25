@@ -729,3 +729,20 @@
     transform: scale(0.95);
   }
 }
+
+/* Signing up a second time is rare: a link, not a second main button */
+.signup button.again {
+  width: auto;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.signup button.again:hover {
+  background: none;
+  color: var(--paper-accent);
+}
