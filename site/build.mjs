@@ -23,6 +23,7 @@ const LINKS = [
   ["", "Home"],
   ["software-founders/", "Software founders"],
   ["solo-developers/", "Solo developers"],
+  ["kata/", "Kata"],
   ["sindri/", "Early access"],
   ["blog/", "Blog"],
   ["https://docs.tokdio.com/", "Docs"],

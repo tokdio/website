@@ -186,7 +186,7 @@ a:hover {
 }
 
 /* The same links, behind a button that needs no script */
-@media (max-width: 62rem) {
+@media (max-width: 68rem) {
   .site-header .menu {
     display: block;
   }

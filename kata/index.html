@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta
+      name="description"
+      content="AI wrote a good part of your app. Kata finds the places where that bites, has them fixed when you say so, and shows you the proof. Join the list for early access."
+    />
+    <title>Kata: where did it bite? | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/kata/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="AI bit your code. Where?" />
+    <meta
+      property="og:description"
+      content="Kata finds where AI-written code bites, has it fixed when you say so, and shows you the proof."
+    />
+    <meta property="og:url" content="https://www.tokdio.com/kata/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog/blog.css" />
+    <link rel="stylesheet" href="../sindri/sindri.css" />
+    <link rel="stylesheet" href="../landing/landing.css" />
+    <link rel="stylesheet" href="kata.css" />
+  </head>
+
+  <body class="landing">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../" aria-label="Tokdio home">
+          <img src="../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../">Home</a></li>
+          <li><a href="../software-founders/">Software founders</a></li>
+          <li><a href="../solo-developers/">Solo developers</a></li>
+          <li><a href="../kata/" aria-current="page">Kata</a></li>
+          <li><a href="../sindri/">Early access</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+        </ul>
+        <a class="button" href="../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <section class="band" aria-labelledby="title">
+        <div class="wrap opening">
+          <div>
+            <h1 id="title">AI bit your code. Where?</h1>
+            <p class="lede">
+              A machine wrote a good part of your app, and most of it is fine. Kata finds the parts
+              that are not, has them fixed when you say so, and shows you the proof.
+            </p>
+            <div class="opening-actions">
+              <a class="ask" href="#early-access">Get early access</a>
+              <a href="#how">See how it goes</a>
+            </div>
+          </div>
+          <figure class="needs">
+            <figcaption>One thing needs you.</figcaption>
+            <ul>
+              <li class="done"><span>A key left in the code</span> <b>Replaced, says Maya</b></li>
+              <li class="done dark"><span>A package with a known hole</span> <b>Verified</b></li>
+              <li><span>Two more packages to update</span> <b>Being fixed</b></li>
+            </ul>
+            <div class="decide">
+              <p>Your sign-in package lets strangers in. There is a safe version.</p>
+              <span aria-hidden="true">Fix it</span>
+            </div>
+            <p class="small">An example, with invented findings.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap index" aria-labelledby="pain-title">
+        <h2 id="pain-title">It worked in the demo</h2>
+        <ul class="waiting">
+          <li>
+            <p>You asked for a login page, and got one.</p>
+            <span>It came with four packages you have never heard of. One of them has a hole.</span>
+          </li>
+          <li>
+            <p>You asked it to check its own work.</p>
+            <span>It was delighted with it.</span>
+          </li>
+          <li>
+            <p>You ran a scanner.</p>
+            <span>It found hundreds of problems and wished you luck.</span>
+          </li>
+        </ul>
+        <p class="turn">
+          You do not need the whole list. You need to know which one bites first, and whether it is
+          really gone.
+        </p>
+      </section>
+
+      <section class="wrap index" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it goes</h2>
+        <ol class="levels">
+          <li>
+            <h3>It looks</h3>
+            <p>Scanners read a copy of your code. Then an AI puts what they found in order and explains it in plain words.</p>
+          </li>
+          <li>
+            <h3>You decide</h3>
+            <p>One page shows what needs you. Fix it, or leave it and say why. Nothing starts without you.</p>
+          </li>
+          <li>
+            <h3>It gets fixed</h3>
+            <p>Sindri, our software factory, makes the change and brings it back. You read it and you merge it.</p>
+          </li>
+          <li>
+            <h3>It is proven</h3>
+            <p>Your own checks pass, and a new scan no longer finds it. Only then does the page say Verified.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="wrap index" aria-labelledby="rules-title">
+        <h2 id="rules-title">What it will not do</h2>
+        <ul class="limits">
+          <li>
+            <strong>Mark its own work.</strong> One part finds, another fixes, and neither may say
+            that it is done.
+          </li>
+          <li>
+            <strong>Run your code to look at it.</strong> The audit reads. It installs nothing and
+            starts nothing.
+          </li>
+          <li>
+            <strong>Repeat your secrets.</strong> If it finds a password, it tells you where it is. It
+            does not show it, keep it or send it on.
+          </li>
+          <li>
+            <strong>Call silence good news.</strong> If a check could not run, the report says so.
+          </li>
+        </ul>
+      </section>
+
+      <section class="band" id="name" aria-labelledby="name-title">
+        <div class="wrap named">
+          <div>
+            <h2 id="name-title">About the name</h2>
+            <p class="lede">
+              In Nepali, <i>tokdio</i> sounds like “it bit”, and <i>kata</i> asks “where?”. Say our
+              address out loud and you have asked the only question an audit has to answer.
+            </p>
+            <p class="lede">
+              In Japanese, a kata is a movement you practise until it is right. We will take that too.
+            </p>
+          </div>
+          <img src="../assets/tokdio-mascot-bite-black.svg" alt="" width="260" height="260" />
+        </div>
+      </section>
+
+      <section class="wrap index asks" id="needs" aria-labelledby="needs-title">
+        <h2 id="needs-title">Where it stands</h2>
+        <ul>
+          <li>
+            <strong>It starts with two things.</strong> Packages with known holes, and keys left in
+            the code. They are common, and they can be proven fixed.
+          </li>
+          <li>
+            <strong>More questions come next.</strong> Does anything check a change? Can strangers see
+            your customers’ data? Can AI still work on this without breaking it?
+          </li>
+          <li>
+            <strong>It will run inside Hermes.</strong> That is an open-source AI agent you run on
+            your own computer, so your code stays there. Kata gets the findings, and the AI model you
+            choose reads the files it is shown.
+          </li>
+          <li>
+            <strong>Fixes come from Sindri.</strong> It works on GitHub, and there a person always
+            merges.
+          </li>
+        </ul>
+      </section>
+
+      <section class="wrap index asks" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Fair questions</h2>
+        <div>
+          <details class="concern">
+            <summary><h3>I cannot read code. Is this for me?</h3></summary>
+            <p>
+              Yes. Each finding says what could happen and what we suggest, in ordinary words. Reading
+              the change before you merge it is still wise, so ask somebody you trust if you cannot.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>My AI already offers to fix things. Why this?</h3></summary>
+            <p>
+              Many tools will offer you a fix. We care about what happens after it: whether your
+              checks passed, whether the hole is really gone, and who decided.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>What if my app has no tests?</h3></summary>
+            <p>
+              Then nothing can be proven, and Kata will say so. Setting up a first check is the right
+              place to begin, and we can help you with that.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>My project is a folder. It is not on GitHub.</h3></summary>
+            <p>
+              That is planned, and it does not work yet. Join the list and choose “Somewhere else”.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>Who is using it?</h3></summary>
+            <p>
+              We are, on our own code, and we have only just started. That is why there is a list
+              here and not a sign-up button.
+            </p>
+          </details>
+          <details class="concern">
+            <summary><h3>What does it cost?</h3></summary>
+            <p>
+              We have not decided, and we would rather say so than invent a price. Joining the list
+              commits you to nothing.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="band closing" id="early-access" aria-labelledby="closing-title">
+        <div class="wrap waitlist">
+          <div>
+            <h2 id="closing-title">Where did it bite you?</h2>
+            <p class="lede">
+              Kata is not open yet. Leave your address, and we will write when it can look at your
+              code.
+            </p>
+          </div>
+
+          <div class="signup">
+            <form id="waitlist" method="post" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="none"
+                  required
+                  aria-describedby="email-error"
+                />
+                <p class="field-error" id="email-error"></p>
+              </div>
+              <div class="field">
+                <label for="forge">Where does your code live? <span>Optional</span></label>
+                <select id="forge" name="forge">
+                  <option value="">Choose one</option>
+                  <option>GitHub</option>
+                  <option>GitLab</option>
+                  <option>Forgejo or Gitea</option>
+                  <option>Somewhere else</option>
+                </select>
+              </div>
+              <div class="trap" aria-hidden="true">
+                <label for="_website">Leave this empty</label>
+                <input id="_website" name="_website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+              <button type="submit">Get early access</button>
+              <p class="form-status" id="form-status" role="status"></p>
+              <p class="small">
+                We email you when your place is ready, and nothing else. To leave the list, write to
+                <a href="mailto:hello@tokdio.com">hello@tokdio.com</a>.
+              </p>
+              <noscript>
+                <p class="small">
+                  This form needs JavaScript. You can write to hello@tokdio.com instead.
+                </p>
+              </noscript>
+            </form>
+            <div id="joined" tabindex="-1" hidden>
+              <h3>You’re in line.</h3>
+              <p>
+                We’ll write to <strong id="joined-email"></strong> when your place is ready.
+              </p>
+              <p><a href="../blog/security-updates-that-do-not-wait/">Read about a hole we closed in our own shop</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../software-founders/">Software founders</a></li>
+          <li><a href="../solo-developers/">Solo developers</a></li>
+          <li><a href="../kata/" aria-current="page">Kata</a></li>
+          <li><a href="../sindri/">Early access</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../source.js"></script>
+    <script src="../sindri/waitlist.js"></script>
+  </body>
+</html>
