@@ -265,9 +265,48 @@
             fixed, merged, looked at again. <a href="https://github.com/tokdio/docs/pull/5">See the change</a>.
           </li>
           <li>
-            <strong>GitHub first.</strong> A zip upload and an install in Hermes are planned.
+            <strong>GitHub first.</strong> A zip upload is planned.
+          </li>
+          <li>
+            <strong>In Hermes today.</strong> The looking part runs on your own computer.
+            <a href="#install">Install it</a>.
           </li>
         </ul>
+      </section>
+
+      <section class="wrap index asks" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Look for yourself, today</h2>
+        <div class="install">
+          <p>
+            If you use <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>, Kata can look
+            through your code on your own Mac or Linux computer. It writes one report to your disk. No
+            account, and no fixing yet.
+          </p>
+          <ol>
+            <li>
+              <h3>Get the scanners</h3>
+              <pre><code>brew install git gitleaks trivy</code></pre>
+              <p>On Linux, install <code>bubblewrap</code> too. With it, the scan itself runs without internet.</p>
+            </li>
+            <li>
+              <h3>Add Kata to Hermes</h3>
+              <pre><code>hermes plugins install tokdio/hermes-plugin</code></pre>
+              <p>Hermes checks the plugin, shows you what it found, and asks before it goes on.</p>
+            </li>
+            <li>
+              <h3>Point it at your app</h3>
+              <pre><code>hermes tokdio audit ~/my-app</code></pre>
+              <p>Put your own folder at the end.</p>
+            </li>
+          </ol>
+          <p>
+            <strong>Who sees your code?</strong> Not us. The company behind your AI model gets what the
+            scanners found and the files the model asks for. Lines where a scanner found a key are
+            blanked. A key the scanners miss could still be in a file that is sent. To send no code at
+            all, add <code>--no-model</code> to the last command.
+          </p>
+          <p><a href="https://github.com/tokdio/hermes-plugin">Read the plugin’s code and its full guide</a>.</p>
+        </div>
       </section>
 
       <section class="band" id="name" aria-labelledby="name-title">
@@ -333,8 +372,8 @@
           <div>
             <h2 id="closing-title">Where did it bite you?</h2>
             <p class="lede">
-              Kata is not open yet. Leave your address, and we will write when it can look at your
-              code.
+              Looking works today, in Hermes. Fixing is not open yet. Leave your address, and we will
+              write when it is.
             </p>
           </div>
 
