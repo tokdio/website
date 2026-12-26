@@ -292,11 +292,10 @@
               <h3>Add Kata to Hermes</h3>
               <pre><code>hermes plugins install tokdio/hermes-plugin</code></pre>
               <p>
-                Hermes checks every plugin and will say <code>BLOCKED</code>. It stops at two places in our
-                code: the one that starts the scanners, and the one that searches your code for
-                <code>process.env</code>. Look at both in
-                <a href="https://github.com/tokdio/hermes-plugin">the plugin’s code</a>. If you are fine
-                with them, answer <code>y</code> to both questions: “Install anyway?” and “Enable tokdio
+                Hermes checks every plugin and will say <code>BLOCKED</code>. One line of ours searches
+                your code for the words <code>process.env</code>, and Hermes takes that for reading your
+                settings. Look at <a href="https://github.com/tokdio/hermes-plugin/blob/main/named_settings.py">that line</a>. If you are
+                fine with it, answer <code>y</code> to both questions: “Install anyway?” and “Enable tokdio
                 now?”.
               </p>
             </li>
