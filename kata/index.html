@@ -291,7 +291,14 @@
             <li>
               <h3>Add Kata to Hermes</h3>
               <pre><code>hermes plugins install tokdio/hermes-plugin</code></pre>
-              <p>Hermes checks the plugin, shows you what it found, and asks before it goes on.</p>
+              <p>
+                Hermes checks every plugin and will say <code>BLOCKED</code>. It stops at two places in our
+                code: the one that starts the scanners, and the one that searches your code for
+                <code>process.env</code>. Look at both in
+                <a href="https://github.com/tokdio/hermes-plugin">the plugin’s code</a>. If you are fine
+                with them, answer <code>y</code> to both questions: “Install anyway?” and “Enable tokdio
+                now?”.
+              </p>
             </li>
             <li>
               <h3>Point it at your app</h3>
@@ -301,7 +308,7 @@
           </ol>
           <p>
             <strong>Who sees your code?</strong> Not us. The company behind your AI model gets what the
-            scanners found and the files the model asks for. Lines where a scanner found a key are
+            scanners found, the names of your files, and the files the model asks for. Lines where a scanner found a key are
             blanked. A key the scanners miss could still be in a file that is sent. To send no code at
             all, add <code>--no-model</code> to the last command.
           </p>
