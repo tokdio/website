@@ -2,6 +2,7 @@
 (() => {
   const KATA = "https://kata.tokdio.com";
   const ASKED = "kata-waiting-list";
+  const INVITED = "kata-invited-by";
   const byId = (id) => document.getElementById(id);
 
   const form = byId("waitlist");
@@ -10,8 +11,20 @@
   const status = byId("form-status");
   const button = form.querySelector('button[type="submit"]');
   const label = button.textContent;
-  const via = new URLSearchParams(location.search).get("via") ?? "";
   let sending = false;
+
+  // A friend's invitation holds for the whole visit, also after a look at other pages.
+  // The newest one wins. A browser that refuses storage still knows this page's own.
+  const invitation = () => {
+    const arrived = (new URLSearchParams(location.search).get("via") ?? "").slice(0, 100);
+    try {
+      if (arrived) sessionStorage.setItem(INVITED, arrived);
+      return arrived || sessionStorage.getItem(INVITED) || "";
+    } catch {
+      return arrived;
+    }
+  };
+  const via = invitation();
 
   // Some browsers refuse storage: the page then forgets, and still works
   const remembered = () => {
