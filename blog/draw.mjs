@@ -14,6 +14,7 @@ const WHO = {
   you: { fill: C.paper, ink: "#251b14", stroke: C.paper, name: "You" },
   tests: { fill: "none", ink: C.strong, stroke: C.strong, name: "Your own tests" },
   live: { fill: "none", ink: C.muted, stroke: C.line, name: "Your release process" },
+  kata: { fill: "none", ink: C.accent, stroke: C.accent, name: "Kata" },
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const t = (x, y, s, { size = 17, weight = 400, fill = C.strong, anchor = "start" } = {}) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
@@ -82,6 +83,8 @@ const DRAWINGS = {
   "roadmap-proof": ["your-roadmap-is-stuck-behind-your-team", stairs(), "Aegis, 20 to 23 December 2026. Each dot is a feature built, tested and merged."],
   "job-loop": ["how-sindri-works", drawn([["you", "Describe the job"], ["sindri", "Open a record"], ["sindri", "Take a fresh copy"], ["sindri", "Do the work"], ["tests", "Check it"], ["sindri", "Correct what fails"], ["you", "Approve, or let it merge"]]), "Every job takes this path, in this order."],
   "levels": ["how-sindri-works", levels(), "You choose a level for each codebase, and the factory cannot change it."],
+  "done-loop": ["it-said-done", drawn([["kata", "Find the problem"], ["you", "Fix it, or leave it"], ["sindri", "Write the fix"], ["tests", "Check the change"], ["you", "Merge"], ["tests", "Check what was merged"], ["kata", "Scan again"], ["kata", "Verified, or Still there"]]), "From a finding to proof. Whoever wrote the fix is not asked whether it worked."],
+  "done-proof": ["it-said-done", bars([["One package, 26 December", 4, "4 min"], ["One package, 27 December", 2, "2 min"], ["Four packages in one request", 8, "8 min"], ["One package, at the second try", 6, "6 min"], ["The fourth package, asked for again", 10, "10 min"]], "Minutes from our merge to Kata's answer in five real runs on our documentation site, 26 and 27 December 2026: 4, 2, 8, 6 and 10.", "min"), "Five real runs on our own documentation site. From the merge to Kata's answer."],
 };
 for (const [name, [post, [wide, phone], caption]] of Object.entries(DRAWINGS)) {
   const file = join(src, `${post}.md`), text = readFileSync(file, "utf8"), re = new RegExp(`<!-- drawing: ${name} -->[\\s\\S]*?<!-- /drawing -->`);
