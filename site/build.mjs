@@ -28,6 +28,11 @@ const LINKS = [
   ["blog/", "Blog"],
   ["https://docs.tokdio.com/", "Docs"],
 ];
+// Only in the footer.
+const LEGAL = [
+  ["terms/", "Terms"],
+  ["privacy/", "Privacy"],
+];
 const BUTTON = ["#mission-brief", "Book a readiness audit"];
 
 // Visits are counted by our own Umami: no cookies, and nobody who asks not to be
@@ -66,6 +71,7 @@ ${list("          ")}
         <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
         <ul>
 ${list("          ")}
+${LEGAL.map((item) => "          " + link(item)).join("\n")}
         </ul>
       </nav>
     </footer>
