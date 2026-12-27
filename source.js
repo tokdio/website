@@ -12,7 +12,8 @@
     }
   };
   const params = new URLSearchParams(location.search);
-  const named = host(params.get("from") || "");
+  // Product Hunt marks its own links this way, also when the browser hides the referrer.
+  const named = host(params.get("from") || (params.get("utm_source") === "producthunt" ? "producthunt.com" : ""));
   let referrer;
   try {
     referrer = new URL(document.referrer);

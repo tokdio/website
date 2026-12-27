@@ -25,6 +25,11 @@
   font-weight: 600;
 }
 
+.opening .launch a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .bites {
   margin: 1.5rem 0 0;
   color: var(--paper-accent);
