@@ -808,3 +808,9 @@
 .film { margin: 0; }
 .film video { display: block; width: 100%; height: auto; border-radius: 12px; }
 .film figcaption { margin-top: 12px; color: #c9bfa8; }
+
+/* The line every finding walks, in the app's words */
+.track {
+  max-width: 65ch;
+  margin: 0 0 2rem;
+}
