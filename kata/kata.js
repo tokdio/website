@@ -147,9 +147,29 @@
     try {
       await navigator.clipboard.writeText(document.getElementById("prompt-text").textContent);
       button.textContent = "Copied";
+      window.umami?.track("kata_text_copied");
     } catch {
       button.textContent = "Select it and copy by hand";
     }
     setTimeout(() => (button.textContent = "Copy the text"), 3000);
+  });
+})();
+
+// Counts which way people take from here: names of steps only, nothing about
+// the person. The counter itself stays off for browsers that ask for it.
+(() => {
+  const count = (name) => window.umami?.track(name);
+  const pre = document.getElementById("prompt-text");
+  pre?.addEventListener("copy", () => count("kata_text_copied"));
+  document.getElementById("hermes-command")?.addEventListener("copy", () => count("kata_hermes_copied"));
+  document.addEventListener("click", (event) => {
+    const href = event.target.closest?.("a")?.href ?? "";
+    if (href.startsWith("https://youtu.be/")) count("kata_film_opened");
+    else if (href.startsWith("https://github.com/tokdio/hermes-plugin")) count("kata_code_opened");
+  });
+  let started = false;
+  document.getElementById("waitlist")?.addEventListener("input", () => {
+    if (!started) count("kata_list_started");
+    started = true;
   });
 })();

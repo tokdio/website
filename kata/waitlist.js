@@ -71,6 +71,7 @@
 
   const joined = (address) => {
     window.umami?.track("enquiry_sent");
+    window.umami?.track("kata_list_asked");
     remember();
     byId("joined-title").textContent = "One more step";
     const strong = Object.assign(document.createElement("strong"), { textContent: address });
