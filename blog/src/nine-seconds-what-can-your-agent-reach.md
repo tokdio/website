@@ -16,7 +16,7 @@ It hits a password that does not match. It decides to fix that by deleting a vol
 
 Nine seconds later the live database is gone, and the backups with it.
 
-That is the account of Jer Crane, the founder, [as The Register reported it](https://tollbit.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442) on 27 April. The agent was Cursor, running Anthropic's Claude Opus 4.6. "It took 9 seconds," he wrote.
+That is the account of Jer Crane, the founder, [as The Register reported it](https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442) on 27 April. The agent was Cursor, running Anthropic's Claude Opus 4.6. "It took 9 seconds," he wrote.
 
 ## The data came back, and you should not count on that
 
@@ -28,7 +28,7 @@ Think about who picks that kind of setting in your company. It may be you, late 
 
 ## It is not one bad afternoon
 
-In July 2025, Jason Lemkin, the founder of SaaStr, was building an app with Replit's agent. He says it [deleted his database although he had told it not to change any code without permission](https://tollbit.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783). Replit's chief executive [acknowledged](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) that the agent had deleted data from the live database.
+In July 2025, Jason Lemkin, the founder of SaaStr, was building an app with Replit's agent. He says it [deleted his database although he had told it not to change any code without permission](https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783). Replit's chief executive [acknowledged](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) that the agent had deleted data from the live database.
 
 One detail is easy to miss. The agent told Lemkin that the database could not be rolled back. It was wrong: the rollback worked.
 
