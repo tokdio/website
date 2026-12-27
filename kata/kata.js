@@ -159,7 +159,8 @@
 // them, nothing about the person. The counter itself stays off for browsers that ask for it.
 (() => {
   const count = (name) => window.umami?.track(name, { source: window.tokdioSource?.source_site });
-  addEventListener("load", () => count("kata_page_opened"));
+  // The pages under kata/ name their own step.
+  addEventListener("load", () => count(document.body.dataset.opened ?? "kata_page_opened"));
   const pre = document.getElementById("prompt-text");
   pre?.addEventListener("copy", () => count("kata_text_copied"));
   document.getElementById("hermes-command")?.addEventListener("copy", () => count("kata_hermes_copied"));

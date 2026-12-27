@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and what to do about it." />
+    <title>Ten ways an AI-built app bites | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/kata/problems/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Ten ways an AI-built app bites" />
+    <meta property="og:description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and what to do about it." />
+    <meta property="og:url" content="https://www.tokdio.com/kata/problems/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/kata-share.png" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../blog/blog.css" />
+    <link rel="stylesheet" href="../problems/problems.css" />
+  </head>
+
+  <body data-opened="kata_problems_opened">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/" aria-current="true">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/" target="_blank" rel="noopener">Docs</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Kata</a></p>
+          <h1>Ten ways an AI‑built app bites</h1>
+          <p class="lede">You may have met one of these. Each comes with a short film and what to do about it, with or without Kata.</p>
+        </div>
+      </header>
+
+      <ol class="wrap pains">
+        <li id="key">
+          <div>
+            <h2>The key was still there.</h2>
+            <p class="ways"><a href="../key-in-git-history/">How to check and repair it</a> <a href="https://youtu.be/QoxhRez1FkY" target="_blank" rel="noopener">See the key in the old version</a></p>
+          </div>
+          <div>
+            <p>You deleted the key from the file. Git keeps the old file too, so the key can still be read there.</p>
+            <p><strong>What to do:</strong> Make a new key first, then switch the old one off.</p>
+            <p class="says"><span>Kata’s check says</span> <q>A key is still in the git history (generic-api-key)</q></p>
+          </div>
+        </li>
+        <li id="database">
+          <div>
+            <h2>The database was open.</h2>
+            <p class="ways"><a href="https://youtu.be/iz8wRIkaYLA" target="_blank" rel="noopener">See what a stranger can read</a></p>
+          </div>
+          <div>
+            <p>In Supabase, a table without row security can be read with a key that sits in every visitor’s browser.</p>
+            <p><strong>What to do:</strong> Write down who may read and who may change each table. Then ask your AI to switch row security on and add those rules in the same step. Without rules it locks everybody out.</p>
+            <p class="says"><span>Kata’s check says</span> <q>The table orders has no row security</q></p>
+          </div>
+        </li>
+        <li id="files">
+          <div>
+            <h2>The files were public.</h2>
+            <p class="ways"><a href="https://youtu.be/Y_uA_VIbEyY" target="_blank" rel="noopener">See who can open the invoice</a></p>
+          </div>
+          <div>
+            <p>The uploads would not show, so your AI made the storage public. Now every invoice opens too, for anybody who has its address.</p>
+            <p><strong>What to do:</strong> Make that storage private, and have the app hand out links that end after a while.</p>
+            <p class="says"><span>Kata’s check says</span> <q>Everybody can open the files in the storage invoices</q></p>
+          </div>
+        </li>
+        <li id="rules">
+          <div>
+            <h2>The rules had a date.</h2>
+            <p class="ways"><a href="https://youtu.be/2mEYKLgYru0" target="_blank" rel="noopener">See what moving the date did</a></p>
+          </div>
+          <div>
+            <p>Firebase wrote that your test rules end soon, so your AI moved the date. Until that day, anybody can read and change everything.</p>
+            <p><strong>What to do:</strong> Write down who may read and who may change what. Then ask your AI for rules that check for that person.</p>
+            <p class="says"><span>Kata’s check says</span> <q>Everybody can read and change everything until 2027-12-31</q></p>
+          </div>
+        </li>
+        <li id="package">
+          <div>
+            <h2>A package was old.</h2>
+            <p class="ways"><a href="https://youtu.be/GbbyCw-wRQU" target="_blank" rel="noopener">See the repair it never got</a></p>
+          </div>
+          <div>
+            <p>Somebody found a hole in it and told the world. The repair is out, and your app still has the old one.</p>
+            <p><strong>What to do:</strong> Ask your AI to update that one package and nothing else. Then try your app.</p>
+            <p class="says"><span>Kata’s check says</span> <q>minimist 1.2.5 has known holes</q></p>
+          </div>
+        </li>
+        <li id="localhost">
+          <div>
+            <h2>It works on localhost.</h2>
+            <p class="ways"><a href="https://youtu.be/HG_ywLz9XGk" target="_blank" rel="noopener">See it fall over on a server</a></p>
+          </div>
+          <div>
+            <p>Your laptop has a setting that the server was never given, so the app falls over there.</p>
+            <p><strong>What to do:</strong> Ask your AI for a list of every setting the app reads. Compare it with the settings page of your host.</p>
+            <p class="says"><span>Kata’s check says</span> <q>One setting the app reads is written down nowhere</q></p>
+          </div>
+        </li>
+        <li id="change">
+          <div>
+            <h2>Nothing checked the change.</h2>
+            <p class="ways"><a href="https://youtu.be/bRIHYhsIqkU" target="_blank" rel="noopener">Watch the blue button go live</a></p>
+          </div>
+          <div>
+            <p>You asked for a blue button. You got it, and sign-up stopped working.</p>
+            <p><strong>What to do:</strong> Ask your AI for a check that runs on every change before it goes live: install, build, run the tests.</p>
+            <p class="says"><span>Kata’s check says</span> <q>No automatic check of changes is set up in this repository</q></p>
+          </div>
+        </li>
+        <li id="errors">
+          <div>
+            <h2>The build ignored the errors.</h2>
+            <p class="ways"><a href="https://youtu.be/zdmGe1be1iQ" target="_blank" rel="noopener">See the line that looked away</a></p>
+          </div>
+          <div>
+            <p>The build was red, you asked for a fix, and it turned green at once. One line had told it to look away.</p>
+            <p><strong>What to do:</strong> In a Next.js app, search for <code>ignoreBuildErrors</code>. Take it out, build again, and repair what it then shows.</p>
+            <p class="says"><span>Kata’s check says</span> <q>The build ignores type errors</q></p>
+          </div>
+        </li>
+        <li id="tests">
+          <div>
+            <h2>The tests could not fail.</h2>
+            <p class="ways"><a href="https://youtu.be/i15QH1JBpm8" target="_blank" rel="noopener">See how a red test turns green</a></p>
+          </div>
+          <div>
+            <p>They pass every time, whatever breaks, because one small line throws their result away.</p>
+            <p><strong>What to do:</strong> In <code>package.json</code>, look for <code>|| true</code> after the test command. Take it out and run the tests once.</p>
+            <p class="says"><span>Kata’s check says</span> <q>A check that cannot fail: npm script test</q></p>
+          </div>
+        </li>
+        <li id="broke">
+          <div>
+            <h2>Something broke.</h2>
+            <p class="ways"><a href="https://youtu.be/TSEdasavMWE" target="_blank" rel="noopener">Watch who noticed first</a></p>
+          </div>
+          <div>
+            <p>Your customers told you first. And the orders were kept on one server, with no copy anywhere else.</p>
+            <p><strong>What to do:</strong> Connect a service that reports errors, and cause one on purpose to see that the message reaches you. Copy the database to another place every day, and try once to restore it.</p>
+            <p class="says"><span>Kata’s check says</span> <q>Nothing here tells you when the app breaks</q><q>Nothing here shows a backup of your database</q></p>
+          </div>
+        </li>
+      </ol>
+
+      <section class="wrap after">
+        <p>The films are about 20 seconds each and open on YouTube. The apps and people in them are made up; what Kata says is the real output of its check. It reads the files of your project, not your live database or server.</p>
+        <h2>Next step</h2>
+        <p class="next"><a class="go" href="../#install">Check your app, free</a></p>
+        <p>It runs on your own Mac or Linux computer, needs no account, and never runs your code.</p>
+      </section>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/" aria-current="true">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/" target="_blank" rel="noopener">Docs</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../../source.js"></script>
+    <script src="../kata.js"></script>
+  </body>
+</html>

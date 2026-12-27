@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="Deleting a key from a file does not take it out of git. How to check in five minutes, and the one repair that works: replace the key." />
+    <title>You deleted the API key. It is still in your git history. | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/kata/key-in-git-history/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="You deleted the API key. It is still in your git history." />
+    <meta property="og:description" content="Deleting a key from a file does not take it out of git. How to check in five minutes, and the one repair that works: replace the key." />
+    <meta property="og:url" content="https://www.tokdio.com/kata/key-in-git-history/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/kata-share.png" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../blog/blog.css" />
+    <link rel="stylesheet" href="../problems/problems.css" />
+  </head>
+
+  <body data-opened="kata_key_page_opened">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/" aria-current="true">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/" target="_blank" rel="noopener">Docs</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Kata</a></p>
+          <h1>You deleted the API key. It is still in your git history.</h1>
+          <p class="lede">Git keeps every version of every file, so a key you deleted can still be read in the old one.</p>
+        </div>
+      </header>
+
+      <article class="post">
+        <p>It happens to careful people. You pasted the key to get something working, or your AI put it in a file for you, and later one of you tidied it away. The file is clean. The history is not.</p>
+
+        <figure class="film">
+          <video controls preload="none" playsinline width="1920" height="1080" poster="film.jpg" aria-label="Film: a key is deleted from the code and can still be read in the old version">
+            <source src="film.mp4" type="video/mp4" />
+            <track kind="captions" src="film.vtt" srclang="en" label="English" />
+          </video>
+          <figcaption>20 seconds. The app is a sample we made, and its key was never a real one. The finding is the real output of the check. <a href="https://youtu.be/QoxhRez1FkY" target="_blank" rel="noopener">Watch it on YouTube</a></figcaption>
+        </figure>
+
+        <h2>Do this now, without Kata</h2>
+
+        <h3>1. Replace the key. This is the repair.</h3>
+        <p>Go to the service that gave you the key. Make a new one, put it where your app runs (your host’s settings page, not the code), see that the app still works, then switch the old one off. In that order nothing goes down. If somebody is already using your key, switch it off first and accept a short break.</p>
+        <p>Nothing you do to the repository calls back a key that somebody already copied.</p>
+
+        <h3>2. See whether a settings file was ever saved.</h3>
+        <p>In a terminal, in your app’s folder:</p>
+        <pre tabindex="0" role="region" aria-label="Command"><code>git log --all --full-history --oneline -- ':/*.env*'</code></pre>
+        <p>Each line is a change that touched a file such as <code>.env</code>, also one that was deleted since. No lines means that your copy of the history holds no such file. <code>.env.example</code> shows up too, and is fine if its values are invented.</p>
+
+        <h3>3. Or ask your AI.</h3>
+        <p>Paste this:</p>
+        <pre class="ask" tabindex="0" role="region" aria-label="Text for your AI"><code>Search the whole git history of this repository, on every branch, for keys, tokens and passwords, also in files that were deleted later. Never print a value. Tell me only the name of each one, its file, and the date it was saved. Change nothing, and do not rewrite the history.</code></pre>
+        <p>What your AI reads, its provider sees. That is one more reason to replace whatever it finds.</p>
+
+        <h3>4. Look at the bill.</h3>
+        <p>Open the service’s usage page and look for use you do not recognise. Set a spending limit if there is one.</p>
+
+        <h3>5. Keep it from coming back.</h3>
+        <p>Ask your AI: “Make git ignore <code>.env</code> and stop tracking it, without deleting the file.”</p>
+
+        <h3>Should you clean the history?</h3>
+        <p>Before the repository goes public, yes. It does not replace step 1: copies made earlier stay as they were.</p>
+
+        <h2>What Kata’s check says</h2>
+        <div class="finding">
+          <p><strong>A key is still in the git history (generic-api-key)</strong></p>
+          <p>It is not in the files now, but whoever has a full copy of this repository can read it in an older commit.</p>
+        </div>
+        <p>Then it tells you step 1 in its own words: make a new key, put it where the old one was used, then switch the old one off. The word in brackets is the kind of key. The check never shows the key and sends it nowhere.</p>
+
+        <h2>What it does not see</h2>
+        <ul>
+          <li>A password with no known form, unless it stood in an <code>.env</code> file.</li>
+          <li>A key in a test.</li>
+          <li>History that your copy does not have. The report says so when a part is missing.</li>
+          <li>Whether the key was already switched off. Only you know that.</li>
+        </ul>
+        <p>A report without this finding does not mean that no key ever got out.</p>
+
+        <h2>Next step</h2>
+        <p class="next"><a class="go" href="../#install">Check your app, free</a></p>
+        <p>It runs on your own Mac or Linux computer, needs no account, and never runs your code.</p>
+        <p><a href="../problems/">See the other nine problems</a></p>
+      </article>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/" aria-current="true">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/" target="_blank" rel="noopener">Docs</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../../source.js"></script>
+    <script src="../kata.js"></script>
+  </body>
+</html>

@@ -47,8 +47,8 @@ function shared(page) {
   const link = ([path, name]) => {
     const inside = path && folder !== path && folder.startsWith(path);
     const current = folder === path ? ' aria-current="page"' : inside ? ' aria-current="true"' : "";
-    // On the Kata page every link to another site opens in a new tab.
-    const away = folder === "kata/" && path.startsWith("https:") ? ' target="_blank" rel="noopener"' : "";
+    // On the Kata pages every link to another site opens in a new tab.
+    const away = folder.startsWith("kata/") && path.startsWith("https:") ? ' target="_blank" rel="noopener"' : "";
     return `<li><a href="${href(path)}"${current}${away}>${name}</a></li>`;
   };
   const list = (pad) => LINKS.map((item) => pad + link(item)).join("\n");
