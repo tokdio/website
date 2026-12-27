@@ -357,8 +357,8 @@ I may not know the terminal. Say in plain words what you are about to do, and as
 1. My app is in the folder we are in. If it does not look like an app, ask me where it is.
 2. See what is missing: git, gitleaks 8.19 or newer, trivy, Python 3.11 or newer, and on Linux bubblewrap (its command is bwrap). Three more are optional, so offer one only if my app has something for it: zizmor for GitHub workflows, bandit for Python code, jscpd for code copied in many places. Tell me what each is for, ask me, then install only what is missing: with Homebrew if I have it, otherwise gitleaks and trivy from their official releases with the checksum checked, zizmor and bandit with pipx or uv, jscpd with npm, and the rest from my system's own packages. Do not build anything from source. Never pipe a download into a shell. If a step needs my password, give me the command to run myself and wait.
 3. Get the audit, outside my app:
-   git clone --branch v0.3.0 --depth 1 https://github.com/tokdio/hermes-plugin ~/.tokdio/plugin
-   Read its README.md and process.py, and tell me in two or three sentences what it will do on my computer.
+   git clone --branch v0.3.1 --depth 1 https://github.com/tokdio/hermes-plugin ~/.tokdio/plugin
+   Read its GUIDE.md and process.py, and tell me in two or three sentences what it will do on my computer.
 4. Run it. It uses scanners only, starts nothing of my app and sends nothing to Tokdio:
    python3 -I ~/.tokdio/plugin audit "&lt;my app's folder&gt;"
    The first run downloads a list of known holes, about 2 GB on disk, and can take several minutes. Wait for it.
