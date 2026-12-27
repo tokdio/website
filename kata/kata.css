@@ -814,3 +814,6 @@
   max-width: 65ch;
   margin: 0 0 2rem;
 }
+
+/* A link to another site opens in a new tab, and says so. */
+a[target="_blank"]::after { content: "\2197" / " (opens in a new tab)"; margin-left: .2em; font-size: .8em; }
