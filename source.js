@@ -1,5 +1,6 @@
 // Remembers, for this visit only, which site sent the visitor, so a sign-up
-// can be credited to it. Nothing is sent from here.
+// can be credited to it. Nothing is sent from here; our own counter gets the
+// name of that site with the steps on the Kata page.
 (() => {
   const KEY = "tokdio-source";
   const host = (name) => name.toLowerCase().replace(/^www\./, "");

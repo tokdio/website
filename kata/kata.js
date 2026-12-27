@@ -147,7 +147,7 @@
     try {
       await navigator.clipboard.writeText(document.getElementById("prompt-text").textContent);
       button.textContent = "Copied";
-      window.umami?.track("kata_text_copied");
+      window.umami?.track("kata_text_copied", { source: window.tokdioSource?.source_site });
     } catch {
       button.textContent = "Select it and copy by hand";
     }
@@ -155,10 +155,11 @@
   });
 })();
 
-// Counts which way people take from here: names of steps only, nothing about
-// the person. The counter itself stays off for browsers that ask for it.
+// Counts which way people take from here: names of steps and the site that sent
+// them, nothing about the person. The counter itself stays off for browsers that ask for it.
 (() => {
-  const count = (name) => window.umami?.track(name);
+  const count = (name) => window.umami?.track(name, { source: window.tokdioSource?.source_site });
+  addEventListener("load", () => count("kata_page_opened"));
   const pre = document.getElementById("prompt-text");
   pre?.addEventListener("copy", () => count("kata_text_copied"));
   document.getElementById("hermes-command")?.addEventListener("copy", () => count("kata_hermes_copied"));
