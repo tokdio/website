@@ -2,9 +2,9 @@
 title: "How does your app keep passwords?"
 description: "If your app can tell a customer their password, so can anybody who sees your database. What “hashed” means without the mathematics, two checks you can make yourself, and three prompts for your AI."
 slug: "how-your-app-keeps-passwords"
-date: "2027-02-04"
-dateDisplay: "4 February 2027"
-lastUpdated: "2027-02-04"
+date: "2026-12-28"
+dateDisplay: "28 December 2026"
+lastUpdated: "2026-12-28"
 readingTime: "7 min read"
 author: "Prakash Poudel"
 tags: ["AI-built apps", "passwords", "prompts"]

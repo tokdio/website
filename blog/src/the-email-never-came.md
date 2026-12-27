@@ -2,9 +2,9 @@
 title: "The email never came"
 description: "People sign up, wait for the message that lets them in, and never get it. Yours always arrived. Here is why sign-up and password emails go missing, the three records that keep them out of spam, and the prompts to set it right."
 slug: "the-email-never-came"
-date: "2027-01-30"
-dateDisplay: "30 January 2027"
-lastUpdated: "2027-01-30"
+date: "2026-12-28"
+dateDisplay: "28 December 2026"
+lastUpdated: "2026-12-28"
 readingTime: "7 min read"
 author: "Prakash Poudel"
 tags: ["AI-built apps", "email", "going live"]
@@ -60,7 +60,7 @@ A domain that is a week old also has no history. Some of your first messages may
 
 ### 3. It arrived, and the link led nowhere
 
-The message came and the person pressed the button. The page that opened was your builder's preview, or an error. That is a fault in an address rather than in the mail, and [the post about your own address](/blog/preview-is-not-your-address/) deals with it.
+The message came and the person pressed the button. The page that opened was your builder's preview, or an error. That is a fault in an address rather than in the mail: the service that keeps your accounts still holds the preview's address. Look for a setting called "site URL" and put your own address there.
 
 ## The path to an email that arrives
 
