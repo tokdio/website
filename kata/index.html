@@ -357,7 +357,7 @@ I may not know the terminal. Say in plain words what you are about to do, and as
 1. My app is in the folder we are in. If it does not look like an app, ask me where it is.
 2. See what is missing: git, gitleaks 8.19 or newer, trivy, Python 3.11 or newer, and on Linux bubblewrap (its command is bwrap). Three more are optional, so offer one only if my app has something for it: zizmor for GitHub workflows, bandit for Python code, jscpd for code copied in many places. Tell me what each is for, ask me, then install only what is missing: with Homebrew if I have it, otherwise gitleaks and trivy from their official releases with the checksum checked, zizmor and bandit with pipx or uv, jscpd with npm, and the rest from my system's own packages. Do not build anything from source. Never pipe a download into a shell. If a step needs my password, give me the command to run myself and wait.
 3. Get the audit, outside my app:
-   git clone --branch v0.3.2 --depth 1 https://github.com/tokdio/hermes-plugin ~/.tokdio/plugin
+   git clone --branch v0.4.0 --depth 1 https://github.com/tokdio/hermes-plugin ~/.tokdio/plugin
    Read its GUIDE.md and process.py, and tell me in two or three sentences what it will do on my computer.
 4. Run it. It uses scanners only, starts nothing of my app and sends nothing to Tokdio:
    python3 -I ~/.tokdio/plugin audit "&lt;my app's folder&gt;"
@@ -394,7 +394,9 @@ brew install zizmor bandit jscpd</code></pre>
             <summary><h3>Or use Hermes, so that your own model reads the code too</h3></summary>
             <p>
               This is for people who already use
-              <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>.
+              <a href="https://github.com/NousResearch/hermes-agent">Hermes</a>. It needs Hermes 1.1 or
+              newer: <code>hermes --version</code> says which one you have, and
+              <code>hermes update</code> gets the newest.
             </p>
           <ol>
             <li>
@@ -410,14 +412,14 @@ brew install zizmor bandit jscpd</code></pre>
               <h3>Add Kata to Hermes</h3>
               <pre><code>hermes plugins install tokdio/hermes-plugin</code></pre>
               <p>
-                Hermes checks every plugin and will say <code>BLOCKED</code>. It names two of our files:
+                Hermes checks every plugin and will say <code>BLOCKED</code>. It names four of our files:
                 <a href="https://github.com/tokdio/hermes-plugin/blob/main/process.py"><code>process.py</code></a>,
-                which starts git and the scanners, and
+                which starts git and the scanners,
                 <a href="https://github.com/tokdio/hermes-plugin/blob/main/named_settings.py"><code>named_settings.py</code></a>,
-                which searches your code for the words <code>process.env</code>. Hermes takes the
-                second for reading your settings, and that is what stops it. Read both. If you are
-                fine with them, answer <code>y</code> to both questions: “Install anyway?” and “Enable
-                tokdio now?”.
+                which searches your code for the words <code>process.env</code>, and our two guides,
+                <code>README.md</code> and <code>GUIDE.md</code>, because they show install commands. Read
+                them. If you are fine with them, answer <code>y</code> to both questions: “Install
+                anyway?” and “Enable tokdio now?”.
               </p>
             </li>
             <li>
