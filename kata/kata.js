@@ -137,3 +137,19 @@
     for (const scene of scenes) scene.stop();
   });
 })();
+
+// The text for a coding agent. Without a clipboard the button stays away.
+(() => {
+  const button = document.getElementById("copy-prompt");
+  if (!button || !navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("prompt-text").textContent);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Select it and copy by hand";
+    }
+    setTimeout(() => (button.textContent = "Copy the text"), 3000);
+  });
+})();
