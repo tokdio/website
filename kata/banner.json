@@ -1,0 +1,22 @@
+{
+  "messages": [
+    {
+      "until": "2027-01-05T13:46:00+05:45",
+      "text": "Kata launches on 5 January.",
+      "link": "Join the conversation",
+      "to": "https://www.producthunt.com/p/kata-2/where-did-ai-bite-your-app"
+    },
+    {
+      "until": "2027-01-06T13:46:00+05:45",
+      "text": "Kata is on Product Hunt today.",
+      "link": "Come and say hello",
+      "to": "https://www.producthunt.com/products/kata-2?launch=kata-2"
+    },
+    {
+      "until": "2027-01-13T00:00:00+05:45",
+      "text": "Kata launched on Product Hunt.",
+      "link": "See what people said",
+      "to": "https://www.producthunt.com/products/kata-2?launch=kata-2"
+    }
+  ]
+}

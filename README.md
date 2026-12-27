@@ -29,6 +29,10 @@ page needs the same two pairs of marks and `blog/blog.css`. `loading/` is a
 preview, not a page of the site, and is left out. So is `kata/launch/`, which only
 passes visitors on to Product Hunt.
 
+The banner on the Kata page comes from `kata/banner.json`: each message shows until
+its time, then the next one, and after the last one there is no banner. After an
+edit run the build. If the Product Hunt launch moves, move the times too.
+
 The header button is "Book a readiness audit" on every page. Early access is one
 of the links, and "Get early access" is the button inside the product pages.
 

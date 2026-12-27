@@ -81,6 +81,22 @@ ${LEGAL.map((item) => "          " + link(item)).join("\n")}
   };
 }
 
+// The messages of kata/banner.json, all hidden: the page shows the one whose time it is.
+function banner() {
+  const { messages } = JSON.parse(readFileSync(new URL("kata/banner.json", root), "utf8"));
+  const safe = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  let last = 0;
+  return messages
+    .map(({ until, text, link, to }) => {
+      const time = /T.*(Z|[+-]\d\d:\d\d)$/.test(until) ? Date.parse(until) : NaN;
+      if (!(time > last)) throw new Error(`kata/banner.json: ${until} has no time zone or is not after the one before`);
+      if (!/^https:\/\//.test(to)) throw new Error(`kata/banner.json: ${to} is not an https address`);
+      last = time;
+      return `      <p data-until="${until}" hidden>${safe(text).replace(/(\d) /g, "$1&nbsp;")} <a href="${safe(to)}" target="_blank" rel="noopener">${safe(link)}</a></p>`;
+    })
+    .join("\n");
+}
+
 const check = process.argv.includes("--check");
 if (!check) {
   execFileSync("sh", [fileURLToPath(new URL("blog/build.sh", root))], { stdio: "inherit" });
@@ -107,6 +123,7 @@ for (const page of pages) {
     /(<!-- site:story (\{[\s\S]*?\}) -->)[\s\S]*?( *<!-- \/site:story -->)/g,
     (_, open, data, close) => `${open}\n${story(JSON.parse(data))}\n${close}`,
   );
+  after = after.replace(/(<!-- site:banner -->)[\s\S]*?( *<!-- \/site:banner -->)/, (_, open, close) => `${open}\n${banner()}\n${close}`);
   if (after === before) continue;
   stale.push(page);
   if (!check) writeFileSync(file, after);

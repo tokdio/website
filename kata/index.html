@@ -64,10 +64,28 @@
     </header>
     <!-- /site:header -->
 
-    <aside class="launch" aria-label="Product Hunt launch">
+    <aside class="launch" id="launch" aria-label="Product Hunt launch">
       <a class="badge" href="https://www.producthunt.com/products/kata-2?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-kata-2" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1385760&amp;theme=light" alt="Find Kata on Product Hunt (opens in a new tab)" width="250" height="54" /></a>
-      <p>Kata launches on <time datetime="2027-01-05">5 January</time>. <a href="https://www.producthunt.com/p/kata-2/where-did-ai-bite-your-app" target="_blank" rel="noopener">Join the conversation</a></p>
+      <!-- site:banner -->
+      <p data-until="2027-01-05T13:46:00+05:45" hidden>Kata launches on 5&nbsp;January. <a href="https://www.producthunt.com/p/kata-2/where-did-ai-bite-your-app" target="_blank" rel="noopener">Join the conversation</a></p>
+      <p data-until="2027-01-06T13:46:00+05:45" hidden>Kata is on Product Hunt today. <a href="https://www.producthunt.com/products/kata-2?launch=kata-2" target="_blank" rel="noopener">Come and say hello</a></p>
+      <p data-until="2027-01-13T00:00:00+05:45" hidden>Kata launched on Product Hunt. <a href="https://www.producthunt.com/products/kata-2?launch=kata-2" target="_blank" rel="noopener">See what people said</a></p>
+      <!-- /site:banner -->
     </aside>
+    <script>
+      // Shows the first message whose time has not passed, and no banner after the last one.
+      (() => {
+        const banner = document.getElementById("launch");
+        const messages = [...banner.querySelectorAll("[data-until]")];
+        const choose = () => {
+          const now = messages.find((message) => Date.now() < Date.parse(message.dataset.until));
+          for (const message of messages) message.hidden = message !== now;
+          banner.hidden = !now;
+        };
+        choose();
+        setInterval(choose, 30000);
+      })();
+    </script>
 
     <main id="main">
       <section class="band" aria-labelledby="title">

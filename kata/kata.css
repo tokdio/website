@@ -31,6 +31,10 @@
   line-height: 1.35;
 }
 
+.launch[hidden] {
+  display: none;
+}
+
 .launch p {
   margin: 0;
   text-align: center;
