@@ -263,6 +263,14 @@
   text-wrap: balance;
 }
 
+.knocks .watch {
+  display: block;
+  width: fit-content;
+  margin-top: 0.75rem;
+  color: var(--strong);
+  text-underline-offset: 0.2em;
+}
+
 .kind {
   max-width: 22ch;
   margin: clamp(3rem, 7vw, 5.5rem) 0 0;
