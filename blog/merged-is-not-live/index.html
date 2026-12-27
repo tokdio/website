@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="A fix can be finished, checked and marked as merged while your customers still have the old version. It happened on our own product. Here is the rule we tried." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>Merged is not live | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/merged-is-not-live/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Merged is not live" />
+    <meta property="og:description" content="A fix can be finished, checked and marked as merged while your customers still have the old version. It happened on our own product. Here is the rule we tried." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/merged-is-not-live/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2027-01-20" />
+    <meta property="article:modified_time" content="2027-01-20" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Merged is not live",
+        "description": "A fix can be finished, checked and marked as merged while your customers still have the old version. It happened on our own product. Here is the rule we tried.",
+        "datePublished": "2027-01-20",
+        "dateModified": "2027-01-20",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/merged-is-not-live/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>Merged is not live</h1>
+          <p class="lede">A fix can be finished, checked and marked as merged while your customers still have the old version. It happened on our own product. Here is the rule we tried.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2027-01-20">20 January 2027</time></li>
+            <li>4 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>A customer reported a fault last week. You look at the list, and next to it is the word "merged". Good. You write back: it is fixed, please try again.</p>
+<p>An hour later they reply. It does exactly what it did before.</p>
+<p>Nobody lied to you. The fix exists, it passed its checks and it was accepted. It has not reached your customer.</p>
+<h2 id="the-same-gap-turned-up-on-our-own-product">The same gap turned up on our own product</h2>
+<p>Leave Balance is our leave management product. Our software factory merges its fixes into one branch of the code, which is one line of work. Customers get another.</p>
+<p>On 27 December 2026, the two newest runs that send work to customers had both failed. They failed in a test job, so the release was skipped.</p>
+<p>But the fixes still showed as merged, and customers still had the older version. Anyone reading only the list of fixes would have thought the work was done.</p>
+<h2 id="three-words-that-sound-like-one">Three words that sound like one</h2>
+<p>Ask your team what each of these means, and you may get one answer three times.</p>
+<ul>
+<li><strong>Merged:</strong> the change has been accepted into the code.</li>
+<li><strong>Deployed:</strong> a version containing it has been put on the servers your customers use.</li>
+<li><strong>The customer has it:</strong> the person who complained can do the thing that failed, and it works.</li>
+</ul>
+<p>Each can be true while the next one is not. A change can be merged and still waiting for a release. A release can be skipped, as ours was. A version can be on the servers while somebody is looking at an old page, or using an app that has not updated yet.</p>
+<p>The cost falls on whoever speaks to the customer. A second message saying "it really is fixed now" is harder to believe than the first. Your customer starts to check your answers for themselves, and you have spent something that takes months to earn back.</p>
+<h2 id="the-rule-we-tried">The rule we tried</h2>
+<p>We wanted a question with a yes or no answer that does not depend on anyone's memory. This is the one:</p>
+<p><strong>A fix is live only when the newest release holds its merge commit.</strong></p>
+<p>A merge commit is the mark left in the code's history when a change is accepted. A release is a named version that was actually sent out. So the question is whether that mark is inside what was sent. A green tick beside the change does not answer it, and neither does the date.</p>
+<p>We tried the rule by hand on four real pull requests, which are the proposed changes a person or a factory puts forward. It held for all four.</p>
+<p>We have designed the job that would ask this by itself. It is not built. Today the comparison is something a person does.</p>
+<p>It is also only the second of the three words. A release that holds the fix tells you the code went out. Whether your customer's problem has gone is a question you answer by trying their steps yourself.</p>
+<h2 id="before-you-write-it-is-fixed">Before you write "it is fixed"</h2>
+<p>You can do this without reading code. Ask your developer, or your agent, for three things.</p>
+<ol type="1">
+<li>The newest version your customers have, and when it went out.</li>
+<li>Whether that version contains this fix. "It was merged" is not the answer to that.</li>
+<li>Whether someone has repeated the customer's steps on the live product.</li>
+</ol>
+<p>If the answer to the second is no, the honest note is short: "We have a fix and it is waiting to go out. I will write again when you have it." Then do that.</p>
+<p>If you use Sindri, know where its part ends. It brings you a finished, tested change, and the factory does not run releases. Your release process does that. <a href="/blog/how-sindri-works/">How the factory works</a> says what stays in your hands.</p>
+<p>Next time a list tells you something is merged, ask one more question before you tell anybody.</p>
+<p><strong><a href="/sindri/">Join the waiting list for early access</a></strong>, and tell us about the last fix you announced too soon.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>software factory</li>
+          <li>releases</li>
+          <li>customer support</li>
+        </ul>
+      </article>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../../source.js"></script>
+  </body>
+</html>

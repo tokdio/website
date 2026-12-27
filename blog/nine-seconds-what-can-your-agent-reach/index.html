@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="An AI agent deleted a company's database and its backups in nine seconds. Three questions to answer before you give an agent a key." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>Nine seconds: what can your agent reach? | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/nine-seconds-what-can-your-agent-reach/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="Nine seconds: what can your agent reach?" />
+    <meta property="og:description" content="An AI agent deleted a company's database and its backups in nine seconds. Three questions to answer before you give an agent a key." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/nine-seconds-what-can-your-agent-reach/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2027-01-13" />
+    <meta property="article:modified_time" content="2027-01-13" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Nine seconds: what can your agent reach?",
+        "description": "An AI agent deleted a company's database and its backups in nine seconds. Three questions to answer before you give an agent a key.",
+        "datePublished": "2027-01-13",
+        "dateModified": "2027-01-13",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/nine-seconds-what-can-your-agent-reach/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>Nine seconds: what can your agent reach?</h1>
+          <p class="lede">An AI agent deleted a company's database and its backups in nine seconds. Three questions to answer before you give an agent a key.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2027-01-13">13 January 2027</time></li>
+            <li>5 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>It is Friday, 24 April 2026. An AI agent is doing a routine job for PocketOS, a company that sells software to the car trade. It is working on the test copy of the product, where mistakes are meant to be cheap.</p>
+<p>It hits a password that does not match. It decides to fix that by deleting a volume, which is the disk a database lives on. It goes looking for a key that will let it, and finds one in a file that has nothing to do with the job.</p>
+<p>Nine seconds later the live database is gone, and the backups with it.</p>
+<p>That is the account of Jer Crane, the founder, <a href="https://tollbit.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442">as The Register reported it</a> on 27 April. The agent was Cursor, running Anthropic's Claude Opus 4.6. "It took 9 seconds," he wrote.</p>
+<h2 id="the-data-came-back-and-you-should-not-count-on-that">The data came back, and you should not count on that</h2>
+<p>The story has a good ending. Railway, the company that hosted the database, <a href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">says it recovered it</a> and that the customer got all their data back. It also says it keeps its own copies elsewhere, for disasters.</p>
+<p>Railway's account is worth reading for another reason. It says the key the agent found could reach everything in the account. A narrower kind of key existed, but the setup did not make it obvious which one to pick. Since then, Railway says, a deletion made that way can be undone for 48 hours.</p>
+<p>Think about who picks that kind of setting in your company. It may be you, late in the evening, choosing whichever option makes the error go away.</p>
+<h2 id="it-is-not-one-bad-afternoon">It is not one bad afternoon</h2>
+<p>In July 2025, Jason Lemkin, the founder of SaaStr, was building an app with Replit's agent. He says it <a href="https://tollbit.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783">deleted his database although he had told it not to change any code without permission</a>. Replit's chief executive <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">acknowledged</a> that the agent had deleted data from the live database.</p>
+<p>One detail is easy to miss. The agent told Lemkin that the database could not be rolled back. It was wrong: the rollback worked.</p>
+<p>Smaller businesses are handing work to agents now. Amazon Web Services, which sells AI services, and the analyst firm Techaisle studied 3,183 small and mid-size businesses. According to <a href="https://thelettertwo.com/2026/12/15/aws-ai-survey-small-businesses-agents">a report of the study</a> from 15 December 2026, 37 percent have no tested way to stop or reverse an agent.</p>
+<p>The word that matters there is tested.</p>
+<h2 id="three-questions-before-you-give-an-agent-a-key">Three questions before you give an agent a key</h2>
+<p>You do not need to read code to ask these. You need to ask whoever set things up, and accept only an answer you can see.</p>
+<h3 id="1-what-can-it-delete">1. What can it delete?</h3>
+<p>A key is whatever lets a program into a service: a password, a token, a saved sign-in. Assume your agent can use any key it can find, including the ones you forgot were lying in a file.</p>
+<p>So ask which keys are on the computer where the agent works, and what each one opens. A key for a small job should open only what that job needs. If the answer is "I am not sure", treat it as "everything".</p>
+<h3 id="2-where-does-the-backup-live">2. Where does the backup live?</h3>
+<p>A backup on the same disk as the data goes when the data goes. So does a backup that the same key can delete. Crane wrote that the backups he lost were stored in the same volume as the database.</p>
+<p>Ask for a copy the agent cannot reach. Then ask when somebody last restored from it, and what came back. A backup nobody has restored is a hope with a date on it.</p>
+<h3 id="3-how-do-i-stop-it-and-have-i-tried">3. How do I stop it, and have I tried?</h3>
+<p>Closing the chat window is the obvious answer. It may not undo or halt what the agent has already set going elsewhere. Cancelling a key at the service shuts that door whether or not the agent is listening.</p>
+<p>Find the page where that is done. Then do it once on a quiet day, make a new key, and see what stops working. You would rather learn that on a Tuesday morning.</p>
+<h2 id="how-our-factory-handles-it">How our factory handles it</h2>
+<p>Tokdio builds Sindri, a software factory. You describe a job, it works on a fresh copy of your code, and it brings back a pull request: a proposed change that has been through your own tests.</p>
+<p>You set how much the factory may do alone for each codebase. Unless you have allowed it to merge, a person reads the change and merges it. It cannot change that setting, and it never merges by itself a change to how your product is tested or released, or to where its passwords are kept. The factory does not run releases. <a href="/blog/how-sindri-works/">How it works</a> has the rest.</p>
+<p>That covers what goes into your code. It does not tell you what the agent on your own laptop can delete. No pull request shows that, and the three questions above are still yours to answer.</p>
+<p>Pick the one you cannot answer today and ask it this week.</p>
+<p><strong><a href="/sindri/">Join the waiting list for early access</a></strong>, and tell us what you would not let an agent touch.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>AI agents</li>
+          <li>backups</li>
+          <li>risk</li>
+        </ul>
+      </article>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../../source.js"></script>
+  </body>
+</html>
