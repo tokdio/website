@@ -779,3 +779,7 @@
   background: none;
   color: var(--paper-accent);
 }
+
+.film { margin: 0; }
+.film video { display: block; width: 100%; height: auto; border-radius: 12px; }
+.film figcaption { margin-top: 12px; }
