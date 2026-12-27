@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#171411" />
+    <meta name="description" content="One fix breaks something else, and you pay for both messages. Why that happens, how to describe a fault so that it is mended once, and when to stop and open a fresh conversation." />
+    <meta name="author" content="Prakash Poudel" />
+    <title>When your credits go on the AI's own bugs | Tokdio</title>
+    <link rel="canonical" href="https://www.tokdio.com/blog/when-credits-go-on-its-own-bugs/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Tokdio" />
+    <meta property="og:title" content="When your credits go on the AI's own bugs" />
+    <meta property="og:description" content="One fix breaks something else, and you pay for both messages. Why that happens, how to describe a fault so that it is mended once, and when to stop and open a fresh conversation." />
+    <meta property="og:url" content="https://www.tokdio.com/blog/when-credits-go-on-its-own-bugs/" />
+    <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
+    <meta property="article:published_time" content="2027-01-06" />
+    <meta property="article:modified_time" content="2027-01-06" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../blog.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "When your credits go on the AI's own bugs",
+        "description": "One fix breaks something else, and you pay for both messages. Why that happens, how to describe a fault so that it is mended once, and when to stop and open a fresh conversation.",
+        "datePublished": "2027-01-06",
+        "dateModified": "2027-01-06",
+        "author": { "@type": "Person", "name": "Prakash Poudel" },
+        "publisher": { "@type": "Organization", "name": "Tokdio", "url": "https://www.tokdio.com/" },
+        "mainEntityOfPage": "https://www.tokdio.com/blog/when-credits-go-on-its-own-bugs/"
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- site:header -->
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="mark" href="../../" aria-label="Tokdio home">
+          <img src="../../assets/tokdio-lockup-white.svg" alt="" width="117" height="41" />
+        </a>
+        <button type="button" class="menu" popovertarget="site-links" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <ul class="site-links" id="site-links" popover onclick="this.hidePopover()">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+        </ul>
+        <a class="button" href="../../#mission-brief">Book a readiness audit</a>
+      </nav>
+    </header>
+    <!-- /site:header -->
+
+    <main id="main">
+      <header class="band">
+        <div class="wrap">
+          <p class="kicker"><a href="../">Tokdio blog</a></p>
+          <h1>When your credits go on the AI's own bugs</h1>
+          <p class="lede">One fix breaks something else, and you pay for both messages. Why that happens, how to describe a fault so that it is mended once, and when to stop and open a fresh conversation.</p>
+          <ul class="byline">
+            <li>Prakash Poudel</li>
+            <li><time datetime="2027-01-06">6 January 2027</time></li>
+            <li>8 min read</li>
+          </ul>
+        </div>
+      </header>
+
+      <article class="post">
+<p>It is Saturday morning. A customer in another country has booked Tuesday, and your calendar shows Monday. You type: "The calendar is wrong, fix it."</p>
+<p>It answers that the calendar is fixed, and it is. Then a reminder email goes out for a visit that took place yesterday.</p>
+<p>You ask for the reminders. They come right, and the calendar is back on Monday. You write a longer message, and then one in capital letters.</p>
+<p>By lunch you have sent eleven messages. After the twelfth, a small box tells you that this month's credits are used up. The calendar still says Monday.</p>
+<h2 id="you-paid-for-every-one-of-those-messages">You paid for every one of those messages</h2>
+<p>Most AI builders charge by the message or by the amount of work behind it. The bill is the same whether the message mends your calendar or breaks your reminders. So you paid for the fault, for the repair and for the repair of the repair.</p>
+<p>The credits are the part you can see. The Saturday is gone as well. And something in how you work has changed: there is a list of small improvements your customers would like, and you have begun to leave it alone, because the last one cost you a weekend.</p>
+<h2 id="why-one-fix-breaks-another">Why one fix breaks another</h2>
+<h3 id="you-see-a-page-and-it-sees-a-piece">You see a page, and it sees a piece</h3>
+<p>To you, the calendar and the reminders are two things. In the code they may share one small part that turns a date into a day. The calendar asks it, and so do the reminders, the invoice and the weekly report.</p>
+<p>Your AI was asked about the calendar. It went to the shared part, changed it until the calendar was right, and stopped. It had done what you asked. The reminders had depended on the old behaviour, and nothing in your message mentioned them.</p>
+<p>The larger the app, the more often this happens. Researchers at Columbia University built a series of apps with AI coding tools and noted where they failed. As more files are added, <a href="https://daplab.cs.columbia.edu/general/2026/01/08/9-critical-failure-patterns-of-coding-agents.html">they write</a>, "the agent may mistakenly edit the wrong component or introduce breaking changes".</p>
+<h3 id="fix-it-leaves-the-guessing-to-the-ai">"Fix it" leaves the guessing to the AI</h3>
+<p>"The calendar is wrong" has many possible meanings. The day could be wrong for everybody or for one person. It could be stored wrongly, or stored correctly and shown wrongly. Your AI has to pick one.</p>
+<p>When it picks badly, the change it makes is real. It stays in your app, and the next attempt is built on top of it.</p>
+<h3 id="a-long-conversation-carries-its-failures-along">A long conversation carries its failures along</h3>
+<p>Your AI works from what is in the conversation. After four failed attempts, a large part of what it reads each time is those four attempts: the wrong theory, the change that did not help, your message in capitals.</p>
+<p>Anthropic, which makes Claude Code, <a href="https://code.claude.com/docs/en/best-practices">says it plainly in its own guide</a>: "after two failed corrections run <code>/clear</code> and write a better prompt instead of a third". In that tool <code>/clear</code> begins a new conversation.</p>
+<h2 id="the-order-that-costs-less">The order that costs less</h2>
+<!-- drawing: credits-loop -->
+
+<figure class="drawing">
+<svg class="wide" viewBox="0 0 720 402" role="img" aria-label="The loop. 1. Save a working version (You). 2. Describe one fault (You). 3. Explain the cause (Whoever writes the code). 4. Make one small change (Whoever writes the code). 5. Check everything (Your own tests). 6. Try it and its neighbours (You). 7. Accept it, or go back (You)." xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="200" height="84" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="53" font-size="14" font-weight="600" fill="#251b14" text-anchor="start">1</text><text x="42" y="43.839999999999996" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">Save a working</text><text x="42" y="63.03999999999999" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">version</text><rect x="260" y="6" width="200" height="84" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="274" y="53" font-size="14" font-weight="600" fill="#251b14" text-anchor="start">2</text><text x="296" y="53.44" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">Describe one fault</text><rect x="514" y="6" width="200" height="84" rx="10" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="528" y="53" font-size="14" font-weight="600" fill="#171411" text-anchor="start">3</text><text x="550" y="53.44" font-size="16" font-weight="600" fill="#171411" text-anchor="start">Explain the cause</text><rect x="514" y="136" width="200" height="84" rx="10" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="528" y="183" font-size="14" font-weight="600" fill="#171411" text-anchor="start">4</text><text x="550" y="173.84" font-size="16" font-weight="600" fill="#171411" text-anchor="start">Make one small</text><text x="550" y="193.04" font-size="16" font-weight="600" fill="#171411" text-anchor="start">change</text><rect x="260" y="136" width="200" height="84" rx="10" fill="none" stroke="#ffffff" stroke-width="1.5"/><text x="274" y="183" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">5</text><text x="296" y="183.44" font-size="16" font-weight="600" fill="#ffffff" text-anchor="start">Check everything</text><rect x="6" y="136" width="200" height="84" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="183" font-size="14" font-weight="600" fill="#251b14" text-anchor="start">6</text><text x="42" y="173.84" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">Try it and its</text><text x="42" y="193.04" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">neighbours</text><rect x="6" y="266" width="200" height="84" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="313" font-size="14" font-weight="600" fill="#251b14" text-anchor="start">7</text><text x="42" y="303.84" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">Accept it, or go</text><text x="42" y="323.03999999999996" font-size="16" font-weight="600" fill="#251b14" text-anchor="start">back</text><path d="M206 48L252.0 48.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M251.0 53.0L260 48L251.0 43.0Z" fill="#b5aea8"/><path d="M460 48L506.0 48.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M505.0 53.0L514 48L505.0 43.0Z" fill="#b5aea8"/><path d="M614 90L614.0 128.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M609.0 127.0L614 136L619.0 127.0Z" fill="#b5aea8"/><path d="M514 178L468.0 178.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M469.0 173.0L460 178L469.0 183.0Z" fill="#b5aea8"/><path d="M260 178L214.0 178.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M215.0 173.0L206 178L215.0 183.0Z" fill="#b5aea8"/><path d="M106 220L106.0 258.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M101.0 257.0L106 266L111.0 257.0Z" fill="#b5aea8"/><rect x="6" y="376" width="15" height="15" rx="4" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="29" y="388" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">You</text><rect x="70" y="376" width="15" height="15" rx="4" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="93" y="388" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">Whoever writes the code</text><rect x="294" y="376" width="15" height="15" rx="4" fill="none" stroke="#ffffff" stroke-width="1.5"/><text x="317" y="388" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">Your own tests</text></svg>
+<svg class="phone" viewBox="0 0 340 680" role="img" aria-label="The loop. 1. Save a working version (You). 2. Describe one fault (You). 3. Explain the cause (Whoever writes the code). 4. Make one small change (Whoever writes the code). 5. Check everything (Your own tests). 6. Try it and its neighbours (You). 7. Accept it, or go back (You)." xmlns="http://www.w3.org/2000/svg"><rect x="6" y="4" width="328" height="62" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="40" font-size="15" font-weight="600" fill="#251b14" text-anchor="start">1</text><text x="42" y="40.78" font-size="17" font-weight="600" fill="#251b14" text-anchor="start">Save a working version</text><rect x="6" y="94" width="328" height="62" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="130" font-size="15" font-weight="600" fill="#251b14" text-anchor="start">2</text><text x="42" y="130.78" font-size="17" font-weight="600" fill="#251b14" text-anchor="start">Describe one fault</text><rect x="6" y="184" width="328" height="62" rx="10" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="20" y="220" font-size="15" font-weight="600" fill="#171411" text-anchor="start">3</text><text x="42" y="220.78" font-size="17" font-weight="600" fill="#171411" text-anchor="start">Explain the cause</text><rect x="6" y="274" width="328" height="62" rx="10" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="20" y="310" font-size="15" font-weight="600" fill="#171411" text-anchor="start">4</text><text x="42" y="310.78" font-size="17" font-weight="600" fill="#171411" text-anchor="start">Make one small change</text><rect x="6" y="364" width="328" height="62" rx="10" fill="none" stroke="#ffffff" stroke-width="1.5"/><text x="20" y="400" font-size="15" font-weight="600" fill="#ffffff" text-anchor="start">5</text><text x="42" y="400.78" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">Check everything</text><rect x="6" y="454" width="328" height="62" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="490" font-size="15" font-weight="600" fill="#251b14" text-anchor="start">6</text><text x="42" y="490.78" font-size="17" font-weight="600" fill="#251b14" text-anchor="start">Try it and its neighbours</text><rect x="6" y="544" width="328" height="62" rx="10" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="20" y="580" font-size="15" font-weight="600" fill="#251b14" text-anchor="start">7</text><text x="42" y="580.78" font-size="17" font-weight="600" fill="#251b14" text-anchor="start">Accept it, or go back</text><path d="M170 66L170.0 86.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 85.0L170 94L175.0 85.0Z" fill="#b5aea8"/><path d="M170 156L170.0 176.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 175.0L170 184L175.0 175.0Z" fill="#b5aea8"/><path d="M170 246L170.0 266.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 265.0L170 274L175.0 265.0Z" fill="#b5aea8"/><path d="M170 336L170.0 356.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 355.0L170 364L175.0 355.0Z" fill="#b5aea8"/><path d="M170 426L170.0 446.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 445.0L170 454L175.0 445.0Z" fill="#b5aea8"/><path d="M170 516L170.0 536.0" stroke="#b5aea8" stroke-width="2" fill="none"/><path d="M165.0 535.0L170 544L175.0 535.0Z" fill="#b5aea8"/><rect x="6" y="628" width="15" height="15" rx="4" fill="#f6f0e5" stroke="#f6f0e5" stroke-width="1.5"/><text x="29" y="640" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">You</text><rect x="70" y="628" width="15" height="15" rx="4" fill="#ffbb68" stroke="#ffbb68" stroke-width="1.5"/><text x="93" y="640" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">Whoever writes the code</text><rect x="6" y="654" width="15" height="15" rx="4" fill="none" stroke="#ffffff" stroke-width="1.5"/><text x="29" y="666" font-size="15" font-weight="400" fill="#b5aea8" text-anchor="start">Your own tests</text></svg>
+<figcaption>One fault, once round. After two failed rounds, go back and open a fresh conversation.</figcaption>
+</figure>
+<!-- /drawing -->
+
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Who does it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A version that works is saved, so that there is something to go back to</td>
+<td>You</td>
+</tr>
+<tr>
+<td>2</td>
+<td>One fault is described, with what you did, saw and expected</td>
+<td>You</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The cause is explained in plain words, and nothing is changed yet</td>
+<td>Your AI</td>
+</tr>
+<tr>
+<td>4</td>
+<td>One small change is made, for that cause only</td>
+<td>Your AI</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The change is checked</td>
+<td>Your own automated tests</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The thing that was mended is tried, and then the things that share its cause</td>
+<td>You</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The change is accepted. If it failed, you go back to the version from step 1</td>
+<td>You</td>
+</tr>
+</tbody>
+</table>
+<p>It looks slower than typing "fix it". You will send three or four messages where you used to send one, and the ones that came after it are no longer needed.</p>
+<h3 id="save-first">Save first</h3>
+<p>Every builder has some way to keep a version: a history page, a "publish" point, or a <strong>commit</strong>, which is a named save in the code. Find yours today, while nothing is wrong, and learn how to go back to one. Check too whether going back also returns your data. In many tools it returns only the code.</p>
+<h3 id="describe-one-fault-as-a-witness-would">Describe one fault, as a witness would</h3>
+<p>A good description has five parts, and none of them needs a technical word.</p>
+<ul>
+<li><strong>Where</strong> you were: the page, and whose account.</li>
+<li><strong>What you did</strong>, click by click.</li>
+<li><strong>What you saw</strong>, in the exact words on the screen.</li>
+<li><strong>What you expected</strong> to see.</li>
+<li><strong>When it is fine:</strong> another customer, another browser, last week.</li>
+</ul>
+<p>The last one is worth the most. "Customers here see the right day, and customers in Australia see the day before" is almost a diagnosis. It sends your AI to the one part that treats those two people differently.</p>
+<p>Leave your theory out, or label it as one. If you write "the database is saving the wrong date", your AI may go and change how dates are saved.</p>
+<h3 id="ask-for-the-cause-before-the-change">Ask for the cause before the change</h3>
+<p>This is the message that saves the most. An explanation changes nothing in your app, so a wrong one costs you a single message.</p>
+<p>Read it as you would listen to a plumber. It should name one cause, explain everything you saw, and say what else uses the same part. If it explains the calendar and has nothing to say about Australia, tell it so. If you get three possible causes, ask how to find out which one it is. Its list of what else uses that part is what you will try in step 6.</p>
+<h3 id="small-and-nothing-extra">Small, and nothing extra</h3>
+<p>One fault, one change. When your AI offers to tidy the page while it is there, say no, and write the idea down for another day. If two things change and something breaks, you cannot tell which one did it.</p>
+<h3 id="a-check-that-runs-before-you-say-yes">A check that runs before you say yes</h3>
+<p>Write down the five things your customers do that must never break. Somebody signs up, books, pays, gets the email, cancels. Then have your AI turn each into an <strong>automated test</strong>: a small program that does the thing the way a customer would and says whether it worked.</p>
+<p>Let them run on every change, before you accept it. Now the broken reminder shows up as a red mark beside a change you have not taken yet. No customer gets an email about yesterday.</p>
+<h2 id="when-to-stop">When to stop</h2>
+<p>Two failed attempts at the same fault is enough. A third is built on two changes that did not work and a conversation full of them.</p>
+<p>Then do four things, in this order.</p>
+<ol type="1">
+<li><strong>Go back</strong> to the version you saved, so that the failed changes are out of the app.</li>
+<li><strong>Ask for a summary</strong> of what was tried and what was learned, with prompt 3 below.</li>
+<li><strong>Open a fresh conversation</strong> and begin with your description and that summary.</li>
+<li><strong>Ask for the cause</strong> again, before any change.</li>
+</ol>
+<p>If the fresh conversation fails twice as well, the fault needs a person who can look at the running app. Send them the description and the summary. They can begin where you stopped.</p>
+<p>When a fault is mended, end there too, and start the next job in a clean conversation.</p>
+<h2 id="prompts-to-copy">Prompts to copy</h2>
+<h3 id="prompt-1-the-cause-first">Prompt 1: the cause first</h3>
+<blockquote>
+<p><strong>Copy this to your AI</strong></p>
+<p>Something in my app is wrong, and I want to understand it before anything changes. Change nothing yet. Where I was: [page and account]. What I did: [click by click]. What I saw: [exact words]. What I expected: [what should happen]. When it is fine: [who or where it works for]. Find the cause in the code and explain it in plain words. Show how it accounts for everything I saw, including the cases that work. List every other part of the app that uses the same code. If more than one cause is possible, say so and tell me how to find out which it is. If you cannot find it, say that and do not guess.</p>
+</blockquote>
+<h3 id="prompt-2-one-small-change">Prompt 2: one small change</h3>
+<p>Send this only when the explanation makes sense to you.</p>
+<blockquote>
+<p><strong>Copy this to your AI</strong></p>
+<p>Repair that cause and nothing else. First write a test that shows the fault and fails today. Then make the smallest change that lets it pass. Do not tidy, rename or improve anything on the way, and do not change, skip or delete any other test. Run all the tests. If any of them fails, stop and tell me which, and do not repair it by changing something else. Propose the result as a pull request that says in plain words what was wrong, what you changed, and which other parts of the app I should try by hand.</p>
+</blockquote>
+<h3 id="prompt-3-before-you-leave-a-conversation">Prompt 3: before you leave a conversation</h3>
+<blockquote>
+<p><strong>Copy this to your AI</strong></p>
+<p>We are stopping here. Change nothing more. Write a short summary for somebody who has not seen this conversation: the fault as I described it, what we know for certain and how we know it, each thing we tried and what happened, and which causes are now ruled out. Keep facts and guesses in separate lists. Leave out keys, passwords and customers' names. Then tell me how to go back to the last version from before we started, and what going back does not undo.</p>
+</blockquote>
+<h3 id="prompt-4-the-five-that-must-never-break">Prompt 4: the five that must never break</h3>
+<blockquote>
+<p><strong>Copy this to your AI</strong></p>
+<p>These five things must always work in my app: [list them]. Write one automated test for each, doing what a customer would do, with made-up data and no real payments or emails. Set them up to run on every pull request, before it can be merged. Do not change how the app behaves to make a test pass. If one of the five is broken today, leave its test failing and tell me. Propose this as a pull request, and explain what I will see when one of them fails.</p>
+</blockquote>
+<p>If you do only one of the four, do this last one, on a day when nothing is broken.</p>
+<h2 id="our-factory-has-the-same-limit">Our factory has the same limit</h2>
+<p>We build a software factory called Sindri, and it mends faults in our own products in this order. The error is made to happen again, the cause is found, and then the fix is written with a test. Our own tests decide whether the change is good.</p>
+<p>When a test fails, the work goes back for correction a limited number of times. At the level we suggest for a company's main product, the limit is two.</p>
+<p>On 9 December 2026 it took six live errors in Leave Balance, our leave management product, from start to finish. Five took between 20 and 43 minutes, and each of those left a test behind, so the same fault is caught if it ever returns. <a href="/blog/your-customers-find-the-bugs-first/">The story of those six</a> has the details.</p>
+<h2 id="your-saturday-again">Your Saturday, again</h2>
+<p>A customer in Australia has booked Tuesday, and your calendar shows Monday.</p>
+<p>You save a version. You write down where, what, and who it works for, and you ask for the cause. The answer comes back in five sentences: the day is worked out by the clock of whoever is looking. The reminders and the invoice use the same part.</p>
+<p>You ask for the one change. It arrives with a green tick, because the reminder test ran as well. You look at the calendar, at a reminder and at an invoice, and you accept it.</p>
+<p>It is a quarter past ten, and you have sent two messages. You look at the list of small improvements, and you pick one.</p>
+<h2 id="hand-over-the-fault-that-keeps-coming-back">Hand over the fault that keeps coming back</h2>
+<p>Some faults are worth passing on. Our factory takes one from the description to a finished, tested change, and you decide whether it is merged.</p>
+<p><strong><a href="/sindri/">Join the waiting list for early access</a></strong>, and send us the bug you have already paid for twice.</p>
+        <ul class="tags" aria-label="Topics">
+          <li>credits</li>
+          <li>bug fixing</li>
+          <li>AI-built apps</li>
+          <li>prompts</li>
+        </ul>
+      </article>
+    </main>
+
+    <!-- site:footer -->
+    <footer class="site-footer">
+      <nav class="wrap" aria-label="Footer">
+        <div><strong>tokdio</strong>Humans set direction. Crews keep it moving.</div>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../software-founders/">Software founders</a></li>
+          <li><a href="../../solo-developers/">Solo developers</a></li>
+          <li><a href="../../kata/">Kata</a></li>
+          <li><a href="../../sindri/">Early access</a></li>
+          <li><a href="../../blog/" aria-current="true">Blog</a></li>
+          <li><a href="https://docs.tokdio.com/">Docs</a></li>
+          <li><a href="../../terms/">Terms</a></li>
+          <li><a href="../../privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script defer src="https://insights.tokdio.com/script.js" data-website-id="256e809e-4571-4da4-8037-a2b5edbd2265" data-domains="tokdio.com,www.tokdio.com" data-do-not-track="true" data-exclude-search="true"></script>
+    <!-- /site:footer -->
+    <script src="../../source.js"></script>
+  </body>
+</html>

@@ -103,10 +103,11 @@ if (!check) {
   execFileSync(process.execPath, [fileURLToPath(new URL("landing/build.mjs", root))], { stdio: "inherit" });
 }
 
-// loading/ is a preview of the loading mark; kata/launch/ only passes visitors on to Product Hunt
+// loading/ is a preview of the loading mark; kata/launch/ only passes visitors on to Product Hunt,
+// and two replaced posts pass them on to their new address
 const pages = readdirSync(root, { recursive: true })
   .map((path) => path.replaceAll("\\", "/"))
-  .filter((path) => /(^|\/)index\.html$/.test(path) && !/^(loading|kata\/launch|node_modules|\.git)\//.test(path));
+  .filter((path) => /(^|\/)index\.html$/.test(path) && !/^(loading|kata\/launch|blog\/nine-seconds-what-can-your-agent-reach|blog\/the-loudest-complaint-is-not-security|node_modules|\.git)\//.test(path));
 
 const stale = [];
 for (const page of pages) {
