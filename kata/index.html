@@ -194,6 +194,7 @@
               <ul class="today">
                 <li><svg class="box" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5" /><path class="b pen" data-b="1" style="--d: 200ms" pathLength="1" d="M8.5 14.5l4 4.5 7.5-10" /></svg> Keep keys out of the code</li>
                 <li><svg class="box" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5" /><path class="b pen" data-b="1" style="--d: 650ms" pathLength="1" d="M8.5 14.5l4 4.5 7.5-10" /></svg> Use no parts with known holes</li>
+                <li><svg class="box" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5" /><path class="b pen" data-b="1" style="--d: 900ms" pathLength="1" d="M8.5 14.5l4 4.5 7.5-10" /></svg> Keep server settings safe</li>
               </ul>
               <h3>Planned checks</h3>
               <ul class="planned">
@@ -261,8 +262,9 @@
         <h2 id="status-title">Where it stands</h2>
         <ul>
           <li>
-            <strong>Early.</strong> The whole loop has run once, on our own documentation site: found,
-            fixed, merged, looked at again. <a href="https://github.com/tokdio/docs/pull/5">See the change</a>.
+            <strong>Early.</strong> The whole loop has run twice, on our own documentation site: found,
+            fixed, merged, looked at again. See <a href="https://github.com/tokdio/docs/pull/5">the first change</a>
+            and <a href="https://github.com/tokdio/docs/pull/8">the second</a>.
           </li>
           <li>
             <strong>GitHub first.</strong> A zip upload is planned.
@@ -287,6 +289,10 @@
               <h3>Get the scanners</h3>
               <pre><code>brew install git gitleaks trivy</code></pre>
               <p>On Linux, install <code>bubblewrap</code> too. With it, the scan itself runs without internet.</p>
+              <p>
+                To have your GitHub workflows and Python code read too, add
+                <code>brew install zizmor bandit</code>. Without them, the report says those checks did not run.
+              </p>
             </li>
             <li>
               <h3>Add Kata to Hermes</h3>
