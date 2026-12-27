@@ -47,7 +47,9 @@ function shared(page) {
   const link = ([path, name]) => {
     const inside = path && folder !== path && folder.startsWith(path);
     const current = folder === path ? ' aria-current="page"' : inside ? ' aria-current="true"' : "";
-    return `<li><a href="${href(path)}"${current}>${name}</a></li>`;
+    // On the Kata page every link to another site opens in a new tab.
+    const away = folder === "kata/" && path.startsWith("https:") ? ' target="_blank" rel="noopener"' : "";
+    return `<li><a href="${href(path)}"${current}${away}>${name}</a></li>`;
   };
   const list = (pad) => LINKS.map((item) => pad + link(item)).join("\n");
   const action = `<a class="button" href="${href(BUTTON[0])}">${BUTTON[1]}</a>`;
@@ -85,10 +87,10 @@ if (!check) {
   execFileSync(process.execPath, [fileURLToPath(new URL("landing/build.mjs", root))], { stdio: "inherit" });
 }
 
-// loading/ is a preview of the loading mark, not a page of the site
+// loading/ is a preview of the loading mark; kata/launch/ only passes visitors on to Product Hunt
 const pages = readdirSync(root, { recursive: true })
   .map((path) => path.replaceAll("\\", "/"))
-  .filter((path) => /(^|\/)index\.html$/.test(path) && !/^(loading|node_modules|\.git)\//.test(path));
+  .filter((path) => /(^|\/)index\.html$/.test(path) && !/^(loading|kata\/launch|node_modules|\.git)\//.test(path));
 
 const stale = [];
 for (const page of pages) {

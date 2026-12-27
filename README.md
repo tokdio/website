@@ -26,7 +26,8 @@ The header and footer of every page come from `site/build.mjs`: the links, their
 order, the button and the mark on the current page. Do not edit them in a page;
 what stands between the `site:header` and `site:footer` marks is replaced. A new
 page needs the same two pairs of marks and `blog/blog.css`. `loading/` is a
-preview, not a page of the site, and is left out.
+preview, not a page of the site, and is left out. So is `kata/launch/`, which only
+passes visitors on to Product Hunt.
 
 The header button is "Book a readiness audit" on every page. Early access is one
 of the links, and "Get early access" is the button inside the product pages.
