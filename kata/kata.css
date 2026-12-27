@@ -19,15 +19,39 @@
   text-wrap: balance;
 }
 
-.opening .launch {
-  margin: 0 0 1.25rem;
-  color: var(--paper-accent);
-  font-weight: 600;
+.launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--accent);
+  color: var(--ink);
+  line-height: 1.35;
 }
 
-.opening .launch a {
+.launch p {
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.launch a {
   color: inherit;
-  text-decoration: underline;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.launch img {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+}
+
+.launch a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .bites {
@@ -828,3 +852,4 @@
 
 /* A link to another site opens in a new tab, and says so. */
 a[target="_blank"]::after { content: "\2197" / " (opens in a new tab)"; margin-left: .2em; font-size: .8em; }
+.launch .badge::after { content: none; }
