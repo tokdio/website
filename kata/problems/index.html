@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#171411" />
-    <meta name="description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and what to do about it." />
+    <meta name="description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and a prompt for your AI." />
     <title>Ten ways an AI-built app bites | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/kata/problems/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tokdio" />
     <meta property="og:title" content="Ten ways an AI-built app bites" />
-    <meta property="og:description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and what to do about it." />
+    <meta property="og:description" content="Leaked keys, open databases, tests that cannot fail: ten problems in apps built with AI, each with a short film and a prompt for your AI." />
     <meta property="og:url" content="https://www.tokdio.com/kata/problems/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/kata-share.png" />
     <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
@@ -56,7 +56,7 @@
         <div class="wrap">
           <p class="kicker"><a href="../">Kata</a></p>
           <h1>Ten ways an AI‑built app bites</h1>
-          <p class="lede">You may have met one of these. Each comes with a short film and what to do about it, with or without Kata.</p>
+          <p class="lede">You may have met one of these. Each comes with a short film and a prompt for your AI, with or without Kata.</p>
         </div>
       </header>
 
@@ -68,8 +68,22 @@
           </div>
           <div>
             <p>You deleted the key from the file. Git keeps the old file too, so the key can still be read there.</p>
-            <p><strong>What to do:</strong> Make a new key first, then switch the old one off.</p>
-            <p class="says"><span>Kata’s check says</span> <q>A key is still in the git history (generic-api-key)</q></p>
+            <p><strong>Your part:</strong> Only you can do the repair: make a new key first, then switch the old one off.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>A key was once saved in this repository. Search the whole git history, on every branch, for keys, tokens and passwords, also in files that were deleted later. Never print a value.
+
+For each one tell me its name, its file, the date, and which service it belongs to. Then give me the steps, one by one: where I make a new key, where I put it, and when I switch the old one off.
+
+Make git ignore the .env files. Do not rewrite the history.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>A key is still in the git history (generic-api-key)</strong></p>
+                <p>It is not in the files now, but whoever has a full copy of this repository can read it in an older commit.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="database">
@@ -79,8 +93,22 @@
           </div>
           <div>
             <p>In Supabase, a table without row security can be read with a key that sits in every visitor’s browser.</p>
-            <p><strong>What to do:</strong> Write down who may read and who may change each table. Then ask your AI to switch row security on and add those rules in the same step. Without rules it locks everybody out.</p>
-            <p class="says"><span>Kata’s check says</span> <q>The table orders has no row security</q></p>
+            <p><strong>Your part:</strong> Decide who may read and who may change each table. Your AI cannot know that.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>This app uses Supabase. Read the migrations and list every table that has no row level security.
+
+For each table ask me who may read its rows and who may change them. Then write one new migration that switches row level security on and adds those rules in the same step.
+
+Show it to me before you run anything. Afterwards test it as a visitor who is not signed in, and as two different users.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>The table orders has no row security</strong></p>
+                <p>In Supabase the browser may ask for a table directly, with a key that everybody can see. Without row security nothing then decides who sees which row.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="files">
@@ -90,8 +118,22 @@
           </div>
           <div>
             <p>The uploads would not show, so your AI made the storage public. Now every invoice opens too, for anybody who has its address.</p>
-            <p><strong>What to do:</strong> Make that storage private, and have the app hand out links that end after a while.</p>
-            <p class="says"><span>Kata’s check says</span> <q>Everybody can open the files in the storage invoices</q></p>
+            <p><strong>Your part:</strong> Decide what everybody may see, such as profile pictures, and what nobody else should.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Find every storage bucket in this app that is public. For each one tell me what the app keeps in it, and ask me whether everybody may see that.
+
+Where I say no: make the bucket private, let each person open only their own files, and have the app hand out signed links that expire.
+
+Show me the change before you apply it. Then check that an old public link no longer opens.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>Everybody can open the files in the storage invoices</strong></p>
+                <p>The storage is public: whoever has or guesses the address of a file can open it, without signing in.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="rules">
@@ -101,8 +143,22 @@
           </div>
           <div>
             <p>Firebase wrote that your test rules end soon, so your AI moved the date. Until that day, anybody can read and change everything.</p>
-            <p><strong>What to do:</strong> Write down who may read and who may change what. Then ask your AI for rules that check for that person.</p>
-            <p class="says"><span>Kata’s check says</span> <q>Everybody can read and change everything until 2027-12-31</q></p>
+            <p><strong>Your part:</strong> Decide who may read and who may change what. Moving the date again only delays it.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Read the Firebase rules in this project. Tell me in plain words who can read and who can change what today.
+
+Then ask me who should, for each collection, and write rules that check for that person. Where data belongs to one user, being signed in is not enough. Do not just move the date.
+
+Test the rules in the emulator as a stranger, as a signed-in user and as the owner of the data. Show me the result before you publish them.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>Everybody can read and change everything until 2027-12-31</strong></p>
+                <p>The rule asks nothing about who is there. The app’s Firebase address is in every browser that opens it, so strangers can use it without your app.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="package">
@@ -112,8 +168,22 @@
           </div>
           <div>
             <p>Somebody found a hole in it and told the world. The repair is out, and your app still has the old one.</p>
-            <p><strong>What to do:</strong> Ask your AI to update that one package and nothing else. Then try your app.</p>
-            <p class="says"><span>Kata’s check says</span> <q>minimist 1.2.5 has known holes</q></p>
+            <p><strong>Your part:</strong> Update one package at a time, and try your app after each.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Check this app for packages with known holes, using the audit command of its package manager. List them, worst first, with the version that repairs each one.
+
+Then update only the worst one, to the smallest version that repairs it. Change nothing else. Run the build and the tests.
+
+Tell me what my app uses this package for, and what I should try by hand.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>minimist 1.2.5 has known holes</strong></p>
+                <p>Update minimist to 1.2.6.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="localhost">
@@ -123,8 +193,22 @@
           </div>
           <div>
             <p>Your laptop has a setting that the server was never given, so the app falls over there.</p>
-            <p><strong>What to do:</strong> Ask your AI for a list of every setting the app reads. Compare it with the settings page of your host.</p>
-            <p class="says"><span>Kata’s check says</span> <q>One setting the app reads is written down nowhere</q></p>
+            <p><strong>Your part:</strong> Compare the list with the settings page of your host.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>List every environment variable this app reads, with file and line. Never print a value.
+
+Make .env.example with each name, one line on what it is for, and an invented value. Then have the app stop at the start with a clear message that names every setting that is missing.
+
+At the end give me the list, so that I can compare it with the settings page of my host.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>One setting the app reads is written down nowhere</strong></p>
+                <p>Whoever sets this app up on another machine does not learn that it needs them: DATABASE_URL (src/server.js:5).</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="change">
@@ -134,8 +218,22 @@
           </div>
           <div>
             <p>You asked for a blue button. You got it, and sign-up stopped working.</p>
-            <p><strong>What to do:</strong> Ask your AI for a check that runs on every change before it goes live: install, build, run the tests.</p>
-            <p class="says"><span>Kata’s check says</span> <q>No automatic check of changes is set up in this repository</q></p>
+            <p><strong>Your part:</strong> Look at the check before you put a change live. Red means wait.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Set up an automatic check for this repository that runs on every pull request: install, build, run the tests.
+
+If there are no tests, write one that signs up a new user, and one for the most important thing the app does. Do not hide any failure.
+
+Then tell me what to click so that nothing goes live while the check is red.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>No automatic check of changes is set up in this repository</strong></p>
+                <p>Without such a check, a change that breaks the app looks the same as one that works.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="errors">
@@ -145,8 +243,22 @@
           </div>
           <div>
             <p>The build was red, you asked for a fix, and it turned green at once. One line had told it to look away.</p>
-            <p><strong>What to do:</strong> In a Next.js app, search for <code>ignoreBuildErrors</code>. Take it out, build again, and repair what it then shows.</p>
-            <p class="says"><span>Kata’s check says</span> <q>The build ignores type errors</q></p>
+            <p><strong>Your part:</strong> A red build is annoying, but it tells you before your customers do.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Find every place where this project tells the build to ignore errors, such as ignoreBuildErrors in the Next.js settings. Take them out and build again.
+
+Repair the errors in the code, one by one. Do not silence them with "any", with @ts-ignore or with another setting.
+
+If you cannot repair one, stop and explain it to me.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>The build ignores type errors</strong></p>
+                <p>The app is built and put live even when the tools already know of type errors, and no workflow in this repository looks for them.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="tests">
@@ -156,8 +268,22 @@
           </div>
           <div>
             <p>They pass every time, whatever breaks, because one small line throws their result away.</p>
-            <p><strong>What to do:</strong> In <code>package.json</code>, look for <code>|| true</code> after the test command. Take it out and run the tests once.</p>
-            <p class="says"><span>Kata’s check says</span> <q>A check that cannot fail: npm script test</q></p>
+            <p><strong>Your part:</strong> Never ask only for green tests. Ask for a repaired app.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Find every test command in this project that cannot fail, such as one that ends in "|| true". Look in package.json, in the scripts and in the workflows. Take that part out, run the tests, and show me what fails.
+
+Repair the code, not the test. Do not delete, skip or loosen a test without asking me.
+
+At the end break something on purpose, show me that the tests turn red, and put it back.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>A check that cannot fail: npm script test</strong></p>
+                <p>The result of this command is thrown away, so the check stays green even when it finds a problem.</p>
+              </section>
+            </div>
           </div>
         </li>
         <li id="broke">
@@ -167,8 +293,24 @@
           </div>
           <div>
             <p>Your customers told you first. And the orders were kept on one server, with no copy anywhere else.</p>
-            <p><strong>What to do:</strong> Connect a service that reports errors, and cause one on purpose to see that the message reaches you. Copy the database to another place every day, and try once to restore it.</p>
-            <p class="says"><span>Kata’s check says</span> <q>Nothing here tells you when the app breaks</q><q>Nothing here shows a backup of your database</q></p>
+            <p><strong>Your part:</strong> Try once to restore the copy. A backup that nobody restored may not work.</p>
+            <div class="two">
+              <section>
+                <h3>Prompt for your AI</h3>
+                <pre>Help me hear about a fault before my customers do.
+
+First tell me whether this app reports its errors to a service. If not, suggest one, connect it when I agree, and cause one error on purpose so that I see the message arrive.
+
+Then tell me where the database is kept and whether there is a copy in another place. If not, suggest a daily copy, and how we try to restore it into an empty database. Do not touch the real data.</pre>
+              </section>
+              <section>
+                <h3>Kata’s check says</h3>
+                <p><strong>Nothing here tells you when the app breaks</strong></p>
+                <p>You would hear of an error from a customer, or never.</p>
+                <p><strong>Nothing here shows a backup of your database</strong></p>
+                <p>If that server is lost, your customers’ data is lost.</p>
+              </section>
+            </div>
           </div>
         </li>
       </ol>
@@ -202,5 +344,6 @@
     <!-- /site:footer -->
     <script src="../../source.js"></script>
     <script src="../kata.js"></script>
+    <script src="problems.js"></script>
   </body>
 </html>

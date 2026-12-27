@@ -56,22 +56,87 @@
   color: var(--strong);
 }
 
-.pains .says {
-  display: grid;
-  gap: 0.25rem;
-  margin: 1.25rem 0 0;
-  padding: 0.875rem 1.125rem;
-  border-radius: 0.5rem;
+/* Without the script both parts stand one below the other, each with its heading */
+.two {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
   background: var(--panel);
 }
 
-.says span {
-  color: var(--muted);
-  font-size: 0.875rem;
+.two section {
+  padding: 1.25rem 1.25rem 1.5rem;
 }
 
-.says q {
+.two h3 {
+  margin: 0 0 0.75rem;
   color: var(--strong);
+  font: 600 1rem/1.4 var(--sans);
+}
+
+.two pre {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--strong);
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.two section p {
+  margin: 0;
+}
+
+.two section p + p {
+  margin-top: 0.25rem;
+}
+
+.two section p + p:has(strong) {
+  margin-top: 1.25rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 500 0.9375rem/1.4 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--strong);
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--strong);
+}
+
+.two .copy {
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--ink);
+  font: 600 1rem/1.4 var(--sans);
+  cursor: pointer;
+}
+
+.two .copy:hover {
+  background: #ffd297;
 }
 
 .after {
