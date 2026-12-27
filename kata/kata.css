@@ -19,6 +19,12 @@
   text-wrap: balance;
 }
 
+.opening .launch {
+  margin: 0 0 1.25rem;
+  color: var(--paper-accent);
+  font-weight: 600;
+}
+
 .bites {
   margin: 1.5rem 0 0;
   color: var(--paper-accent);
