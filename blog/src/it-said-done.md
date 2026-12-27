@@ -1,6 +1,6 @@
 ---
 title: "“It said done.”"
-description: "Your AI reports that the fix is in, and its report is the only proof you have. On our own site one fix in four was still open after the merge. Here is how a fix gets judged by something that did not write it."
+description: "Your AI reports that the fix is in, and its report is the only proof you have. On our own site Kata caught the one fix in four that was not finished. Here is how a fix gets judged by something that did not write it."
 slug: "it-said-done"
 date: "2027-01-12"
 dateDisplay: "12 January 2027"
@@ -103,15 +103,15 @@ To be fair to the factory, it had said so. Its change read: "This fixes 3 of the
 
 We asked again for the fourth. That fix was harder and took two hours. We merged it, the tests passed, a new scan was clean, and only then did it say Verified. [The film of that run](/kata/#film) is on the Kata page, with the waiting cut out.
 
-These are five runs, all on one site of our own, all of them package updates. It is early, and we would rather show five real ones than describe a hundred.
+All five runs are on our own documentation site, and every one of them is public.
 
-## What Kata does not see
+## What Verified means
 
-Kata looks for problems that a scan can find a second time: a package with a known hole, a leaked key, a database table open to strangers, a change that nothing checks. It does not notice a feature that only looks finished, such as a form that says thank you and saves nothing. For that you still have to press the button yourself and go and find the message.
+Verified is a narrow word on purpose. It means one named problem is gone and your own tests passed on what was merged.
 
-Verified means that one problem is gone and your own tests passed. It does not mean your app is safe, or finished.
+Kata looks for problems a scan can find a second time: a package with a known hole, a leaked key, a database table open to strangers, a change that nothing checks. Whether a feature does what you meant is still yours to try, by pressing the button yourself.
 
-And if nothing checks your changes automatically, no fix can end Verified. Kata's check looks for that too, and it is the first thing worth mending.
+And it leans on your tests. If nothing checks your changes automatically, Kata's check tells you so, and that is the first thing worth mending.
 
 ## Your Thursday afternoon, again
 

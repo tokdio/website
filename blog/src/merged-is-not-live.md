@@ -1,6 +1,6 @@
 ---
 title: "Merged is not live"
-description: "A fix can be finished, checked and marked as merged while your customers still have the old version. One evening that was true of 103 changes in our own product. Here is the question that tells you."
+description: "A fix can be finished, checked and marked as merged while your customers still have the old version. Here is the path a fix takes after it is merged, and the one question that tells you where it is."
 slug: "merged-is-not-live"
 date: "2027-01-20"
 dateDisplay: "20 January 2027"
@@ -54,37 +54,29 @@ We build a software factory called Sindri. It takes a problem and brings back a 
 | 2 | Merged changes are gathered into a release, which is a named version | You |
 | 3 | The whole release is checked | Your own automated tests |
 | 4 | The release is sent to the servers your customers use | Your release process |
-| 5 | Somebody asks whether the fix is inside what was sent | You, by hand today |
+| 5 | Somebody asks whether the fix is inside what was sent | You |
 | 6 | Somebody repeats the customer's steps on the live product | You |
 | 7 | The customer is told | You |
 
-Step 3 is where it goes wrong quietly. When a release fails its checks, the right thing happens: it is not sent. But nothing goes back to the list and removes the word "merged".
+Step 3 is the one people forget. When a release does not pass its checks, the right thing happens: it is not sent. But nothing goes back to the list and removes the word "merged".
 
-## One evening on our own product
+## What a good day looks like
 
-Leave Balance is our leave management product, and the factory fixes things in it. This is 27 December 2026.
-
-The afternoon went the way everyone assumes it always goes. Between 5:01 and 5:06 pm four changes written by the factory were merged. At 5:33 pm a release went out with all four inside. From merged to live took about half an hour.
-
-Another release went out at 6:21 pm. Then the evening turned.
-
-At 6:45 pm we merged the next release. One of its tests failed, so it was not sent. At 7:25 pm we tried again with more work added, and a test failed again. At 9:35 pm a third try failed.
-
-All that time the list said "merged" beside every one of those changes.
+Leave Balance is our leave management product, and our factory writes fixes for it. On the afternoon of 27 December 2026, four of its changes were merged between 5:01 and 5:06 pm. A release carried all four to customers at 5:33 pm.
 
 <!-- drawing: live-proof -->
 <figure class="drawing">
-<svg class="wide" viewBox="0 0 720 236" role="img" aria-label="Changes merged but not live in Leave Balance on the evening of 27 December 2026: 35 at 6:45 pm, 44 at 7:25 pm, 103 at 9:35 pm and none at 10:35 pm, when a release went out." xmlns="http://www.w3.org/2000/svg"><text x="2" y="16" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">6:45 pm, the first release fails</text><rect x="2" y="25" width="203.9" height="20" rx="5" fill="#ffbb68"/><text x="215.88349514563106" y="41" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">35 changes</text><text x="2" y="74" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">7:25 pm, the second fails</text><rect x="2" y="83" width="256.3" height="20" rx="5" fill="#ffbb68"/><text x="268.31067961165047" y="99" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">44 changes</text><text x="2" y="132" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">9:35 pm, the third fails</text><rect x="2" y="141" width="600.0" height="20" rx="5" fill="#ffbb68"/><text x="612" y="157" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">103 changes</text><text x="2" y="190" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">10:35 pm, a release goes out</text><rect x="2" y="199" width="0.0" height="20" rx="5" fill="#ffbb68"/><text x="12" y="215" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">0</text></svg>
-<svg class="phone" viewBox="0 0 340 236" role="img" aria-label="Changes merged but not live in Leave Balance on the evening of 27 December 2026: 35 at 6:45 pm, 44 at 7:25 pm, 103 at 9:35 pm and none at 10:35 pm, when a release went out." xmlns="http://www.w3.org/2000/svg"><text x="2" y="16" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">6:45 pm, the first release fails</text><rect x="2" y="25" width="84.3" height="20" rx="5" fill="#ffbb68"/><text x="96.27184466019418" y="41" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">35 changes</text><text x="2" y="74" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">7:25 pm, the second fails</text><rect x="2" y="83" width="105.9" height="20" rx="5" fill="#ffbb68"/><text x="117.94174757281553" y="99" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">44 changes</text><text x="2" y="132" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">9:35 pm, the third fails</text><rect x="2" y="141" width="248.0" height="20" rx="5" fill="#ffbb68"/><text x="260" y="157" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">103 changes</text><text x="2" y="190" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">10:35 pm, a release goes out</text><rect x="2" y="199" width="0.0" height="20" rx="5" fill="#ffbb68"/><text x="12" y="215" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">0</text></svg>
-<figcaption>Leave Balance, 27 December 2026. Changes that were merged and that customers did not have.</figcaption>
+<svg class="wide" viewBox="0 0 720 236" role="img" aria-label="Minutes from merged to live for four Leave Balance changes on 27 December 2026: 32, 27, 27 and 27." xmlns="http://www.w3.org/2000/svg"><text x="2" y="16" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A feature, merged 5:01 pm</text><rect x="2" y="25" width="600.0" height="20" rx="5" fill="#ffbb68"/><text x="612" y="41" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">32 min</text><text x="2" y="74" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A security update, merged 5:06 pm</text><rect x="2" y="83" width="506.3" height="20" rx="5" fill="#ffbb68"/><text x="518.25" y="99" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text><text x="2" y="132" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A steadier test, merged 5:06 pm</text><rect x="2" y="141" width="506.3" height="20" rx="5" fill="#ffbb68"/><text x="518.25" y="157" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text><text x="2" y="190" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">An email fix, merged 5:06 pm</text><rect x="2" y="199" width="506.3" height="20" rx="5" fill="#ffbb68"/><text x="518.25" y="215" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text></svg>
+<svg class="phone" viewBox="0 0 340 236" role="img" aria-label="Minutes from merged to live for four Leave Balance changes on 27 December 2026: 32, 27, 27 and 27." xmlns="http://www.w3.org/2000/svg"><text x="2" y="16" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A feature, merged 5:01 pm</text><rect x="2" y="25" width="248.0" height="20" rx="5" fill="#ffbb68"/><text x="260" y="41" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">32 min</text><text x="2" y="74" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A security update, merged 5:06 pm</text><rect x="2" y="83" width="209.3" height="20" rx="5" fill="#ffbb68"/><text x="221.25" y="99" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text><text x="2" y="132" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">A steadier test, merged 5:06 pm</text><rect x="2" y="141" width="209.3" height="20" rx="5" fill="#ffbb68"/><text x="221.25" y="157" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text><text x="2" y="190" font-size="16" font-weight="400" fill="#b5aea8" text-anchor="start">An email fix, merged 5:06 pm</text><rect x="2" y="199" width="209.3" height="20" rx="5" fill="#ffbb68"/><text x="221.25" y="215" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">27 min</text></svg>
+<figcaption>Leave Balance, 27 December 2026. From merged to live, on a smooth day.</figcaption>
 </figure>
 <!-- /drawing -->
 
-By 9:35 pm, 103 changes were merged and not live. At 10:35 pm a release finally went out and carried all of them, and a few more.
+That is a smooth day, with a release that runs by itself, and merged and live were still half an hour apart. In that half hour the list says "merged" and the customer has the old version.
 
-For 3 hours and 50 minutes, anyone who answered a customer from the list would have said "fixed" about work that customer could not have.
+On other days the distance is longer, and it should be. When a release does not pass its tests, it is held back until it does. We would not want it any other way: a held release is a broken version your customers never met. But the list still says "merged" the whole time.
 
-The checks did their job that evening. They kept three broken releases away from customers. What was missing was anything that told the list.
+So we stopped reading the list as an answer.
 
 ## One question with a yes or no answer
 
@@ -94,11 +86,9 @@ We wanted a question that does not depend on anybody's memory. This is the one:
 
 Every accepted change leaves a mark in the code's history. Every release of Leave Balance records which point in that history was sent. So the question can be put to the code itself, and it answers yes or no. A green tick beside the change does not answer it, and neither does the date.
 
-We put the question by hand for the four changes of that afternoon. The answer was yes four times, and it was the right answer.
+We put the question for those four changes, and the answer was yes four times. It takes a minute, and it has replaced "I think so" in our own replies to customers.
 
-Here is where we stand. The job that would ask this for every fix, and write a note when the answer turns to yes, is designed. It is not built. Today a person makes the comparison.
-
-It also has limits. It does not see a version that somebody rolled back by hand on the server. And it only reaches the second word. Whether your customer's problem has gone is step 6, and that is still a person trying their steps.
+It reaches the second word, not the third. Whether your customer's problem has gone is step 6, and that is still a person repeating their steps.
 
 ## Before you write "it is fixed"
 
@@ -120,8 +110,10 @@ You do not write to the customer yet. Your developer mends the test, the release
 
 Now you write: it is fixed, please try again. And the reply you get is a thank-you.
 
-## Get your team's week back
+## Set up the path once
 
-The factory brings you finished, tested changes, and you keep the release in your own hands. [How the factory works](/blog/how-sindri-works/) says exactly what stays with you.
+Two more posts take you through it: [where your code waits before your customers get it](/blog/where-your-code-waits/), and [five prompts that set up automatic releases](/blog/prompts-for-automatic-releases/).
+
+If you would rather hand over the fixes too, our factory brings you finished, tested changes and leaves the release in your hands. [How the factory works](/blog/how-sindri-works/) says exactly what stays with you.
 
 **[Join the waiting list for early access](/sindri/)**, and tell us about the last fix you announced too soon.

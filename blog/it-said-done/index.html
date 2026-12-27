@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#171411" />
-    <meta name="description" content="Your AI reports that the fix is in, and its report is the only proof you have. On our own site one fix in four was still open after the merge. Here is how a fix gets judged by something that did not write it." />
+    <meta name="description" content="Your AI reports that the fix is in, and its report is the only proof you have. On our own site Kata caught the one fix in four that was not finished. Here is how a fix gets judged by something that did not write it." />
     <meta name="author" content="Prakash Poudel" />
     <title>“It said done.” | Tokdio</title>
     <link rel="canonical" href="https://www.tokdio.com/blog/it-said-done/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Tokdio" />
     <meta property="og:title" content="“It said done.”" />
-    <meta property="og:description" content="Your AI reports that the fix is in, and its report is the only proof you have. On our own site one fix in four was still open after the merge. Here is how a fix gets judged by something that did not write it." />
+    <meta property="og:description" content="Your AI reports that the fix is in, and its report is the only proof you have. On our own site Kata caught the one fix in four that was not finished. Here is how a fix gets judged by something that did not write it." />
     <meta property="og:url" content="https://www.tokdio.com/blog/it-said-done/" />
     <meta property="og:image" content="https://www.tokdio.com/assets/tokdio-lockup-black.png" />
     <meta property="article:published_time" content="2027-01-12" />
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": "“It said done.”",
-        "description": "Your AI reports that the fix is in, and its report is the only proof you have. On our own site one fix in four was still open after the merge. Here is how a fix gets judged by something that did not write it.",
+        "description": "Your AI reports that the fix is in, and its report is the only proof you have. On our own site Kata caught the one fix in four that was not finished. Here is how a fix gets judged by something that did not write it.",
         "datePublished": "2027-01-12",
         "dateModified": "2027-01-12",
         "author": { "@type": "Person", "name": "Prakash Poudel" },
@@ -72,7 +72,7 @@
         <div class="wrap">
           <p class="kicker"><a href="../">Tokdio blog</a></p>
           <h1>“It said done.”</h1>
-          <p class="lede">Your AI reports that the fix is in, and its report is the only proof you have. On our own site one fix in four was still open after the merge. Here is how a fix gets judged by something that did not write it.</p>
+          <p class="lede">Your AI reports that the fix is in, and its report is the only proof you have. On our own site Kata caught the one fix in four that was not finished. Here is how a fix gets judged by something that did not write it.</p>
           <ul class="byline">
             <li>Prakash Poudel</li>
             <li><time datetime="2027-01-12">12 January 2027</time></li>
@@ -216,11 +216,11 @@
 <p>Kata scanned the merged code and judged each package by itself. Three said Verified. Beside the fourth it wrote: "The new scan still finds domutils in pnpm-lock.yaml."</p>
 <p>To be fair to the factory, it had said so. Its change read: "This fixes 3 of the 4 packages. The domutils holes are still open." It did not oversell anything. But the answer on the page did not depend on that sentence. If the report had said "all four", the page would still have said Still there.</p>
 <p>We asked again for the fourth. That fix was harder and took two hours. We merged it, the tests passed, a new scan was clean, and only then did it say Verified. <a href="/kata/#film">The film of that run</a> is on the Kata page, with the waiting cut out.</p>
-<p>These are five runs, all on one site of our own, all of them package updates. It is early, and we would rather show five real ones than describe a hundred.</p>
-<h2 id="what-kata-does-not-see">What Kata does not see</h2>
-<p>Kata looks for problems that a scan can find a second time: a package with a known hole, a leaked key, a database table open to strangers, a change that nothing checks. It does not notice a feature that only looks finished, such as a form that says thank you and saves nothing. For that you still have to press the button yourself and go and find the message.</p>
-<p>Verified means that one problem is gone and your own tests passed. It does not mean your app is safe, or finished.</p>
-<p>And if nothing checks your changes automatically, no fix can end Verified. Kata's check looks for that too, and it is the first thing worth mending.</p>
+<p>All five runs are on our own documentation site, and every one of them is public.</p>
+<h2 id="what-verified-means">What Verified means</h2>
+<p>Verified is a narrow word on purpose. It means one named problem is gone and your own tests passed on what was merged.</p>
+<p>Kata looks for problems a scan can find a second time: a package with a known hole, a leaked key, a database table open to strangers, a change that nothing checks. Whether a feature does what you meant is still yours to try, by pressing the button yourself.</p>
+<p>And it leans on your tests. If nothing checks your changes automatically, Kata's check tells you so, and that is the first thing worth mending.</p>
 <h2 id="your-thursday-afternoon-again">Your Thursday afternoon, again</h2>
 <p>The form arrives, and question nine is the same.</p>
 <p>This time the four packages are already on a list, each with one line about what is wrong. You tick them and press Fix. Half an hour later a change is waiting for you, and you merge it.</p>
