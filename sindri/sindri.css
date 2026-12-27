@@ -345,3 +345,19 @@ h2 + .turn {
     gap: clamp(2.5rem, 7vw, 7rem);
   }
 }
+
+/* Three plans, in the cards of the levels */
+.plans p + p {
+  margin-top: 0.75rem;
+}
+
+.plans .price {
+  color: var(--strong);
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .levels.plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
