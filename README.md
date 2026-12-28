@@ -87,3 +87,7 @@ The site is deployed from the `main` branch through GitHub Pages. The intended c
 <!-- proof: main moved for catch-up -->
 
 <!-- proof: main moved for catch-up 2 -->
+
+## Feedback
+
+Feedback on the website is welcome as an issue in this repository.
