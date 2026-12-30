@@ -112,7 +112,7 @@ Our own factory now runs on an inexpensive model, DeepSeek V4.1 Flash, for nearl
 
 | Small job | What happened |
 |---|---|
-| Find where a document disagrees with the code | We hid four mistakes in each of three documents and ran the check six times. It found all of them every time, and it found a real mistake that nobody had noticed |
+| Find where a document disagrees with the code | We hid four mistakes in each of three documents and had each one checked three times. It found every mistake every time, and two real ones that nobody had noticed |
 | Settle two changes that touched the same lines | On 120 examples from a [public benchmark](https://arxiv.org/abs/2605.25890), it chose the same answer as the human developer in 56. DeepSeek did in 63 |
 
 So the first job is a good one for a cheap model, with a person approving the result. The second is not, unless your tests check what it did. Another answer than the developer's can also be right, but you would not want to find out from a customer.
