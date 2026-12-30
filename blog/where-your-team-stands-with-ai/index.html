@@ -208,10 +208,39 @@
 <p>A "no" at the first question means stage 1, at the second stage 2, and at the third stage 3. A "no" at the fourth means stage 4, whatever else you have bought. Four times yes, and you are ready for stage 5.</p>
 <p>If you run several agents and still said no to the second question, you have skipped a step. Go back for it.</p>
 <p>The fourth question is the one to be strict about. A factory without good tests only makes mistakes faster. A developer can <a href="https://docs.tokdio.com/agents/check-readiness.md">check the basics of a codebase</a> with the coding agent you already have, and our documentation says plainly <a href="https://docs.tokdio.com/sindri/why/who-it-fits">who should wait</a>.</p>
-<h2 id="your-question-again">Your question, again</h2>
-<p>"Are we using AI?"</p>
-<p>This time the answers are useful. The online shop is at stage 2, and its rules need writing down. The internal tools are at stage 4, and their tests need work. Payments stays at stage 1, on purpose.</p>
-<p>Now you know what to do next, and it is a different thing for each of them.</p>
+<h2 id="an-example">An example</h2>
+<p>Say your company has three codebases, and you ask the four questions about each of them.</p>
+<table>
+<thead>
+<tr>
+<th>Codebase</th>
+<th>First “no”</th>
+<th>Stage</th>
+<th>What to do next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The online shop</td>
+<td>Question 2. The agent has no written rules</td>
+<td>2</td>
+<td>Write down what your developers keep correcting</td>
+</tr>
+<tr>
+<td>The internal tools</td>
+<td>Question 4. The tests would miss a bad change</td>
+<td>4</td>
+<td>Improve the tests before you think about a factory</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Question 1. No agent does whole tasks there</td>
+<td>1</td>
+<td>Nothing. You want a person to read every line here</td>
+</tr>
+</tbody>
+</table>
+<p>So “Are we using AI?” has three answers in the same company, and each one comes with its own next step.</p>
 <h2 id="take-the-next-step-not-the-last-one">Take the next step, not the last one</h2>
 <p>You do not need a factory to begin. We would move up one stage properly before buying the fifth.</p>
 <p>Your developers can start with <a href="https://www.sharmaprakash.com.np/ai/agentic-developer-field-guide/">the field guide</a>, which lists our posts on working with agents, with a suggested reading order. If you would like help finding your stage, <a href="/#mission-brief">book a readiness audit</a>.</p>

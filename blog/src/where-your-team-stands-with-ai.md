@@ -150,13 +150,17 @@ If you run several agents and still said no to the second question, you have ski
 
 The fourth question is the one to be strict about. A factory without good tests only makes mistakes faster. A developer can [check the basics of a codebase](https://docs.tokdio.com/agents/check-readiness.md) with the coding agent you already have, and our documentation says plainly [who should wait](https://docs.tokdio.com/sindri/why/who-it-fits).
 
-## Your question, again
+## An example
 
-"Are we using AI?"
+Say your company has three codebases, and you ask the four questions about each of them.
 
-This time the answers are useful. The online shop is at stage 2, and its rules need writing down. The internal tools are at stage 4, and their tests need work. Payments stays at stage 1, on purpose.
+| Codebase | First “no” | Stage | What to do next |
+|---|---|---|---|
+| The online shop | Question 2. The agent has no written rules | 2 | Write down what your developers keep correcting |
+| The internal tools | Question 4. The tests would miss a bad change | 4 | Improve the tests before you think about a factory |
+| Payments | Question 1. No agent does whole tasks there | 1 | Nothing. You want a person to read every line here |
 
-Now you know what to do next, and it is a different thing for each of them.
+So “Are we using AI?” has three answers in the same company, and each one comes with its own next step.
 
 ## Take the next step, not the last one
 
