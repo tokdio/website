@@ -73,6 +73,17 @@ function levels() {
   return [svg("wide", 720, 256, label, wide), svg("phone", 340, 300, label, phone)];
 }
 
+function stages() {
+  const S = [["1", "It suggests", "every line"], ["2", "It does a task", "every change"], ["3", "It knows your rules", "the plan and every change"], ["4", "Several at once", "too much to read well"], ["5", "A factory", "plans, results and risks"]];
+  const label = `Five stages, rising, with what your people read at each. ${S.map(([n, a, b]) => `${n}. ${a}: ${b}`).join(". ")}.`;
+  const box = (x, y, w, h, i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${C.accent}" opacity="${(0.25 + i * 0.1875).toFixed(2)}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="${C.accent}"/>`;
+  const ink = (i) => (i > 1 ? C.ink : C.strong);
+  const lines = (x, y, s, max, size, weight, fill) => wrap(s, max).map((l, k) => t(x, y + k * size * 1.2, l, { size, weight, fill })).join("");
+  const wide = S.map(([n, a, b], i) => { const x = 6 + i * 143, h = 150 + i * 28, y = 296 - h; return box(x, y, 136, h, i) + t(x + 14, y + 34, n, { size: 26, weight: 600, fill: ink(i) }) + lines(x + 14, y + 60, a, 14, 16, 600, ink(i)) + lines(x + 14, y + 104, b, 16, 14, 400, ink(i)); }).join("") + t(6, 22, "What your people read", { size: 16, fill: C.muted });
+  const phone = [...S].reverse().map(([n, a, b], r) => { const i = 4 - r, y = 30 + r * 74; return box(4, y + 2, 240 + i * 22, 64, i) + t(20, y + 44, n, { size: 26, weight: 600, fill: ink(i) }) + t(50, y + 29, a, { size: 17, weight: 600, fill: ink(i) }) + t(50, y + 50, b, { size: 14, fill: ink(i) }); }).join("") + t(4, 18, "What your people read", { size: 16, fill: C.muted });
+  return [svg("wide", 720, 302, label, wide), svg("phone", 340, 402, label, phone)];
+}
+
 const say = (steps) => steps.map(([w, s], i) => `${i + 1}. ${s} (${WHO[w].name})`).join(". ");
 const drawn = (steps, ring) => loop(steps, `The loop. ${say(steps)}${ring ? ". Then it takes the next item" : ""}.`, ring);
 const DRAWINGS = {
@@ -83,6 +94,7 @@ const DRAWINGS = {
   "roadmap-loop": ["your-roadmap-is-stuck-behind-your-team", drawn([["you", "Agree what to build"], ["you", "Put it in order"], ["sindri", "Build the next item"], ["tests", "Check it"], ["you", "Approve, or let it merge"], ["sindri", "Go back for the next one"]], true), "You agree the list once. Then the loop keeps turning."],
   "roadmap-proof": ["your-roadmap-is-stuck-behind-your-team", stairs(), "Aegis, 20 to 23 December 2026. Each dot is a feature built, tested and merged."],
   "job-loop": ["how-sindri-works", drawn([["you", "Describe the job"], ["sindri", "Open a record"], ["sindri", "Take a fresh copy"], ["sindri", "Do the work"], ["tests", "Check it"], ["sindri", "Correct what fails"], ["you", "Approve, or let it merge"]]), "Every job takes this path, in this order."],
+  "stages": ["where-your-team-stands-with-ai", stages(), "Each stage asks your people to read something different."],
   "levels": ["how-sindri-works", levels(), "You choose a level for each codebase, and the factory cannot change it."],
   "rooms-loop": ["where-your-code-waits", drawn([["maker", "Write it on a branch"], ["tests", "Check the change"], ["you", "Merge into develop"], ["live", "Staging updates"], ["you", "Try it on staging"], ["you", "Merge into main"], ["tests", "Check the release"], ["live", "Production updates"]]), "Two lines of work and two servers. A change passes two checks and one person before a customer meets it."],
   "release-loop": ["prompts-for-automatic-releases", drawn([["you", "Merge into main"], ["tests", "Run every test again"], ["live", "Build this exact version"], ["live", "Send it to production"], ["live", "Ask the app if it is well"], ["live", "Write the release note"]]), "What one merge into main sets off. If any box fails, the ones after it do not run."],
