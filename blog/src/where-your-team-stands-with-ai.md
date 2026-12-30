@@ -108,7 +108,16 @@ At stage 5 the model becomes a setting, and work can be matched to it. Use the s
 
 Try it, and count. A cheap model that needs three attempts and an hour of review is an expensive model.
 
-We have not settled this for ourselves. In December we changed the model behind our own codebases more than once, and we have no finished comparison to show you. Each change took about a line of settings for each codebase. That is the part to copy: make the choice easy to change, and then let your own results decide.
+Our own factory now runs on an inexpensive model, DeepSeek V4.1 Flash, for nearly all of its work. We are also trying an open one, Qwen4-35B-A3B, on small jobs. Before trusting it, we gave its hosted version two of them.
+
+| Small job | What happened |
+|---|---|
+| Find where a document disagrees with the code | We hid four mistakes in each of three documents and ran the check six times. It found all of them every time, and it found a real mistake that nobody had noticed |
+| Settle two changes that touched the same lines | On 120 examples from a [public benchmark](https://arxiv.org/abs/2605.25890), it chose the same answer as the human developer in 56. DeepSeek did in 63 |
+
+So the first job is a good one for a cheap model, with a person approving the result. The second is not, unless your tests check what it did. Another answer than the developer's can also be right, but you would not want to find out from a customer.
+
+The same model was right for one job and wrong for the other. So test the job, not the model. When you have your answer, changing the model is a line of settings.
 
 **For your team:** [how to avoid being tied to one model](https://www.sharmaprakash.com.np/ai/model-agnostic-workflows/), [how fast one open model runs on our own hardware](https://www.sharmaprakash.com.np/ai/qwen4-35b-a3b-on-shuri/), and [how to set the model for a codebase or a single job](https://docs.tokdio.com/sindri/setup/choose-a-model).
 
@@ -122,7 +131,7 @@ These jobs have the same shape as the ones your factory already does. Something 
 
 One thing is harder here. Code has tests, and a reply to an unhappy customer does not. So the person stays closer: the agent prepares the work, and somebody approves it before it leaves the building.
 
-This is what we are building towards at Tokdio: one place that shows what needs your decision, with agents and the factory working behind it. The product is designed and not yet built, and our published results all come from software.
+This is what we are building towards at Tokdio: one place that shows what needs your decision, with agents and the factory working behind it. [Kata](/kata/) does this for code today: it shows what was found, you decide, and it says “Verified” only when the fix is proven. The rest of the company comes next.
 
 You do not have to wait for it, or finish the five stages first. If your trouble is invoices and not code, [start with a readiness audit](/#mission-brief), and we will tell you what can be handed over today.
 
